@@ -1,27 +1,30 @@
-"""Breadth crossover: hold a cap-weighted index while the share of members above their 10-week
-average is above the share above their 40-week average, cash otherwise.
+"""Breadth threshold strategy: buy a cap-weighted index when the share of members above their
+40-week average climbs back through a low level, sell when it falls back through a high one.
 
-Asked 2026-11-29: 「模擬各指數10週均線突破40週均線買, 反之賣出之加權指數報酬分析, 並圖示於相關章節」, then
-「策略是站上均線比例, 重算報酬」 — the 10/40 lines are the panels' breadth lines (% of members
-above the 10-week / 40-week MA), not moving averages of the index itself.
+History of the ask (2026-11-29): 「模擬各指數10週均線突破40週均線買, 反之賣出…」 (first built on the
+index's own MAs), 「策略是站上均線比例, 重算報酬」 (then %>10w vs %>40w), and the rule now in use:
+「站上40 均線比例下往上穿越 20% 的當週收盤出現進場訊號、下週起持有加權指數；由上往下跌破 50% 的當週收盤
+出現出場訊號」.
 
-Rule, on weekly closes (W-FRI):
-    hold  while %>10-week MA > %>40-week MA, decided at a week's close and applied from the next
-          week's index return (the trade is taken at the close of the week the cross shows up);
-    cash  otherwise, at 0% (no interest, no costs, no taxes).
-The test starts at the first week the index and both breadth lines exist, in the state the rule
-gives that week, so strategy and buy-and-hold cover exactly the same weeks.
+Rule, on weekly closes (W-FRI), with p = % of members above their 40-week MA:
+    entry  p crosses up through ENTER (last week < ENTER, this week >= ENTER) while in cash;
+    exit   p crosses down through EXIT (last week >= EXIT, this week < EXIT) while holding;
+    otherwise the state carries on. The signal is read at a week's close and the index is held
+    from the next week's return; cash earns 0% (no interest, costs or taxes).
+The test starts in cash at the first week the index and p both exist, so the first holding needs
+a real entry; buy-and-hold covers the same weeks. Note what the rule implies: after an entry at
+20% the position is kept until p has been at or above 50% and falls back through it.
 
-`backtest()` returns the crosses (for the chart markers), the round-trip trades, both equity
-curves and the summary statistics; the report wording is generated from these. Used by
-build_report_data.py (section 03 panels) and sox_review.py (^SOX, on the S&P 500 semiconductor
-names' breadth).
+`backtest()` returns the signals (chart markers), round trips, both equity curves and summary
+statistics; the report wording is generated from these. Used by build_report_data.py (section 03
+panels) and sox_review.py (^SOX, on the S&P 500 semiconductor names' breadth).
 """
 
 from __future__ import annotations
 
 import pandas as pd
 
+ENTER, EXIT = 20.0, 50.0
 WHIPSAW = 8          # a round trip this short (weeks) counts as a whipsaw
 
 
@@ -29,15 +32,28 @@ def _mdd(x: pd.Series) -> float:
     return float((x / x.cummax() - 1).min())
 
 
-def backtest(level: pd.Series, fast: pd.Series, slow: pd.Series) -> dict | None:
-    """level: weekly index closes; fast / slow: % of members above their 10- / 40-week MA."""
-    df = pd.concat({"s": level, "f": fast, "l": slow}, axis=1).dropna().astype(float)
+def _state(p: pd.Series, enter: float, exit_: float) -> pd.Series:
+    out, st, prev = [], 0, None
+    for v in p:
+        if prev is not None:
+            if st == 0 and prev < enter <= v:
+                st = 1
+            elif st == 1 and prev >= exit_ > v:
+                st = 0
+        out.append(st)
+        prev = v
+    return pd.Series(out, index=p.index)
+
+
+def backtest(level: pd.Series, breadth: pd.Series, enter: float = ENTER, exit_: float = EXIT) -> dict | None:
+    """level: weekly index closes; breadth: % of members above their 40-week MA."""
+    df = pd.concat({"s": level, "p": breadth}, axis=1).dropna().astype(float)
     if len(df) < 52:
         return None
-    s, f, l = df["s"], df["f"], df["l"]
-    hold = (f > l).astype(int)
+    s = df["s"]
+    hold = _state(df["p"], enter, exit_)
     r = s.pct_change().fillna(0.0)
-    pos = hold.shift(1).fillna(hold.iloc[0])
+    pos = hold.shift(1).fillna(0)
     strat = (1 + pos * r).cumprod()
     bh = s / s.iloc[0]
     yrs = max((s.index[-1] - s.index[0]).days / 365.25, 1e-9)
@@ -68,7 +84,7 @@ def backtest(level: pd.Series, fast: pd.Series, slow: pd.Series) -> dict | None:
     wins = [x for x in done if x > 0]
     last = crosses[-1] if crosses else None
     return {
-        "start": iso(s.index[0]), "end": iso(s.index[-1]), "weeks": int(len(s)),
+        "enter": enter, "exit": exit_, "start": iso(s.index[0]), "end": iso(s.index[-1]), "weeks": int(len(s)),
         "years": round(yrs, 1),
         "strat": round(100 * (float(strat.iloc[-1]) - 1), 1), "bh": round(100 * (float(bh.iloc[-1]) - 1), 1),
         "strat_cagr": round(cagr(strat), 1), "bh_cagr": round(cagr(bh), 1),

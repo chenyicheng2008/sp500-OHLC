@@ -1,5 +1,6 @@
-/* Breadth crossover (% of members above their 10-week MA vs above their 40-week MA), traded on an
- * index: read-out, table, trade list, equity chart and the chart signal arrays.
+/* Breadth threshold strategy (% of members above their 40-week MA: in on a cross up through
+ * `enter`, out on a cross down through `exit`), traded on an index: read-out, table, trade list,
+ * equity chart and the chart signal arrays.
  * One implementation for the S&P 500 report (section 03 panels) and the ^SOX review; inlined at
  * build time through __XO_JS__. Data come from analysis/ma_cross.py's backtest(); every clause is
  * chosen from the numbers, never typed. */
@@ -105,7 +106,7 @@
       var bb = sv.getBoundingClientRect(), k = Math.max(0, Math.min(n - 1, Math.round((ev.clientX - bb.left - m.l) / (iw / Math.max(1, n - 1)))));
       cross.setAttribute("x1", Xp(k)); cross.setAttribute("x2", Xp(k)); cross.setAttribute("opacity", 0.3);
       tipAt("<div class='tt-h'>" + dates[k] + "（" + (k > 0 && X.hold[k - 1] === 0 ? "空手" : "持有") + "）</div>" +
-        "<div class='tt-r'><span>交叉策略</span><b>" + sg(S[k] - 100) + "</b></div><div class='tt-r'><span>買進持有</span><b>" + sg(B[k] - 100) + "</b></div>" +
+        "<div class='tt-r'><span>廣度策略</span><b>" + sg(S[k] - 100) + "</b></div><div class='tt-r'><span>買進持有</span><b>" + sg(B[k] - 100) + "</b></div>" +
         "<div class='tt-r'><span>距高點（策略／持有）</span><b>" + dS[k].toFixed(1) + "%／" + dB[k].toFixed(1) + "%</b></div>", ev);
     });
     hit.addEventListener("mouseleave", function () { tipOff(); cross.setAttribute("opacity", 0); });
@@ -119,7 +120,7 @@
     if (!A) { host.style.display = "none"; return; }
     host.style.display = "";
     var cols = [[A, o.colA]].concat(O ? [[O, o.colO]] : []);
-    var th = "<th>項目</th>" + cols.map(function (c) { return "<th>交叉策略（" + c[1] + "）</th><th>買進持有（" + c[1] + "）</th>"; }).join("");
+    var th = "<th>項目</th>" + cols.map(function (c) { return "<th>廣度策略（" + c[1] + "）</th><th>買進持有（" + c[1] + "）</th>"; }).join("");
     var row = function (lab, fS, fB) {
       return "<tr><td>" + lab + "</td>" + cols.map(function (c) { return "<td class='n'>" + fS(c[0]) + "</td><td class='n'>" + fB(c[0]) + "</td>"; }).join("") + "</tr>";
     };
@@ -133,7 +134,7 @@
       row("目前", stateTxt, function () { return "持有"; })].join("");
 
     var dC = A.strat_cagr - A.bh_cagr, dM = A.strat_mdd - A.bh_mdd, L = A.last_cross, lastWeek = A.dates[A.dates.length - 1];
-    var t = A.start + " 起 " + A.years + " 年（" + o.name + "，週收盤）：交叉策略 " + sg(A.strat) + "（年化 " + sg(A.strat_cagr) + "），買進持有 " + sg(A.bh) +
+    var t = A.start + " 起 " + A.years + " 年（" + o.name + "，週收盤）：廣度策略 " + sg(A.strat) + "（年化 " + sg(A.strat_cagr) + "），買進持有 " + sg(A.bh) +
       "（年化 " + sg(A.bh_cagr) + "）；" + (Math.abs(dC) < 1 ? "年化報酬差不多" : "策略年化" + (dC < 0 ? "落後 " : "領先 ") + Math.abs(dC).toFixed(1) + " 個百分點") + "，" +
       (Math.abs(dM) < 3 ? "最大跌幅" + (Math.abs(dC) < 1 ? "也" : "") + "差不多（" + sg(A.strat_mdd) + " 對 " + sg(A.bh_mdd) + "）：訊號沒有避開最深的那一段下跌。"
         : dM > 0 ? (dC < 0 ? "但" : "而且") + "最大跌幅較小（" + sg(A.strat_mdd) + " 對 " + sg(A.bh_mdd) + "）。"
@@ -148,7 +149,8 @@
         (!A.holding && lastT ? "，賣出的這一筆從 " + lastT.entry + " 起 " + sg(lastT.ret) : "") + "。";
     }
     if (O && O.holding !== A.holding) t += o.colO + " 的訊號目前和" + o.colA + "不同（" + stateTxt(O) + "）。";
-    var cap = "以週收盤判斷，訊號出現當週收盤成交，空手期間報酬以 0 計；不含交易成本、稅與現金利息。訊號是" + o.breadth + "站上 10 週與 40 週均線的比例（上方圖下半的兩條線），報酬算在" + o.name + "上。起點是兩條比例都有讀數的第一週，策略依當週狀態起始，和買進持有涵蓋同樣的週數。" +
+    var cap = "以週收盤判斷，訊號出現當週收盤成交，空手期間報酬以 0 計；不含交易成本、稅與現金利息。訊號是" + o.breadth + "站上 40 週均線的比例（上方圖下半的 40 週線，虛線標出 " + A.enter + "% 與 " + A.exit + "%），報酬算在" + o.name + "上。" +
+      "進場後要等比例先回到 " + A.exit + "% 以上、再跌破才出場；空手時要等比例從 " + A.enter + "% 以下回升穿越才進場。起點是比例有讀數的第一週，策略從空手開始，和買進持有涵蓋同樣的週數。" +
       (A.n_trades < 10 ? "交易只有個位數次，結果對起點與參數很敏感" : "共 " + A.n_trades + " 次交易，若計入交易成本，策略報酬還會更低") +
       (o.rebuilt ? "；重建指數用今天的成分名單回推（存活者偏差），兩邊都偏高，比的是同一條線上的進出效果。" : "。");
     var tr = A.trades.concat(A.open ? [A.open] : []).map(function (x) {
@@ -156,15 +158,15 @@
     }).join("");
     var key = o.key || "x", pick = O && SEL[key] === "O" ? O : A, pickName = pick === O ? o.colO : o.name;
     var spc = function (t) { return (/^[A-Za-z0-9^]/.test(t) ? " " : "") + t + (/[A-Za-z0-9]$/.test(t) ? " " : ""); };
-    host.innerHTML = "<h4>廣度交叉模擬：" + o.breadth + "站上 10 週均線的比例高於站上 40 週均線的比例時持有，低於時賣出</h4><p>" + t + "</p>" +
-      "<div class='xo-eq'><div class='xo-eq-h'><b>模擬報酬：交叉策略與買進持有</b>" +
+    host.innerHTML = "<h4>廣度門檻模擬：" + o.breadth + "站上 40 週均線的比例由下往上穿越 " + A.enter + "% 的當週收盤進場、下週起持有；由上往下跌破 " + A.exit + "% 的當週收盤出場</h4><p>" + t + "</p>" +
+      "<div class='xo-eq'><div class='xo-eq-h'><b>模擬報酬：廣度策略與買進持有</b>" +
       (O ? "<span class='rb-row' style='display:inline-flex;margin:0 0 0 10px'><button type='button' data-x='A'" + (pick === A ? " class='on'" : "") + ">" + o.colA +
         "</button><button type='button' data-x='O'" + (pick === O ? " class='on'" : "") + ">" + o.colO + "</button></span>" : "") + "</div>" +
-      "<div class='legend' style='padding:6px 0 0'><span><i class='swatch' style='background:" + css("--s1") + "'></i>交叉策略</span>" +
+      "<div class='legend' style='padding:6px 0 0'><span><i class='swatch' style='background:" + css("--s1") + "'></i>廣度策略</span>" +
       "<span><i class='swatch' style='background:repeating-linear-gradient(90deg," + css("--ink-2") + " 0 4px,transparent 4px 7px)'></i>買進持有（虛線）</span>" +
       "<span><i class='swatch' style='background:" + css("--ink-3") + ";opacity:.3'></i>空手期間</span></div>" +
       "<div class='xo-eq-c'></div><p class='xo-eq-cap'></p></div>" +
-      "<div class='tw'><table><caption>交叉策略與買進持有<small>" + cap + "</small></caption><thead><tr>" + th + "</tr></thead><tbody>" + rows + "</tbody></table></div>" +
+      "<div class='tw'><table><caption>廣度策略與買進持有<small>" + cap + "</small></caption><thead><tr>" + th + "</tr></thead><tbody>" + rows + "</tbody></table></div>" +
       "<details><summary>逐筆交易（" + o.name + "）</summary><ol style='margin:6px 0 0 18px;padding:0'>" + tr + "</ol></details>";
     equityChart(host.querySelector(".xo-eq-c"), pick);
     var gap = pick.strat - pick.bh;

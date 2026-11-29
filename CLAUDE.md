@@ -460,32 +460,33 @@ equal-weight gain led by healthcare (+1.31 of +2.18). AI hardware 08-31 → 11-2
 -26.7%; NVDA alone +13.0 points of the gap, the other 18 small names -14.9. Hidden in the
 spread view like every section but ai / bt / method.
 
-## Breadth crossover traded on the index (section 03 panels + ^SOX page, asked 2026-11-29)
+## Breadth threshold strategy traded on the index (section 03 panels + ^SOX page, 2026-11-29)
 
-First asked as 「模擬各指數10週均線突破40週均線買, 反之賣出之加權指數報酬分析, 並圖示於相關章節」 and built on the
-index's own 10/40-week MAs; the user then clarified **「策略是站上均線比例, 重算報酬」** — the signal is
-the panel's breadth lines: **hold while % of members above their 10-week MA > % above their
-40-week MA**, cash otherwise; returns are the panel's cap-weighted index (rebuilt, plus ^GSPC on
-the S&P panel and ^SOX on the semi panel). The index-MA version is gone; don't bring it back
-unasked. `analysis/ma_cross.py` `backtest(level, fast, slow)`: weekly, decided at the week's
-close and applied from the next week's return, cash 0%, no costs, starts at the first week the
-index and both breadth lines exist, in that week's state. Returns crosses (with distance from
-the running high), round trips, the open trade, `eq_s` / `eq_b` (start 100), total / annual /
-max drawdown, exposure, whipsaws (≤ 8 weeks), `hold`. Payload `ma_long*.xo.{cw,off_cw}`; the
-^SOX page's `xo` trades ^SOX on the 18 S&P 500 semiconductor names' breadth (the lines its
-breadth chart draws), cut at the members' date. One view, `analysis/ma_cross_view.js` (`XO.render`,
-`XO.sig`, equity chart with drawdowns, cash weeks grey, rebuilt / official toggle `SEL[key]`),
-inlined through `__XO_JS__` by build_report.py and sox_review.py — never copy it into a page.
-Index charts shade holding weeks and mark ▲/▼ on the weekly basis. Read-out connectives from
-the numbers (「年化差不多」 < 1 point, 「最大跌幅差不多」 within 3, 「多數交易都很短」 when whipsaws
-> half, 「大半時間空手」 under 50% exposure, 「本週收盤才進場」 for a buy on the last bar, the
-個位數次 caveat only under 10 trades, else the transaction-cost caveat).
-2026-11-27 (2015-08 →, 11.2 years) — the rule holds only 26-27% of the time and trades 31-42
-times, mostly whipsaws: S&P 500 rebuilt +62% vs +447% (mdd -17.0 vs -31.4), ^GSPC +43% vs +267%;
-tech +163% vs +1063%; semis +62% vs +2137%; AI hardware +118% vs +4048%; ^SOX +41% vs +1396%
-(mdd -46.4 vs -45.2). For the record, the index-MA rule it replaced lagged by 4-7 points a year
-with 4-6 trades. The S&P report's title became 「美股指數市場內部檢視」 on 2026-11-29 (another
-session republished the artifact with it; the template now carries it).
+Three asks the same day; the third is the rule in use: 「站上40 均線比例下往上穿越 20% 的當週收盤出現進場訊號、
+下週起持有加權指數 ^TWII；由上往下跌破 50% 的當週收盤出現出場訊號」. With p = % of members above their
+40-week MA: **enter** when p crosses up through 20% (last week < 20, this week ≥ 20) while in
+cash, **exit** when p crosses down through 50% (last week ≥ 50, this week < 50) while holding,
+otherwise keep the state; read at the week's close, held from the next week's return; cash 0%,
+no costs; starts **in cash** at the first week index and p exist (the first holding needs a
+real entry). Asymmetry the page states: after a 20% entry the position stays until p has been
+≥ 50% and falls back through it. Earlier versions, now gone (don't bring back unasked): the
+index's own 10/40-week MAs, then %>10w vs %>40w. **^TWII** (Taiwan TAIEX) is not in our data —
+the rule is run on each panel's own cap-weighted index (rebuilt + ^GSPC / ^SOX) until the user
+says what ^TWII was meant to be. `analysis/ma_cross.py` `backtest(level, breadth, enter=20,
+exit_=50)` → signals (with distance from the running high), round trips, open trade, `eq_s` /
+`eq_b`, total / annual / max drawdown, exposure, whipsaws, `hold`, `enter` / `exit`. Payload
+`ma_long*.xo.{cw,off_cw}` (p = the panel's `pct_above_40w`); the ^SOX page's `xo` trades ^SOX on
+the 18 S&P 500 semiconductor names' p, cut at the members' date. One view,
+`analysis/ma_cross_view.js` (strategy named 「廣度策略」; rule text, legends and the dashed 20% / 50%
+lines on the breadth panels all come from `enter` / `exit`), inlined through `__XO_JS__` — never
+copy it into a page.
+2026-11-27 (2015-08 →, 11.2 years): S&P 500 rebuilt +55% vs +447% (holds 17%, 4 trades, mdd
+-12.5 vs -31.4; in cash since 2023-03-10); ^GSPC +44% vs +267%; tech +306% vs +1063% (cash since
+2026-01-30); semis +312% vs +2137% (mdd -45.5 vs -48.3 — held through 2022) and ^SOX +367% vs
++1396%, both **entered on 2026-11-27**; AI hardware +454% vs +4048%, entered 2026-11-13 (-10.4%
+since). For the record: index-MA rule lagged 4-7 points a year (4-6 trades); %>10w vs %>40w held
+26-27% of the time with 31-42 trades (S&P +62%). The S&P report's title became 「美股指數市場內部
+檢視」 on 2026-11-29 (another session republished the artifact with it; the template carries it).
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 

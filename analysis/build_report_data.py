@@ -183,9 +183,9 @@ def main() -> None:
               "partial": bool(lw.index[-1] > pd.Timestamp(payload["asof"])),
               "pctile": {k: round(float(100 * (lw[c] < lw[c].iloc[-1]).mean()), 0) for k, c in trio},
               "median": {k: round(float(lw[c].median()), 1) for k, c in trio}}
-        # breadth crossover (%>10-week MA vs %>40-week MA) traded on the cap-weighted lines
-        # (ma_cross.py); the official line when present
-        ml["xo"] = {k: xo_backtest(lw[c], lw["pct_above_10w"], lw["pct_above_40w"])
+        # breadth threshold strategy on %>40-week MA (in through 20%, out through 50%), traded on
+        # the cap-weighted lines (ma_cross.py); the official line when present
+        ml["xo"] = {k: xo_backtest(lw[c], lw["pct_above_40w"])
                     for k, c in (("cw", "cap_weighted"), ("off_cw", "official_cw"))
                     if c in lw and lw[c].notna().sum() > 70}
         # the daily view at full resolution (the 1-year chart series above are thinned)

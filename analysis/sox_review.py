@@ -391,9 +391,9 @@ def main() -> None:
             "p40_last_as_low": last_as_low(p40), "skip": 13,
         }
         mcc = mcclellan_study(sd["mcclellan_osc"], sd["mcclellan_sum"], c.reindex(sd.index))
-        # breadth crossover traded on ^SOX: the S&P 500 semiconductor names' %>10-week vs %>40-week
-        # MA (the lines this page's breadth chart draws); ^SOX's own weekly closes, cut at the members' date
-        xo = xo_backtest(c[c.index <= sd.index[-1]].resample("W-FRI").last(), p10, p40)
+        # breadth threshold strategy traded on ^SOX: the S&P 500 semiconductor names' %>40-week MA
+        # (the line this page's breadth chart draws); ^SOX's own weekly closes, cut at the members' date
+        xo = xo_backtest(c[c.index <= sd.index[-1]].resample("W-FRI").last(), p40)
 
     # 多空排列差 of ^SOX's own members (asked 2026-11-24: 「費半分析加入多空排列差分析」)
     sq_all = members_file()
@@ -1141,7 +1141,7 @@ td.l{text-align:left; white-space:normal; min-width:220px}
     $("long-lg").innerHTML = "<span><i class='swatch' style='background:" + c1 + "'></i>^SOX 週收盤</span>" +
       (reb ? "<span><i class='swatch' style='background:repeating-linear-gradient(90deg," + cR + " 0 5px,transparent 5px 8px)'></i>重建 S&amp;P 500 半導體指數（虛線）</span>" : "") +
       "<span><i class='swatch' style='background:" + neg + ";opacity:.5'></i>距歷史高點</span>" +
-      (D.xo ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>半導體 %>10 週均線高於 %>40 週（策略持有）</span>" +
+      (D.xo ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>策略持有（半導體 %>40 週均線上穿 " + D.xo.enter + "% 進場、跌破 " + D.xo.exit + "% 出場）</span>" +
         "<span style='color:" + css("--pos") + "'>▲</span><span>買進</span><span style='color:" + css("--neg") + "'>▼</span><span>賣出</span>" : "");
     if (window.XO) XO.render($("xo-sox"), D.xo, null, { key: "sox", breadth: "S&P 500 半導體 " + (D.breadth ? D.breadth.n + " 檔" : "成分股"), name: "^SOX", colA: "^SOX", rebuilt: false });
     $("long-cap").textContent = "圖右的百分比是目前畫面範圍內的漲跌；按鈕只改變畫面範圍，表格與文字是全期數字。";
@@ -1274,6 +1274,11 @@ td.l{text-align:left; white-space:normal; min-width:220px}
       sv.appendChild(el("path", { d: d, fill: "none", stroke: col, "stroke-width": wd, opacity: op || 1, "stroke-linejoin": "round" }));
     };
     var cS = css("--s2"), c40 = css("--s1"), c10 = css("--s3");
+    if (D.xo) [D.xo.enter, D.xo.exit].forEach(function (lv, li) {   // the strategy's entry / exit thresholds
+      var cc = li ? css("--neg") : css("--pos");
+      sv.appendChild(el("line", { x1: m.l, x2: m.l + iw, y1: PY(lv), y2: PY(lv), stroke: cc, "stroke-width": 1, "stroke-dasharray": "3 3", opacity: 0.8 }));
+      sv.appendChild(el("text", { x: m.l + 4, y: PY(lv) - 3, fill: cc, "font-size": 10, "font-family": MONO }, (li ? "出場 " : "進場 ") + lv + "%"));
+    });
     path(sox, LY, cS, 1.8); path(p10, PY, c10, 1.2, 0.8); path(p40, PY, c40, 1.8);
     var endL = function (y, col, t) {
       sv.appendChild(el("line", { x1: m.l + iw + 4, x2: m.l + iw + 10, y1: y, y2: y, stroke: col, "stroke-width": 2 }));

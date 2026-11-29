@@ -3159,7 +3159,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
       var sig = null, X0 = wk && ML.xo && window.XO ? ML.xo.cw : null;
       if (X0) {                                        // the crossover on the rebuilt cap-weighted line, aligned to the chart dates
         var SG = XO.sig(P.dates, X0);
-        sig = { hold: sliceIdx(SG.hold, r), mark: sliceIdx(SG.mark, r), on: sliceIdx(ML.cw, r) };
+        sig = { hold: sliceIdx(SG.hold, r), mark: sliceIdx(SG.mark, r), on: sliceIdx(ML.cw, r), levels: [X0.enter, X0.exit] };
       }
       twoPanel(document.getElementById("c-" + id), { dates: sliceIdx(P.dates, r), top: P.top.map(cut), bot: P.bot.map(cut), sig: sig });
     };
@@ -3170,7 +3170,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
         "'></i>" + x.name + (x.dash ? "（虛線）" : "") + "</span>";
     };
     document.getElementById("lg-" + id).innerHTML = P.top.map(sw).join("") + P.bot.map(sw).join("") +
-      (wk && ML.xo && ML.xo.cw ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>%>10 週均線高於 %>40 週（策略持有）</span>" +
+      (wk && ML.xo && ML.xo.cw ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>策略持有（%>40 週均線上穿 " + ML.xo.cw.enter + "% 進場、跌破 " + ML.xo.cw.exit + "% 出場）</span>" +
         "<span style='color:" + css("--pos") + "'>▲</span><span>買進</span><span style='color:" + css("--neg") + "'>▼</span><span>賣出</span>" : "");
     renderXo(id, ML, cfg);
     var chg = function (v) { var a = v.filter(function (x) { return x !== null; }); return pct(100 * (a[a.length - 1] / a[0] - 1), 0); };
@@ -3241,7 +3241,12 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
       if (sr.thin) at.opacity = 0.75;
       svg.appendChild(el("path", at));
     };
-    if (o.sig) {                                       // 10/40-week crossover: shade holding weeks
+    if (o.sig && o.sig.levels) o.sig.levels.forEach(function (lv, li) {   // the strategy's entry / exit thresholds
+      var cc = li ? css("--neg") : css("--pos");
+      svg.appendChild(el("line", { x1: m.l, x2: m.l + iw, y1: PY(lv), y2: PY(lv), stroke: cc, "stroke-width": 1, "stroke-dasharray": "3 3", opacity: 0.8 }));
+      svg.appendChild(el("text", { x: m.l + 4, y: PY(lv) - 3, fill: cc, "font-size": 10, "font-family": mono }, (li ? "出場 " : "進場 ") + lv + "%"));
+    });
+    if (o.sig) {                                       // breadth strategy: shade holding weeks
       var hs = o.sig.hold, pc = css("--pos"), run = -1;
       for (var hi2 = 0; hi2 <= n; hi2++) {
         var on = hi2 < n && hs[hi2] === 1;
