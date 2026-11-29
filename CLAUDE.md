@@ -535,6 +535,14 @@ tech 1.1%/y vs 23.9 (1 trade, 2022-09 → 2023-05); semis 11.7 vs 31.4 (3 trades
 AI hardware 18.0 vs 39.9 (2 trades, sold 2026-11-20); ^SOX 10.0 vs 26.9. All in cash now. The user
 set these values; keep them unless asked, and don't re-tune.
 
+**Raw weekly signal again, thresholds enter 50% / exit 60%** (user, 2026-11-29: 「40週均線不取13週平均, 且
+更新參數為入場50%, 出場60%; 試算一次」). `SMOOTH = 1` (no averaging); every label drops 「13 週平均」 when
+`smooth == 1` and the black signal line is not drawn. Grid rank 187 of 272 (-17.8 a year, 43%
+invested). 2026-11-27: S&P 500 rebuilt 2.3%/y vs 16.3 (12 trades, 7 whipsaws, just bought 11-27);
+^GSPC 1.2 vs 12.2; tech 7.8 vs 24.4 (bought 11-13); semis 13.9 vs 31.8 (mdd -51.8, worse than
+b&h -48.3; cash since 2026-03-20); AI hardware 16.5 vs 39.3 (mdd -25.4 vs -50.8; sold 10-16); ^SOX
+12.4 vs 27.2. User-set; keep unless asked.
+
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
 `sector_semi_sim.csv` (payload `sector_sim`, one row per simulated sector): the same group

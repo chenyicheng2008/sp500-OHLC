@@ -1142,7 +1142,7 @@ td.l{text-align:left; white-space:normal; min-width:220px}
     $("long-lg").innerHTML = "<span><i class='swatch' style='background:" + c1 + "'></i>^SOX 週收盤</span>" +
       (reb ? "<span><i class='swatch' style='background:repeating-linear-gradient(90deg," + cR + " 0 5px,transparent 5px 8px)'></i>重建 S&amp;P 500 半導體指數（虛線）</span>" : "") +
       "<span><i class='swatch' style='background:" + neg + ";opacity:.5'></i>距歷史高點</span>" +
-      (D.xo ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>策略持有（半導體 %>40 週均線 " + D.xo.smooth + " 週平均上穿 " + D.xo.enter + "% 進場、跌破 " + D.xo.exit + "% 出場）</span>" +
+      (D.xo ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>策略持有（半導體 %>40 週均線" + (D.xo.smooth > 1 ? " " + D.xo.smooth + " 週平均" : "") + "上穿 " + D.xo.enter + "% 進場、跌破 " + D.xo.exit + "% 出場）</span>" +
         "<span style='color:" + css("--pos") + "'>▲</span><span>買進</span><span style='color:" + css("--neg") + "'>▼</span><span>賣出</span>" : "");
     if (window.XO) XO.render($("xo-sox"), D.xo, null, { key: "sox", breadth: "S&P 500 半導體 " + (D.breadth ? D.breadth.n + " 檔" : "成分股"), name: "^SOX", colA: "^SOX", rebuilt: false });
     $("long-cap").textContent = "圖右的百分比是目前畫面範圍內的漲跌；按鈕只改變畫面範圍，表格與文字是全期數字。";
@@ -1282,7 +1282,7 @@ td.l{text-align:left; white-space:normal; min-width:220px}
     });
     path(sox, LY, cS, 1.8); path(p10, PY, c10, 1.2, 0.8); path(p40, PY, c40, 1.8);
     var p40s = BR.p40s ? BR.p40s.slice(a) : null;
-    if (p40s && D.xo) {                                // the breadth strategy's signal line
+    if (p40s && D.xo && D.xo.smooth > 1) {                                // the breadth strategy's signal line
       var dsp = "", pen = false;
       p40s.forEach(function (x, i) { if (x === null) { pen = false; return; } dsp += (pen ? "L" : "M") + X(i).toFixed(1) + " " + PY(x).toFixed(1); pen = true; });
       sv.appendChild(el("path", { d: dsp, fill: "none", stroke: css("--ink"), "stroke-width": 1.4, "stroke-dasharray": "5 3" }));
@@ -1309,7 +1309,7 @@ td.l{text-align:left; white-space:normal; min-width:220px}
     sv.appendChild(hit);
     hostC.innerHTML = ""; hostC.appendChild(sv);
     $("br-lg").innerHTML = "<span><i class='swatch' style='background:" + cS + "'></i>^SOX 週收盤</span><span><i class='swatch' style='background:" + c40 +
-      "'></i>站上 40 週均線</span>" + (D.xo ? "<span><i class='swatch' style='background:repeating-linear-gradient(90deg," + css("--ink") + " 0 5px,transparent 5px 8px)'></i>40 週比例的 " + D.xo.smooth + " 週平均（策略訊號）</span>" : "") + "<span><i class='swatch' style='background:" + c10 + "'></i>站上 10 週均線</span>";
+      "'></i>站上 40 週均線</span>" + (D.xo && D.xo.smooth > 1 ? "<span><i class='swatch' style='background:repeating-linear-gradient(90deg," + css("--ink") + " 0 5px,transparent 5px 8px)'></i>40 週比例的 " + D.xo.smooth + " 週平均（策略訊號）</span>" : "") + "<span><i class='swatch' style='background:" + c10 + "'></i>站上 10 週均線</span>";
   }
   function renderCharts() {
     rangeButtons(); drawLong(); drawK(); drawBreadth(); drawSpread("spd"); drawSpread("spw"); drawYears();

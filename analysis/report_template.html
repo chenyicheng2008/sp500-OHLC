@@ -3184,7 +3184,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
       "<span><i class='swatch' style='background:transparent;outline:2px solid " + css("--ink") + "'></i>目前採用</span><span><i class='swatch' style='background:transparent;outline:2px dashed " + css("--ink") + "'></i>原本的參數</span>";
     var R = function (o) { return "進場 " + o.enter + "%／出場 " + o.exit + "%"; }, s1 = function (v) { return (v > 0 ? "+" : "") + v.toFixed(1); };
     var C = G.chosen_row, O = G.original_row, BF = G.best_full, BT = G.best_train;
-    document.getElementById("xog-def").textContent = "同一條規則換不同門檻：訊號線是 %>40 週均線的 " + G.smooth + " 週平均，縱軸是進場門檻（由下往上穿越），橫軸是出場門檻（由上往下跌破），共 " + G.n_pairs +
+    document.getElementById("xog-def").textContent = "同一條規則換不同門檻：訊號線是 %>40 週均線" + (G.smooth > 1 ? "的 " + G.smooth + " 週平均" : "（每週讀數）") + "，縱軸是進場門檻（由下往上穿越），橫軸是出場門檻（由上往下跌破），共 " + G.n_pairs +
       " 組。格子的數字是" + (XOG.m === "x" ? "策略年化報酬減買進持有年化報酬（百分點）" : "策略的最大跌幅（%）") + "；滑鼠移到格子上可看各指數的數字。";
     document.getElementById("xog-cap").textContent = "以 " + keys.length + " 個重建指數平均：" + G.n_pairs + " 組參數中" + (G.beats_bh ? "有 " + G.beats_bh + " 組" : "沒有一組") +
       "的年化報酬贏過買進持有。全期平均最佳是" + R(BF) + "（每年 " + s1(BF.x) + " 點）" +
@@ -3225,7 +3225,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
         .concat(ML.off_cw ? [{ k: "off_cw", name: cfg.offCW, color: cI, values: ML.off_cw, dash: true }] : [])
         .concat(ML.off_ew ? [{ k: "off_ew", name: cfg.offEW, color: cE, values: ML.off_ew, dash: true }] : []),
       bot: [{ name: "% > 40 週均線", color: s1, values: ML.p40 }, { name: "% > 10 週均線", color: s2, values: ML.p10 }, { name: "% > 4 週均線", color: s3, values: ML.p4, thin: true }]
-        .concat(ML.p40s && ML.xo && ML.xo.cw ? [{ name: "% > 40 週均線的 " + ML.xo.cw.smooth + " 週平均（廣度策略訊號）", color: css("--ink"), values: ML.p40s, dash: true }] : [])
+        .concat(ML.p40s && ML.xo && ML.xo.cw && ML.xo.cw.smooth > 1 ? [{ name: "% > 40 週均線的 " + ML.xo.cw.smooth + " 週平均（廣度策略訊號）", color: css("--ink"), values: ML.p40s, dash: true }] : [])
     } : ML ? {
       dates: ML.daily.dates, key: id + "-d", unit: "日",
       presets: { list: [{ label: "3 個月", len: 63 }, { label: "6 個月", len: 126 }, { label: "1 年", len: 252 }, { label: "全部", len: Infinity }], min: 20 },
@@ -3255,7 +3255,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
         "'></i>" + x.name + (x.dash ? "（虛線）" : "") + "</span>";
     };
     document.getElementById("lg-" + id).innerHTML = P.top.map(sw).join("") + P.bot.map(sw).join("") +
-      (wk && ML.xo && ML.xo.cw ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>策略持有（%>40 週均線 " + ML.xo.cw.smooth + " 週平均上穿 " + ML.xo.cw.enter + "% 進場、跌破 " + ML.xo.cw.exit + "% 出場）</span>" +
+      (wk && ML.xo && ML.xo.cw ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>策略持有（%>40 週均線" + (ML.xo.cw.smooth > 1 ? " " + ML.xo.cw.smooth + " 週平均" : "") + "上穿 " + ML.xo.cw.enter + "% 進場、跌破 " + ML.xo.cw.exit + "% 出場）</span>" +
         "<span style='color:" + css("--pos") + "'>▲</span><span>買進</span><span style='color:" + css("--neg") + "'>▼</span><span>賣出</span>" : "");
     renderXo(id, ML, cfg);
     var chg = function (v) { var a = v.filter(function (x) { return x !== null; }); return pct(100 * (a[a.length - 1] / a[0] - 1), 0); };

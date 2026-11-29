@@ -34,12 +34,13 @@ from __future__ import annotations
 
 import pandas as pd
 
-ENTER, EXIT = 20.0, 65.0   # set by the user 2026-11-29 (「更新參數為入場20%, 出場65%」), on the 13-week signal;
+ENTER, EXIT = 50.0, 60.0   # set by the user 2026-11-29 (「40週均線不取13週平均, 且更新參數為入場50%, 出場60%」), raw weekly share;
+                           # before: 20 / 65 (user, 13-week signal),
                            # before: 40 / 25 (re-picked on the 13-week signal), 55 / 40 (raw weekly share)
 ORIGINAL = (20.0, 50.0)    # the user's first thresholds, marked on the sensitivity map
 GRID = list(range(10, 95, 5))
 SPLIT = "2021-12-31"       # train / test split for the sensitivity study
-SMOOTH = 13                # weeks: the signal is the 13-week average of %>40-week MA
+SMOOTH = 1                 # weeks of averaging on %>40-week MA (1 = the raw weekly share; was 13, dropped 2026-11-29)
                            # (asked 2026-11-29: 「站上 40 週均線比例取13週平均, 再計算一次」)
 
 
