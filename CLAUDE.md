@@ -503,6 +503,19 @@ holding since 2025-05-16); tech +577% vs +1063% (sold 11-20); semis +2126% vs +2
 sentence branches on enter < exit (mean-reversion wording) vs enter > exit (「介於兩者之間時維持
 原狀態」). Don't re-tune per refresh — keep 55/40 fixed unless the user asks.
 
+**Signal smoothed to a 13-week average** (asked 2026-11-29: 「美股指數即可，不用 ^TWII; 站上 40 週均線比例取
+13週平均, 再計算一次」). ^TWII is dropped — US indices only. `ma_cross.SMOOTH = 13`, `signal_line()`
+(13-week rolling mean of %>40-week MA, min 13 weeks) feeds both `backtest()` and `param_study()`;
+thresholds stay 55 / 40. The smoothed line is drawn black dashed on the breadth panels
+(`ml.p40s`, ^SOX page `breadth.p40s`) and every label names the 13-week average. Start moves to
+2015-11-20 (warm-up). 2026-11-27 vs the raw signal: S&P 500 12.0%/y (raw 11.4, b&h 16.0, mdd
+-31.4 = b&h), tech 19.6 (18.5, b&h 23.9), semis 27.6 (31.8, b&h 31.4; mdd -38.8 vs -48.3), AI
+hardware 25.7 (37.9, b&h 39.9), ^SOX 23.7 (26.2, b&h 26.9); 3-4 trades each, all holding (semis
+and ^SOX since 2025-08-01). Smoothing lags, so it helps the broad indices a little and costs the
+volatile ones. On the smoothed line the grid's best is 40/10 (-1.2, nearly always invested),
+55/40 ranks 66th (-6.6), train-only pick 60/10 (test -3.6); still no pair beats buy-and-hold.
+Thresholds were not re-tuned for the smoothing — the user only asked to recompute.
+
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
 `sector_semi_sim.csv` (payload `sector_sim`, one row per simulated sector): the same group

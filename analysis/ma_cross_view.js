@@ -149,7 +149,7 @@
         (!A.holding && lastT ? "，賣出的這一筆從 " + lastT.entry + " 起 " + sg(lastT.ret) : "") + "。";
     }
     if (O && O.holding !== A.holding) t += o.colO + " 的訊號目前和" + o.colA + "不同（" + stateTxt(O) + "）。";
-    var cap = "以週收盤判斷，訊號出現當週收盤成交，空手期間報酬以 0 計；不含交易成本、稅與現金利息。訊號是" + o.breadth + "站上 40 週均線的比例（上方圖下半的 40 週線，虛線標出 " + A.enter + "% 與 " + A.exit + "%），報酬算在" + o.name + "上。" +
+    var cap = "以週收盤判斷，訊號出現當週收盤成交，空手期間報酬以 0 計；不含交易成本、稅與現金利息。訊號是" + o.breadth + "站上 40 週均線比例的 " + A.smooth + " 週平均（上方圖下半的黑色虛線，橫向虛線標出 " + A.enter + "% 與 " + A.exit + "%），報酬算在" + o.name + "上。" +
       (A.enter < A.exit ? "進場後要等比例先回到 " + A.exit + "% 以上、再跌破才出場；空手時要等比例從 " + A.enter + "% 以下回升穿越才進場。"
         : "比例介於 " + A.exit + "% 與 " + A.enter + "% 之間時維持原狀態，避免在同一條線附近反覆進出。") + "起點是比例有讀數的第一週，策略從空手開始，和買進持有涵蓋同樣的週數。" +
       (A.n_trades < 10 ? "交易只有個位數次，結果對起點與參數很敏感" : "共 " + A.n_trades + " 次交易，若計入交易成本，策略報酬還會更低") +
@@ -159,7 +159,7 @@
     }).join("");
     var key = o.key || "x", pick = O && SEL[key] === "O" ? O : A, pickName = pick === O ? o.colO : o.name;
     var spc = function (t) { return (/^[A-Za-z0-9^]/.test(t) ? " " : "") + t + (/[A-Za-z0-9]$/.test(t) ? " " : ""); };
-    host.innerHTML = "<h4>廣度門檻模擬：" + o.breadth + "站上 40 週均線的比例由下往上穿越 " + A.enter + "% 的當週收盤進場、下週起持有；由上往下跌破 " + A.exit + "% 的當週收盤出場</h4><p>" + t + "</p>" +
+    host.innerHTML = "<h4>廣度門檻模擬：" + o.breadth + "站上 40 週均線比例的 " + A.smooth + " 週平均由下往上穿越 " + A.enter + "% 的當週收盤進場、下週起持有；由上往下跌破 " + A.exit + "% 的當週收盤出場</h4><p>" + t + "</p>" +
       "<div class='xo-eq'><div class='xo-eq-h'><b>模擬報酬：廣度策略與買進持有</b>" +
       (O ? "<span class='rb-row' style='display:inline-flex;margin:0 0 0 10px'><button type='button' data-x='A'" + (pick === A ? " class='on'" : "") + ">" + o.colA +
         "</button><button type='button' data-x='O'" + (pick === O ? " class='on'" : "") + ">" + o.colO + "</button></span>" : "") + "</div>" +

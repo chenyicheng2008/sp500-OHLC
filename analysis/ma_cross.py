@@ -34,6 +34,13 @@ ENTER, EXIT = 55.0, 40.0   # chosen 2026-11-29 from the grid below (「修改參
 ORIGINAL = (20.0, 50.0)    # the user's first thresholds, marked on the sensitivity map
 GRID = list(range(10, 95, 5))
 SPLIT = "2021-12-31"       # train / test split for the sensitivity study
+SMOOTH = 13                # weeks: the signal is the 13-week average of %>40-week MA
+                           # (asked 2026-11-29: 「站上 40 週均線比例取13週平均, 再計算一次」)
+
+
+def signal_line(breadth: pd.Series) -> pd.Series:
+    """the line the thresholds are read on: the SMOOTH-week average of the breadth share"""
+    return breadth.rolling(SMOOTH, min_periods=SMOOTH).mean()
 WHIPSAW = 8          # a round trip this short (weeks) counts as a whipsaw
 
 
@@ -56,7 +63,7 @@ def _state(p: pd.Series, enter: float, exit_: float) -> pd.Series:
 
 def backtest(level: pd.Series, breadth: pd.Series, enter: float = ENTER, exit_: float = EXIT) -> dict | None:
     """level: weekly index closes; breadth: % of members above their 40-week MA."""
-    df = pd.concat({"s": level, "p": breadth}, axis=1).dropna().astype(float)
+    df = pd.concat({"s": level, "p": signal_line(breadth)}, axis=1).dropna().astype(float)
     if len(df) < 52:
         return None
     s = df["s"]
@@ -93,7 +100,7 @@ def backtest(level: pd.Series, breadth: pd.Series, enter: float = ENTER, exit_: 
     wins = [x for x in done if x > 0]
     last = crosses[-1] if crosses else None
     return {
-        "enter": enter, "exit": exit_, "start": iso(s.index[0]), "end": iso(s.index[-1]), "weeks": int(len(s)),
+        "enter": enter, "exit": exit_, "smooth": SMOOTH, "start": iso(s.index[0]), "end": iso(s.index[-1]), "weeks": int(len(s)),
         "years": round(yrs, 1),
         "strat": round(100 * (float(strat.iloc[-1]) - 1), 1), "bh": round(100 * (float(bh.iloc[-1]) - 1), 1),
         "strat_cagr": round(cagr(strat), 1), "bh_cagr": round(cagr(bh), 1),
@@ -133,8 +140,8 @@ def param_study(series: dict) -> dict:
     whole sample, before SPLIT (train) and after it (test). The averages across series pick out
     the best pair overall and the pair one would have picked from the train years alone."""
     out, avg = {"enters": GRID, "exits": GRID, "chosen": [ENTER, EXIT], "original": list(ORIGINAL),
-                "split": SPLIT, "series": {}}, {}
-    data = {k: pd.concat({"s": lv, "p": p}, axis=1).dropna().astype(float) for k, (lv, p) in series.items()}
+                "split": SPLIT, "smooth": SMOOTH, "series": {}}, {}
+    data = {k: pd.concat({"s": lv, "p": signal_line(p)}, axis=1).dropna().astype(float) for k, (lv, p) in series.items()}
     for k, df in data.items():
         cag, mdd = [], []
         bh_full = None

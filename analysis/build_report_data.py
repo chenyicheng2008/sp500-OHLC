@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from ewcw import study as ewcw_study
-from ma_cross import backtest as xo_backtest, param_study
+from ma_cross import backtest as xo_backtest, param_study, signal_line
 from mcclellan import study as mcclellan_study
 
 REPO = Path(__file__).resolve().parent.parent
@@ -185,6 +185,7 @@ def main() -> None:
               "median": {k: round(float(lw[c].median()), 1) for k, c in trio}}
         # breadth threshold strategy on %>40-week MA (in through 20%, out through 50%), traded on
         # the cap-weighted lines (ma_cross.py); the official line when present
+        ml["p40s"] = [r1(v) for v in signal_line(lw["pct_above_40w"])]   # the strategy's signal line
         ml["xo"] = {k: xo_backtest(lw[c], lw["pct_above_40w"])
                     for k, c in (("cw", "cap_weighted"), ("off_cw", "official_cw"))
                     if c in lw and lw[c].notna().sum() > 70}
