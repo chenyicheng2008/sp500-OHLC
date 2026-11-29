@@ -564,7 +564,7 @@ sold 10-23, now -14.1 vs -31.9 from the highs; AI hardware -25.0 vs -50.8; ^SOX 
 
 ## Briefing deck (asked 2026-11-29: 「…為主題生簡報用HTML 及PPT」)
 
-A one-off 17-slide deck on the topics the user listed (趨勢與背離, 廣度策略 55/40 and its heatmap, 集中度,
+A one-off 17-slide deck, titled 「美股指數與 AI 硬體股廣度分析」 (renamed by the user 2026-11-29), on the topics the user listed (趨勢與背離, 廣度策略 55/40 and its heatmap, 集中度,
 類股, 領導地圖, AI 硬體多空結構, 多空排列差 daily/weekly, 時間序列, 預警, 背離定義, 成分股名單). HTML: a Slides
 artifact, https://claude.ai/artifact/2YQ932Wf3n9qpvuSWuwGVZ (its own export also gives an editable .pptx).
 PPT: `analysis/reports/briefing_2026-11-27.pptx`, one full-slide picture per slide plus speaker notes
