@@ -19,6 +19,99 @@
              mark: dates.map(function (d) { return mk[d] || null; }) };
   }
 
+  var NS = "http://www.w3.org/2000/svg", SEL = {};
+  var css = function (v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); };
+  function el(tag, at, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) if (at[k] !== null && at[k] !== undefined) e.setAttribute(k, at[k]);
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function tipAt(html, ev) {                       // both pages carry the same #tip element
+    var tip = document.getElementById("tip"); if (!tip) return;
+    tip.innerHTML = html; tip.style.opacity = 1;
+    var x = ev.clientX + 14, y = ev.clientY + 14, r = tip.getBoundingClientRect();
+    if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+    if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  }
+  function tipOff() { var tip = document.getElementById("tip"); if (tip) tip.style.opacity = 0; }
+
+  /* Simulated equity: strategy vs buy-and-hold (start = 100, log scale), cash weeks shaded, and
+   * both drawdowns below. */
+  function equityChart(div, X) {
+    var dates = X.dates, n = dates.length, S = X.eq_s, B = X.eq_b;
+    if (!S || !B) return;
+    var w = Math.max(300, div.clientWidth), small = w < 520, mono = "IBM Plex Mono, monospace";
+    var m = { l: small ? 42 : 50, r: small ? 58 : 70 }, T = { y: 10, h: small ? 170 : 210 }, D2 = { y: 0, h: small ? 80 : 95 };
+    D2.y = T.y + T.h + 18;
+    var h = D2.y + D2.h + 24, iw = w - m.l - m.r;
+    var sv = el("svg", { width: w, height: h, viewBox: "0 0 " + w + " " + h, role: "img" }); sv.style.display = "block"; sv.style.maxWidth = "100%";
+    var Xp = function (i) { return m.l + iw * i / Math.max(1, n - 1); };
+    var cS = css("--s1"), cB = css("--ink-2"), ink3 = css("--ink-3"), rule = css("--rule");
+    var all = S.concat(B), lo = Math.min.apply(null, all) * 0.95, hi = Math.max.apply(null, all) * 1.05;
+    var LY = function (v) { return T.y + T.h * (1 - (Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))); };
+    var ticks = [];
+    for (var e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++)
+      [1, 2, 3, 5, 7].forEach(function (f) { var v = f * Math.pow(10, e); if (v >= lo && v <= hi) ticks.push(v); });
+    if (ticks.length > 6) ticks = ticks.filter(function (v, i) { return i % Math.ceil(ticks.length / 6) === 0; });
+    ticks.forEach(function (v) {
+      sv.appendChild(el("line", { x1: m.l, x2: m.l + iw, y1: LY(v), y2: LY(v), stroke: rule }));
+      sv.appendChild(el("text", { x: m.l - 6, y: LY(v) + 4, "text-anchor": "end", fill: ink3, "font-size": 10.5, "font-family": mono }, v >= 1000 ? (v / 1000) + "k" : v));
+    });
+    // cash weeks: the position follows the previous week's state
+    var run = -1, shade = css("--ink-3");
+    for (var i = 0; i <= n; i++) {
+      var cash = i < n && i > 0 && X.hold[i - 1] === 0;
+      if (cash && run < 0) run = i;
+      if (!cash && run >= 0) {
+        var xa = Xp(run - 0.5), xb = Xp(Math.min(n - 1, i - 0.5));
+        sv.appendChild(el("rect", { x: xa, y: T.y, width: Math.max(1, xb - xa), height: D2.y + D2.h - T.y, fill: shade, opacity: 0.1 }));
+        run = -1;
+      }
+    }
+    var ddOf = function (a) { var pk = -Infinity; return a.map(function (v) { pk = Math.max(pk, v); return 100 * (v / pk - 1); }); };
+    var dS = ddOf(S), dB = ddOf(B), dmin = Math.min(-10, Math.floor(Math.min.apply(null, dS.concat(dB)) / 10) * 10);
+    var DY = function (v) { return D2.y + D2.h * (v / dmin); };
+    for (var g = 0; g >= dmin; g -= (dmin < -40 ? 20 : 10)) {
+      sv.appendChild(el("line", { x1: m.l, x2: m.l + iw, y1: DY(g), y2: DY(g), stroke: g === 0 ? css("--axis") : rule }));
+      sv.appendChild(el("text", { x: m.l - 6, y: DY(g) + 4, "text-anchor": "end", fill: ink3, "font-size": 10.5, "font-family": mono }, g + "%"));
+    }
+    var line = function (a, Y, c, wd, dash) {
+      var d = ""; a.forEach(function (v, k) { d += (k ? "L" : "M") + Xp(k).toFixed(1) + " " + Y(v).toFixed(1); });
+      sv.appendChild(el("path", { d: d, fill: "none", stroke: c, "stroke-width": wd, "stroke-dasharray": dash || null, "stroke-linejoin": "round" }));
+    };
+    line(B, LY, cB, 1.5, "4 3"); line(S, LY, cS, 2.1);
+    line(dB, DY, cB, 1.2, "4 3"); line(dS, DY, cS, 1.6);
+    // end labels: total return of each
+    var lab = [{ y: LY(S[n - 1]), c: cS, t: sg(X.strat).replace(".0%", "%"), d: false }, { y: LY(B[n - 1]), c: cB, t: sg(X.bh).replace(".0%", "%"), d: true }]
+      .sort(function (a, b) { return a.y - b.y; });
+    if (lab[1].y - lab[0].y < 13) lab[1].y = lab[0].y + 13;
+    lab.forEach(function (L) {
+      sv.appendChild(el("line", { x1: m.l + iw + 4, x2: m.l + iw + 11, y1: L.y, y2: L.y, stroke: L.c, "stroke-width": 2, "stroke-dasharray": L.d ? "3 2" : null }));
+      sv.appendChild(el("text", { x: m.l + iw + 14, y: L.y + 4, fill: css("--ink-2"), "font-size": 10.5, "font-weight": 600, "font-family": mono }, L.t));
+    });
+    // year ticks
+    var lastY = null, span = dates[n - 1].slice(0, 4) - dates[0].slice(0, 4), every = Math.max(1, Math.ceil(span / (small ? 5 : 10)));
+    dates.forEach(function (d, k) {
+      var y = d.slice(0, 4); if (y === lastY) return; lastY = y;
+      if (k === 0 || +y % every) return;
+      sv.appendChild(el("text", { x: Xp(k), y: h - 6, "text-anchor": "middle", fill: ink3, "font-size": 10.5, "font-family": mono }, y));
+    });
+    var cross = el("line", { y1: T.y, y2: D2.y + D2.h, stroke: css("--ink"), opacity: 0 }); sv.appendChild(cross);
+    var hit = el("rect", { x: m.l, y: T.y, width: iw, height: D2.y + D2.h - T.y, fill: "transparent" });
+    hit.addEventListener("mousemove", function (ev) {
+      var bb = sv.getBoundingClientRect(), k = Math.max(0, Math.min(n - 1, Math.round((ev.clientX - bb.left - m.l) / (iw / Math.max(1, n - 1)))));
+      cross.setAttribute("x1", Xp(k)); cross.setAttribute("x2", Xp(k)); cross.setAttribute("opacity", 0.3);
+      tipAt("<div class='tt-h'>" + dates[k] + "（" + (k > 0 && X.hold[k - 1] === 0 ? "空手" : "持有") + "）</div>" +
+        "<div class='tt-r'><span>交叉策略</span><b>" + sg(S[k] - 100) + "</b></div><div class='tt-r'><span>買進持有</span><b>" + sg(B[k] - 100) + "</b></div>" +
+        "<div class='tt-r'><span>距高點（策略／持有）</span><b>" + dS[k].toFixed(1) + "%／" + dB[k].toFixed(1) + "%</b></div>", ev);
+    });
+    hit.addEventListener("mouseleave", function () { tipOff(); cross.setAttribute("opacity", 0); });
+    sv.appendChild(hit);
+    div.innerHTML = ""; div.appendChild(sv);
+  }
+
   /* host: element to fill; A: backtest of the main line; O: optional second line (official index);
    * o: { key, name (main line, as read in prose), colA, colO, rebuilt (survivorship caveat) } */
   function render(host, A, O, o) {
@@ -59,9 +152,27 @@
     var tr = A.trades.concat(A.open ? [A.open] : []).map(function (x) {
       return "<li>" + x.entry + (x.initial ? "（期初持有）" : "") + " → " + (x.exit || "持有中") + "：" + sg(x.ret) + "，" + x.weeks + " 週</li>";
     }).join("");
+    var key = o.key || "x", pick = O && SEL[key] === "O" ? O : A, pickName = pick === O ? o.colO : o.name;
+    var spc = function (t) { return (/^[A-Za-z0-9^]/.test(t) ? " " : "") + t + (/[A-Za-z0-9]$/.test(t) ? " " : ""); };
     host.innerHTML = "<h4>均線交叉模擬：10 週均線向上穿越 40 週均線買進，向下穿越賣出</h4><p>" + t + "</p>" +
+      "<div class='xo-eq'><div class='xo-eq-h'><b>模擬報酬：交叉策略與買進持有</b>" +
+      (O ? "<span class='rb-row' style='display:inline-flex;margin:0 0 0 10px'><button type='button' data-x='A'" + (pick === A ? " class='on'" : "") + ">" + o.colA +
+        "</button><button type='button' data-x='O'" + (pick === O ? " class='on'" : "") + ">" + o.colO + "</button></span>" : "") + "</div>" +
+      "<div class='legend' style='padding:6px 0 0'><span><i class='swatch' style='background:" + css("--s1") + "'></i>交叉策略</span>" +
+      "<span><i class='swatch' style='background:repeating-linear-gradient(90deg," + css("--ink-2") + " 0 4px,transparent 4px 7px)'></i>買進持有（虛線）</span>" +
+      "<span><i class='swatch' style='background:" + css("--ink-3") + ";opacity:.3'></i>空手期間</span></div>" +
+      "<div class='xo-eq-c'></div><p class='xo-eq-cap'></p></div>" +
       "<div class='tw'><table><caption>交叉策略與買進持有<small>" + cap + "</small></caption><thead><tr>" + th + "</tr></thead><tbody>" + rows + "</tbody></table></div>" +
       "<details><summary>逐筆交易（" + o.name + "）</summary><ol style='margin:6px 0 0 18px;padding:0'>" + tr + "</ol></details>";
+    equityChart(host.querySelector(".xo-eq-c"), pick);
+    var gap = pick.strat - pick.bh;
+    host.querySelector(".xo-eq-cap").textContent = "上：以" + spc(pickName) + "計算，兩種做法的累積報酬（" + pick.start + " = 100，對數刻度），圖右是到 " + pick.end +
+      " 的期間報酬；下：各自距前高的跌幅。灰底是空手的週，期間報酬為 0，所以策略線在灰底裡是平的。期末累積報酬 " + sg(pick.strat) + " 對 " + sg(pick.bh) + "，策略" +
+      (Math.abs(gap) < 1 ? "和買進持有差不多" : (gap < 0 ? "少 " : "多 ") + Math.abs(gap).toFixed(0) + " 個百分點") +
+      "；最深跌幅 " + sg(pick.strat_mdd) + " 對 " + sg(pick.bh_mdd) + "。滑鼠移到圖上可看各週數字。";
+    host.querySelectorAll(".xo-eq-h button").forEach(function (b) {
+      b.addEventListener("click", function () { SEL[key] = b.getAttribute("data-x"); render(host, A, O, o); });
+    });
   }
 
   window.XO = { render: render, sig: sig };

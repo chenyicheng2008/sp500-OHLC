@@ -472,7 +472,10 @@ whipsaws (≤ 8 weeks) and `hold` per week. Payload: `ma_long*.xo.cw` (rebuilt c
 `xo` on the ^SOX page (official ^SOX, full history). One view, `analysis/ma_cross_view.js`
 (`XO.render`, `XO.sig`), inlined through `__XO_JS__` by build_report.py and sox_review.py — never
 copy it into a page. Charts shade holding weeks (`--pos`, 8%) and mark ▲ buy / ▼ sell on the
-weekly basis only. Read-out connectives come from the numbers: 「年化差不多」 under 1 point,
+weekly basis only. Each block also draws the **simulated equity** (asked the same day: 「分別圖示模擬報酬」):
+`eq_s` / `eq_b` (start = 100) on a log scale with both drawdowns below, cash weeks in grey (the
+position follows the previous week's state, so the strategy line is flat there), hover for each
+week; where an official line exists a 重建 / ^GSPC or ^SOX toggle switches the chart (`SEL[key]`). Read-out connectives come from the numbers: 「年化差不多」 under 1 point,
 「最大跌幅差不多…躲不過急跌」 within 3 points, 「當時指數就在高點」 when the cross came within
 0.5% of the high, 「就是最新這一週」 when the cross is the last bar.
 2026-11-27 (2016-05 → , 10.5 years): every index lags buy-and-hold by 4-7 points a year; S&P 500

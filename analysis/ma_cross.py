@@ -79,5 +79,7 @@ def backtest(level: pd.Series, fast: int = FAST, slow: int = SLOW) -> dict | Non
         "holding": bool(hold.iloc[-1] == 1), "last_cross": last,
         "crosses": crosses, "trades": trades, "open": open_trade,
         "hold": [int(v) for v in hold],          # rule state per week, aligned with `dates`
+        "eq_s": [round(100 * float(v), 2) for v in strat],   # strategy and buy-and-hold, start = 100
+        "eq_b": [round(100 * float(v), 2) for v in bh],
         "dates": [iso(d) for d in s.index],
     }

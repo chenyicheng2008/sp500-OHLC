@@ -120,6 +120,9 @@ nav a .n{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ac
 .xo p{font-size:13.5px; color:var(--ink-2); margin:6px 0; max-width:78ch}
 .xo .tw{margin-top:10px}
 .xo details{margin-top:8px; font-size:13px; color:var(--ink-2)}
+.xo-eq{margin-top:12px}
+.xo-eq-h{display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13.5px}
+.xo p.xo-eq-cap{font-size:12.5px; color:var(--ink-3); margin-top:4px}
 .xo details summary{cursor:pointer; color:var(--ink-3)}
 #t-ewcw-s td.sep{color:var(--ink-3); text-align:center; font-size:12px}
 #t-ewcw-s th:nth-child(2),#t-ewcw-s th:nth-child(3),#t-ewcw-s td:nth-child(2),#t-ewcw-s td:nth-child(3){text-align:left}
@@ -3114,7 +3117,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     var host = document.getElementById("xo-" + id), XO0 = ML && ML.xo ? ML.xo : {};
     if (!host || !window.XO) return;
     var pre = cfg.pre || "S&P 500", nm = (/^[A-Za-z]/.test(pre) ? " " : "") + pre + (/[A-Za-z0-9]$/.test(pre) ? " " : "");
-    XO.render(host, XO0.cw, XO0.off_cw, { name: "重建" + nm + "市值加權", colA: "重建",
+    XO.render(host, XO0.cw, XO0.off_cw, { key: id, name: "重建" + nm + "市值加權", colA: "重建",
       colO: XO0.off_cw && cfg.offSyms ? cfg.offSyms.split("／")[0] : "官方", rebuilt: true });
   }
 

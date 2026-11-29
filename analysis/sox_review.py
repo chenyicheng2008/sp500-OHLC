@@ -1140,7 +1140,7 @@ td.l{text-align:left; white-space:normal; min-width:220px}
       "<span><i class='swatch' style='background:" + neg + ";opacity:.5'></i>距歷史高點</span>" +
       (D.xo ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>10 週均線在 40 週之上（交叉策略持有）</span>" +
         "<span style='color:" + css("--pos") + "'>▲</span><span>買進</span><span style='color:" + css("--neg") + "'>▼</span><span>賣出</span>" : "");
-    if (window.XO) XO.render($("xo-sox"), D.xo, null, { name: "^SOX", colA: "^SOX", rebuilt: false });
+    if (window.XO) XO.render($("xo-sox"), D.xo, null, { key: "sox", name: "^SOX", colA: "^SOX", rebuilt: false });
     $("long-cap").textContent = "圖右的百分比是目前畫面範圍內的漲跌；按鈕只改變畫面範圍，表格與文字是全期數字。";
   }
   function drawK() {
