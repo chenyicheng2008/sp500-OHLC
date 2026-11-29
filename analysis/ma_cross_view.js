@@ -6,6 +6,10 @@
  * chosen from the numbers, never typed. */
 (function () {
   "use strict";
+  var med = function (a) {
+    a = a.filter(function (v) { return v !== null && v !== undefined; }).slice().sort(function (x, y) { return x - y; });
+    if (!a.length) return null; var h = a.length >> 1; return a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2;
+  };
   var sg = function (v) { return v === null || v === undefined ? "—" : (v > 0 ? "+" : "") + v.toFixed(1) + "%"; };
   var stateTxt = function (x) {
     var L = x.last_cross;
@@ -45,7 +49,7 @@
     var dates = X.dates, n = dates.length, S = X.eq_s, B = X.eq_b;
     if (!S || !B) return;
     var w = Math.max(300, div.clientWidth), small = w < 520, mono = "IBM Plex Mono, monospace";
-    var m = { l: small ? 42 : 50, r: small ? 58 : 70 }, T = { y: 10, h: small ? 170 : 210 }, D2 = { y: 0, h: small ? 80 : 95 };
+    var m = { l: small ? 42 : 50, r: small ? 58 : 70 }, T = { y: 10, h: small ? 150 : 190 }, D2 = { y: 0, h: small ? 130 : 160 };
     D2.y = T.y + T.h + 18;
     var h = D2.y + D2.h + 24, iw = w - m.l - m.r;
     var sv = el("svg", { width: w, height: h, viewBox: "0 0 " + w + " " + h, role: "img" }); sv.style.display = "block"; sv.style.maxWidth = "100%";
@@ -85,8 +89,23 @@
     };
     line(B, LY, cB, 1.5, "4 3"); line(S, LY, cS, 2.1);
     line(dB, DY, cB, 1.2, "4 3"); line(dS, DY, cS, 1.6);
+    [[X.strat_mdd, cS], [X.bh_mdd, cB]].forEach(function (q, k) {
+      if (q[0] === null || q[0] === undefined) return;
+      sv.appendChild(el("line", { x1: m.l, x2: m.l + iw, y1: DY(q[0]), y2: DY(q[0]), stroke: q[1], "stroke-width": 0.8, opacity: 0.55, "stroke-dasharray": "2 3" }));
+      sv.appendChild(el("text", { x: m.l + iw + 4, y: DY(q[0]) + (k ? 11 : -3), fill: q[1], "font-size": 10, "font-weight": 600, "font-family": mono }, q[0].toFixed(0) + "%"));
+    });
+    var at = {}; dates.forEach(function (d, k) { at[d] = k; });
+    var lastX = -Infinity;
+    (X.episodes || []).forEach(function (E) {
+      var k = at[E.trough]; if (k === undefined) return;
+      var x = Xp(k); if (x - lastX < (small ? 34 : 40)) return; lastX = x;
+      var yS = DY(Math.min(dS[k], dB[k]));
+      sv.appendChild(el("text", { x: x, y: Math.min(D2.y + D2.h + 11, yS + 12), "text-anchor": "middle", fill: css("--ink-2"), "font-size": 9.5, "font-family": mono },
+        E.depth.toFixed(0) + "/" + E.s_dd.toFixed(0)));
+    });
     // end labels: total return of each
-    var lab = [{ y: LY(S[n - 1]), c: cS, t: sg(X.strat).replace(".0%", "%"), d: false }, { y: LY(B[n - 1]), c: cB, t: sg(X.bh).replace(".0%", "%"), d: true }]
+    var endT = function (v) { return Math.abs(v) >= 100 ? (v > 0 ? "+" : "") + Math.round(v) + "%" : sg(v).replace(".0%", "%"); };
+    var lab = [{ y: LY(S[n - 1]), c: cS, t: endT(X.strat), d: false }, { y: LY(B[n - 1]), c: cB, t: endT(X.bh), d: true }]
       .sort(function (a, b) { return a.y - b.y; });
     if (lab[1].y - lab[0].y < 13) lab[1].y = lab[0].y + 13;
     lab.forEach(function (L) {
@@ -114,6 +133,45 @@
     div.innerHTML = ""; div.appendChild(sv);
   }
 
+  /* Pullbacks: every buy-and-hold fall of `pullback` or deeper, and what the strategy did in it. */
+  function epiTxt(A) {
+    var E = A.episodes || [], P = Math.abs(A.pullback);
+    if (!E.length) return "期間買進持有沒有跌逾 " + P + "% 的回檔。";
+    var out = E.filter(function (e) { return !e.held_tr; }), inn = E.filter(function (e) { return e.held_tr; });
+    var pre = out.filter(function (e) { return !e.held_pk; }).length;
+    var s = "期間買進持有有 " + E.length + " 次跌逾 " + P + "% 的回檔" + (E[E.length - 1].rec ? "" : "（最近一次還沒回到高點）") + "：";
+    if (out.length) s += (out.length === E.length ? "每一次" : out.length + " 次") + "策略在谷底前已經空手" + (pre ? "（其中 " + pre + " 次在高點時就沒有持有）" : "") +
+      "，同期跌幅中位數 " + sg(med(out.map(function (e) { return e.s_dd; }))) + " 對 " + sg(med(out.map(function (e) { return e.depth; })));
+    if (inn.length) s += (out.length ? "；" : "") + (inn.length === E.length ? "每一次" : "另 " + inn.length + " 次") + "谷底時仍持有（" +
+      inn.map(function (e) { return e.trough.slice(0, 7); }).join("、") + "），" +
+      (inn.every(function (e) { return e.saved < 1; }) ? (inn.some(function (e) { return e.saved <= -1; }) ? "跟著跌滿、甚至跌得更深（策略同期 " +
+        inn.map(function (e) { return sg(e.s_dd); }).join("、") + " 對指數 " + inn.map(function (e) { return sg(e.depth); }).join("、") + "，訊號在谷底才賣出）" : "跟著跌滿") : "同期跌幅中位數 " + sg(med(inn.map(function (e) { return e.s_dd; }))) + " 對 " + sg(med(inn.map(function (e) { return e.depth; }))));
+    s += "。";
+    var rb = E.filter(function (e) { return e.exit && e.rebuy; });
+    if (rb.length) {
+      var lower = rb.filter(function (e) { return e.rebuy_vs_exit < 0; }).length;
+      s += "出場後再進場時，" + (lower === rb.length ? "每一次都買在比賣出時低的價位" : lower === 0 ? "每一次都買在比賣出時高的價位（賣出後的反彈沒有吃到）"
+        : lower + " 次買在比賣出時低的價位、" + (rb.length - lower) + " 次較高") + "（相對賣出點中位數 " + sg(med(rb.map(function (e) { return e.rebuy_vs_exit; }))) + "）。";
+    }
+    return s;
+  }
+  function epiTable(A, name) {
+    var E = A.episodes || [];
+    if (!E.length) return "";
+    var r = E.map(function (e) {
+      return "<tr><td>" + e.peak + " → " + e.trough + "（" + e.w_fall + " 週）</td><td class='n'><b>" + sg(e.depth) + "</b></td><td class='n'><b>" + sg(e.s_dd) + "</b></td>" +
+        "<td class='n'>" + (Math.abs(e.saved) < 0.05 ? "0" : (e.saved > 0 ? "少 " : "多 ") + Math.abs(e.saved).toFixed(1)) + "</td>" +
+        "<td>" + (!e.held_pk ? "高點前已空手" : e.exit ? e.exit + "（指數 " + sg(e.exit_dd) + "）" : "未出場") + "</td>" +
+        "<td>" + (e.exit ? (e.rebuy ? e.rebuy + "（" + sg(e.rebuy_vs_exit) + "）" : "尚未買回") : "—") + "</td>" +
+        "<td>" + (e.rec ? e.rec + "（" + e.w_rec + " 週）" : "進行中") + "</td></tr>";
+    }).join("");
+    return "<div class='tw'><table><caption>買進持有跌逾 " + Math.abs(A.pullback) + "% 的回檔：廣度策略同期跌了多少（" + name + "）" +
+      "<small>每一段從前高算到谷底、再到回到前高；策略跌幅是策略自己在指數前高那一週的淨值，到指數回到前高之前的最低點；" +
+      "「少／多」是兩者差幾個百分點。出場欄是這段回檔裡第一次賣出、當時指數距前高；買回欄是之後第一次進場、相對賣出點的漲跌（負值 = 買得比賣出時低）。" +
+      "圖的跌幅面板在各段谷底標出「持有/策略」跌幅。</small></caption>" +
+      "<thead><tr><th>高點 → 谷底</th><th>買進持有跌幅</th><th>策略同期跌幅</th><th>少跌（點）</th><th>出場</th><th>買回</th><th>回到前高</th></tr></thead><tbody>" + r + "</tbody></table></div>";
+  }
+
   /* host: element to fill; A: backtest of the main line; O: optional second line (official index);
    * o: { key, name (main line, as read in prose), colA, colO, rebuilt (survivorship caveat) } */
   function render(host, A, O, o) {
@@ -124,21 +182,31 @@
     var row = function (lab, fS, fB) {
       return "<tr><td>" + lab + "</td>" + cols.map(function (c) { return "<td class='n'>" + fS(c[0]) + "</td><td class='n'>" + fB(c[0]) + "</td>"; }).join("") + "</tr>";
     };
+    var ratio = function (v) { return v === null || v === undefined ? "—" : v.toFixed(2); };
     var rows = [
-      row("期間報酬", function (x) { return sg(x.strat); }, function (x) { return sg(x.bh); }),
+      row("最大跌幅", function (x) { return "<b>" + sg(x.strat_mdd) + "</b>"; }, function (x) { return "<b>" + sg(x.bh_mdd) + "</b>"; }),
+      row("目前距前高", function (x) { return sg(x.strat_dd_now); }, function (x) { return sg(x.bh_dd_now); }),
+      row("跌逾 " + Math.abs(A.pullback) + "% 回檔的同期跌幅中位數", function (x) { return sg(med(x.episodes.map(function (e) { return e.s_dd; }))); },
+        function (x) { return sg(med(x.episodes.map(function (e) { return e.depth; }))); }),
+      row("年化報酬 ÷ 最大跌幅", function (x) { return ratio(x.strat_ratio); }, function (x) { return ratio(x.bh_ratio); }),
       row("年化報酬", function (x) { return sg(x.strat_cagr); }, function (x) { return sg(x.bh_cagr); }),
-      row("最大跌幅", function (x) { return sg(x.strat_mdd); }, function (x) { return sg(x.bh_mdd); }),
+      row("期間報酬", function (x) { return sg(x.strat); }, function (x) { return sg(x.bh); }),
       row("持有時間", function (x) { return x.exposure.toFixed(0) + "%"; }, function () { return "100%"; }),
       row("完整交易／獲利", function (x) { return x.n_trades + "／" + x.wins; }, function () { return "—"; }),
       row("交易報酬中位數（最好／最差）", function (x) { return x.med_trade === null ? "—" : sg(x.med_trade) + "（" + sg(x.best) + "／" + sg(x.worst) + "）"; }, function () { return "—"; }),
       row("目前", stateTxt, function () { return "持有"; })].join("");
 
     var dC = A.strat_cagr - A.bh_cagr, dM = A.strat_mdd - A.bh_mdd, L = A.last_cross, lastWeek = A.dates[A.dates.length - 1];
-    var t = A.start + " 起 " + A.years + " 年（" + o.name + "，週收盤）：廣度策略 " + sg(A.strat) + "（年化 " + sg(A.strat_cagr) + "），買進持有 " + sg(A.bh) +
-      "（年化 " + sg(A.bh_cagr) + "）；" + (Math.abs(dC) < 1 ? "年化報酬差不多" : "策略年化" + (dC < 0 ? "落後 " : "領先 ") + Math.abs(dC).toFixed(1) + " 個百分點") + "，" +
-      (Math.abs(dM) < 3 ? "最大跌幅" + (Math.abs(dC) < 1 ? "也" : "") + "差不多（" + sg(A.strat_mdd) + " 對 " + sg(A.bh_mdd) + "）：訊號沒有避開最深的那一段下跌。"
-        : dM > 0 ? (dC < 0 ? "但" : "而且") + "最大跌幅較小（" + sg(A.strat_mdd) + " 對 " + sg(A.bh_mdd) + "）。"
-        : "最大跌幅反而較大（" + sg(A.strat_mdd) + " 對 " + sg(A.bh_mdd) + "）。") +
+    var t = A.start + " 起 " + A.years + " 年（" + o.name + "，週收盤），<b>回檔幅度</b>：" +
+      (Math.abs(dM) < 3 ? "廣度策略最大跌幅 " + sg(A.strat_mdd) + "，和買進持有的 " + sg(A.bh_mdd) + " 差不多：訊號沒有避開最深的那一段下跌"
+        : dM > 0 ? "廣度策略最大跌幅 " + sg(A.strat_mdd) + "，買進持有 " + sg(A.bh_mdd) + "，少跌 " + dM.toFixed(1) + " 個百分點"
+        : "廣度策略最大跌幅 " + sg(A.strat_mdd) + "，反而比買進持有的 " + sg(A.bh_mdd) + " 深 " + (-dM).toFixed(1) + " 個百分點") +
+      "；目前" + (A.bh_dd_now > -0.5 ? "指數在高點" : "指數距高點 " + sg(A.bh_dd_now)) + "，策略" + (A.strat_dd_now > -0.5 ? "也在自己的高點" : "距自己的高點 " + sg(A.strat_dd_now)) + "。" +
+      epiTxt(A) +
+      "<b>報酬</b>：廣度策略 " + sg(A.strat) + "（年化 " + sg(A.strat_cagr) + "），買進持有 " + sg(A.bh) + "（年化 " + sg(A.bh_cagr) + "）；" +
+      (Math.abs(dC) < 1 ? "年化報酬差不多" : "策略年化" + (dC < 0 ? "少 " : "多 ") + Math.abs(dC).toFixed(1) + " 個百分點" + (dC < 0 && dM >= 3 ? "，這是少跌的代價" : "")) +
+      (A.strat_ratio !== null && A.bh_ratio !== null ? "；每 1% 最大跌幅換到的年化報酬 " + A.strat_ratio.toFixed(2) + " 對 " + A.bh_ratio.toFixed(2) +
+        (Math.abs(A.strat_ratio - A.bh_ratio) < 0.05 ? "，差不多" : A.strat_ratio > A.bh_ratio ? "，策略較有效率" : "，買進持有較有效率") : "") + "。" +
       "期間 " + A.n_trades + " 次完整交易、" + (A.n_trades && A.wins === A.n_trades ? "全部獲利" : A.wins ? A.wins + " 次獲利" : "沒有一次獲利") +
       (A.whipsaws ? "，其中 " + A.whipsaws + " 次在 " + A.whipsaw_weeks + " 週內就反向出場" + (A.whipsaws > A.n_trades / 2 ? "（多數交易都很短）" : "") : "") +
       "；持有時間 " + A.exposure.toFixed(0) + "%" + (A.exposure < 50 ? "，大半時間空手" : "") + "。";
@@ -169,17 +237,18 @@
       "<div class='legend' style='padding:6px 0 0'><span><i class='swatch' style='background:" + css("--s1") + "'></i>廣度策略</span>" +
       "<span><i class='swatch' style='background:repeating-linear-gradient(90deg," + css("--ink-2") + " 0 4px,transparent 4px 7px)'></i>買進持有（虛線）</span>" +
       "<span><i class='swatch' style='background:" + css("--ink-3") + ";opacity:.3'></i>空手期間</span></div>" +
-      "<div class='xo-eq-c'></div><p class='xo-eq-cap'></p></div>" +
+      "<div class='xo-eq-c'></div><p class='xo-eq-cap'></p></div>" + "<div class='xo-ep'></div>" +
       "<div class='tw'><table><caption>廣度策略與買進持有<small>" + cap + "</small></caption><thead><tr>" + th + "</tr></thead><tbody>" + rows + "</tbody></table></div>" +
       "<details><summary>逐筆交易（" + o.name + "）</summary><ol style='margin:6px 0 0 18px;padding:0'>" + tr + "</ol></details>";
     equityChart(host.querySelector(".xo-eq-c"), pick);
+    host.querySelector(".xo-ep").innerHTML = never(pick) ? "" : epiTable(pick, pickName);
     var gap = pick.strat - pick.bh;
     host.querySelector(".xo-eq-cap").textContent = "上：以" + spc(pickName) + "計算，兩種做法的累積報酬（" + pick.start + " = 100，對數刻度），圖右是到 " + pick.end +
-      " 的期間報酬；下：各自距前高的跌幅。灰底是空手的週，期間報酬為 0，所以策略線在灰底裡是平的。" +
+      " 的期間報酬；下（放大）：各自距前高的跌幅，橫向點線與右側數字是兩者的最深跌幅，數字是各段跌逾 " + Math.abs(pick.pullback) + "% 回檔谷底的「持有/策略」跌幅（太擠時省略）。灰底是空手的週，期間報酬為 0，所以策略線在灰底裡是平的。" +
       (never(pick) ? "這段期間策略全程空手，策略線始終是平的；買進持有期末 " + sg(pick.bh) + "、最深跌幅 " + sg(pick.bh_mdd) + "。"
         : "期末累積報酬 " + sg(pick.strat) + " 對 " + sg(pick.bh) + "，策略" +
           (Math.abs(gap) < 1 ? "和買進持有差不多" : (gap < 0 ? "少 " : "多 ") + Math.abs(gap).toFixed(0) + " 個百分點") +
-          "；最深跌幅 " + sg(pick.strat_mdd) + " 對 " + sg(pick.bh_mdd) + "。") + "滑鼠移到圖上可看各週數字。";
+          "；最深跌幅 " + sg(pick.strat_mdd) + " 對 " + sg(pick.bh_mdd) + "，目前距前高 " + sg(pick.strat_dd_now) + " 對 " + sg(pick.bh_dd_now) + "。") + "滑鼠移到圖上可看各週數字。";
     host.querySelectorAll(".xo-eq-h button").forEach(function (b) {
       b.addEventListener("click", function () { SEL[key] = b.getAttribute("data-x"); render(host, A, O, o); });
     });

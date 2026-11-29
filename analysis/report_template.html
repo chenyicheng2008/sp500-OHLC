@@ -3122,7 +3122,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
 
   /* Sensitivity map of the breadth threshold rule (payload xo_grid, ma_cross.param_study): entry on
    * the y axis, exit on the x axis, colour = annual return minus buy-and-hold (or max drawdown). */
-  var XOG = { k: "avg", m: "x" };
+  var XOG = { k: "avg", m: "mdd" };   // opens on drawdown (asked 2026-11-29: 「強調回檔幅度」)
   function drawXoGrid() {
     var G = D.xo_grid, fig = document.getElementById("f-xog");
     if (!G) { fig.style.display = "none"; return; }
@@ -3186,14 +3186,17 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     var C = G.chosen_row, O = G.original_row, BF = G.best_full, BT = G.best_train;
     document.getElementById("xog-def").textContent = "同一條規則換不同門檻：訊號線是 %>40 週均線" + (G.smooth > 1 ? "的 " + G.smooth + " 週平均" : "（每週讀數）") + "，縱軸是進場門檻（由下往上穿越），橫軸是出場門檻（由上往下跌破），共 " + G.n_pairs +
       " 組。格子的數字是" + (XOG.m === "x" ? "策略年化報酬減買進持有年化報酬（百分點）" : "策略的最大跌幅（%）") + "；滑鼠移到格子上可看各指數的數字。";
-    document.getElementById("xog-cap").textContent = "以 " + keys.length + " 個重建指數平均：" + G.n_pairs + " 組參數中" + (G.beats_bh ? "有 " + G.beats_bh + " 組" : "沒有一組") +
+    var mddTxt = C.mdd !== undefined && G.bh_mdd_avg !== undefined ? "回檔幅度：目前採用的" + R(C) + "在 " + keys.length + " 個重建指數的平均最大跌幅 " + C.mdd.toFixed(1) + "%，買進持有平均 " + G.bh_mdd_avg.toFixed(1) +
+      "%，" + (C.mdd - G.bh_mdd_avg >= 3 ? "少跌 " + (C.mdd - G.bh_mdd_avg).toFixed(1) + " 個百分點" : C.mdd - G.bh_mdd_avg <= -3 ? "反而多跌 " + (G.bh_mdd_avg - C.mdd).toFixed(1) + " 個百分點" : "差不多") +
+      "（跌幅最淺排第 " + G.mdd_rank + "／" + G.n_pairs + "）。" : "";
+    document.getElementById("xog-cap").textContent = (XOG.m === "mdd" ? mddTxt : "") + "以 " + keys.length + " 個重建指數平均：" + G.n_pairs + " 組參數中" + (G.beats_bh ? "有 " + G.beats_bh + " 組" : "沒有一組") +
       "的年化報酬贏過買進持有。全期平均最佳是" + R(BF) + "（每年 " + s1(BF.x) + " 點）" +
       (BF.exp >= 90 && (BF.enter !== C.enter || BF.exit !== C.exit) ? "，但它平均 " + BF.exp.toFixed(0) + "% 的時間都持有、幾乎不出場，接近買進持有" : "") +
       "；目前採用的" + R(C) + (C.rank === 1 ? " 就是第 1 名" : " 排第 " + C.rank) + "（" + s1(C.x) + " 點，平均持有 " + C.exp.toFixed(0) + "% 的時間），" + G.split.slice(0, 4) + " 年以前 " + s1(C.tr) + " 點、之後 " + s1(C.te) + " 點；原本的" + R(O) + " 排第 " + O.rank + "（" + s1(O.x) + " 點）。" +
       (BT.enter !== C.enter || BT.exit !== C.exit
         ? "如果只用 " + G.split.slice(0, 4) + " 年以前的資料挑，會選" + R(BT) + "，之後每年 " + s1(BT.te) + " 點，" + (BT.te < C.te ? "不如" : "優於") + "目前採用的參數。"
         : "只用 " + G.split.slice(0, 4) + " 年以前的資料挑，也會選到同一組。") +
-      "參數是看過全期資料後才挑的，實際用起來的效果通常比這裡差；重建指數另有存活者偏差。表現好的格子連成一片，比單一格子突出更值得參考。";
+      (XOG.m === "mdd" ? "" : mddTxt) + "參數是看過全期資料後才挑的，實際用起來的效果通常比這裡差；重建指數另有存活者偏差。表現好的格子連成一片，比單一格子突出更值得參考。";
   }
 
   // 10/40-week crossover on each panel's cap-weighted line: shared view (ma_cross_view.js, payload ml.xo)

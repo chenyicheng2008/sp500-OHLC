@@ -25,6 +25,9 @@ Once the signal became the 13-week average (「站上 40 週均線比例取13週
 hold); among pairs that really exit, 40 / 25 has the best excess return (-2.3 a year), nearly the
 same before and after 2021 (-2.3 / -2.2), decent neighbours, ~6 points less drawdown.
 
+In use (2026-11-29, 「採用進 55%／出 40%最適參數, 強調回檔幅度」): raw weekly share, 55 / 40. Each run also
+lists the buy-and-hold pullbacks of 15% or more and what the strategy lost in each (`_episodes`).
+
 `backtest()` returns the signals (chart markers), round trips, both equity curves and summary
 statistics; the report wording is generated from these. Used by build_report_data.py (section 03
 panels) and sox_review.py (^SOX, on the S&P 500 semiconductor names' breadth).
@@ -34,9 +37,9 @@ from __future__ import annotations
 
 import pandas as pd
 
-ENTER, EXIT = 50.0, 60.0   # set by the user 2026-11-29 (「40週均線不取13週平均, 且更新參數為入場50%, 出場60%」), raw weekly share;
-                           # before: 20 / 65 (user, 13-week signal),
-                           # before: 40 / 25 (re-picked on the 13-week signal), 55 / 40 (raw weekly share)
+ENTER, EXIT = 55.0, 40.0   # adopted by the user 2026-11-29 (「採用進 55%／出 40%最適參數, 強調回檔幅度」), raw weekly share —
+                           # the grid's 2nd-best pair on the raw signal; tried before it the same day: 20 / 50 (first ask),
+                           # 55 / 40, 40 / 25 and 20 / 65 (13-week signal), 50 / 60 (raw)
 ORIGINAL = (20.0, 50.0)    # the user's first thresholds, marked on the sensitivity map
 GRID = list(range(10, 95, 5))
 SPLIT = "2021-12-31"       # train / test split for the sensitivity study
@@ -48,6 +51,57 @@ def signal_line(breadth: pd.Series) -> pd.Series:
     """the line the thresholds are read on: the SMOOTH-week average of the breadth share"""
     return breadth.rolling(SMOOTH, min_periods=SMOOTH).mean()
 WHIPSAW = 8          # a round trip this short (weeks) counts as a whipsaw
+PULLBACK = -15.0     # buy-and-hold falls at least this deep (%) are listed as pullback episodes
+
+
+def _rebuy(s: pd.Series, hold: pd.Series, ex) -> dict:
+    """after an exit: the next entry, and the index's change from the exit close to it
+    (negative = bought back lower than it sold)"""
+    if ex is None:
+        return {"rebuy": None, "rebuy_vs_exit": None}
+    after = hold[hold.index > ex]
+    nxt = next((d for d, p in zip(after.index, hold.shift(1)[after.index]) if hold[d] == 1 and p == 0), None)
+    if nxt is None:
+        return {"rebuy": None, "rebuy_vs_exit": round(100 * (float(s.iloc[-1]) / float(s[ex]) - 1), 1)}
+    return {"rebuy": nxt.date().isoformat(), "rebuy_vs_exit": round(100 * (float(s[nxt]) / float(s[ex]) - 1), 1)}
+
+
+def _episodes(s: pd.Series, strat: pd.Series, pos: pd.Series, hold: pd.Series) -> list:
+    """Every buy-and-hold fall of PULLBACK or deeper, peak → trough → recovery (None while it
+    lasts), with what the strategy lost over the same weeks (its own level at the index's peak to
+    its lowest point before the index recovered), whether it held at the peak and at the trough,
+    and its first exit inside the fall with the index's distance from the peak then."""
+    iso = lambda d: d.date().isoformat()
+    out, peak_i, n = [], 0, len(s)
+    v = s.values
+    i = 1
+    while i < n:
+        if v[i] >= v[peak_i]:
+            peak_i = i; i += 1; continue
+        j = i
+        while j < n and v[j] < v[peak_i]:
+            j += 1
+        seg = s.iloc[peak_i:j]                       # peak … last week below it
+        tr = seg.idxmin()
+        depth = 100 * (float(seg.min()) / float(v[peak_i]) - 1)
+        if depth <= PULLBACK:
+            pk = s.index[peak_i]
+            st = strat.iloc[peak_i:j]
+            sdd = 100 * (float(st.min()) / float(strat.iloc[peak_i]) - 1)
+            ex = next((d for d in hold.index[peak_i + 1:j] if hold[d] == 0 and hold.shift(1)[d] == 1), None)
+            out.append({
+                "peak": iso(pk), "trough": iso(tr), "rec": iso(s.index[j]) if j < n else None,
+                "depth": round(depth, 1), "s_dd": round(sdd, 1),
+                "w_fall": int(round((tr - pk).days / 7)),
+                "w_rec": int(round((s.index[j] - tr).days / 7)) if j < n else None,
+                "held_pk": bool(pos.iloc[peak_i] == 1), "held_tr": bool(pos[tr] == 1),
+                "exit": iso(ex) if ex is not None else None,
+                "exit_dd": round(100 * (float(s[ex]) / float(v[peak_i]) - 1), 1) if ex is not None else None,
+                "saved": round(sdd - depth, 1),
+                **_rebuy(s, hold, ex),
+            })
+        peak_i = j; i = j + 1
+    return out
 
 
 def _mdd(x: pd.Series) -> float:
@@ -105,6 +159,8 @@ def backtest(level: pd.Series, breadth: pd.Series, enter: float = ENTER, exit_: 
     done = [t["ret"] for t in trades]
     wins = [x for x in done if x > 0]
     last = crosses[-1] if crosses else None
+    eps = _episodes(s, strat, pos, hold)
+    ratio = lambda c, m: round(c / -m, 2) if m < 0 else None
     return {
         "enter": enter, "exit": exit_, "smooth": SMOOTH, "start": iso(s.index[0]), "end": iso(s.index[-1]), "weeks": int(len(s)),
         "years": round(yrs, 1),
@@ -112,6 +168,10 @@ def backtest(level: pd.Series, breadth: pd.Series, enter: float = ENTER, exit_: 
         "strat_cagr": round(cagr(strat), 1), "bh_cagr": round(cagr(bh), 1),
         "strat_mdd": round(100 * _mdd(strat), 1), "bh_mdd": round(100 * _mdd(bh), 1),
         "exposure": round(100 * float(pos.mean()), 0),
+        "strat_dd_now": round(100 * float(strat.iloc[-1] / strat.cummax().iloc[-1] - 1), 1),
+        "bh_dd_now": round(100 * float(dd.iloc[-1]), 1),
+        "strat_ratio": ratio(cagr(strat), 100 * _mdd(strat)), "bh_ratio": ratio(cagr(bh), 100 * _mdd(bh)),
+        "pullback": PULLBACK, "episodes": eps,
         "n_trades": len(trades), "wins": len(wins),
         "med_trade": round(float(pd.Series(done).median()), 1) if done else None,
         "best": max(done) if done else None, "worst": min(done) if done else None,
@@ -151,6 +211,7 @@ def param_study(series: dict) -> dict:
     for k, df in data.items():
         cag, mdd = [], []
         bh_full = None
+        bh_mdd = 100 * _mdd(df["s"] / df["s"].iloc[0])
         for en in GRID:
             rc, rm = [], []
             for ex in GRID:
@@ -161,17 +222,20 @@ def param_study(series: dict) -> dict:
                 tr = _stats(sr[:SPLIT], r[:SPLIT]); te = _stats(sr[SPLIT:], r[SPLIT:])
                 bh_full = b
                 rc.append(round(c, 1)); rm.append(round(m, 1))
-                a = avg.setdefault((en, ex), {"x": [], "tr": [], "te": [], "exp": []})
+                a = avg.setdefault((en, ex), {"x": [], "tr": [], "te": [], "exp": [], "mdd": []})
+                a["mdd"].append(m)
                 a["x"].append(c - b); a["tr"].append(tr[0] - tr[1]); a["te"].append(te[0] - te[1])
                 a["exp"].append(100 * float(_run(df["s"], df["p"], en, ex)[2].mean()))
             cag.append(rc); mdd.append(rm)
-        out["series"][k] = {"cagr": cag, "mdd": mdd, "bh": round(bh_full, 1),
+        out["series"][k] = {"cagr": cag, "mdd": mdd, "bh": round(bh_full, 1), "bh_mdd": round(bh_mdd, 1),
                             "start": df.index[0].date().isoformat(), "end": df.index[-1].date().isoformat()}
-    mean = {pr: {m: sum(v[m]) / len(v[m]) for m in ("x", "tr", "te", "exp")} for pr, v in avg.items()}
+    mean = {pr: {m: sum(v[m]) / len(v[m]) for m in ("x", "tr", "te", "exp", "mdd")} for pr, v in avg.items()}
     pick = lambda m: max(mean, key=lambda pr: mean[pr][m])
-    row = lambda pr: {"enter": pr[0], "exit": pr[1], **{m: round(mean[pr][m], 1) for m in ("x", "tr", "te", "exp")},
+    row = lambda pr: {"enter": pr[0], "exit": pr[1], **{m: round(mean[pr][m], 1) for m in ("x", "tr", "te", "exp", "mdd")},
                       "rank": 1 + sorted(mean, key=lambda q: -mean[q]["x"]).index(pr)}
     out.update({"n_pairs": len(mean), "best_full": row(pick("x")), "best_train": row(pick("tr")),
                 "chosen_row": row((ENTER, EXIT)), "original_row": row(ORIGINAL),
-                "beats_bh": sum(1 for v in mean.values() if v["x"] > 0)})
+                "beats_bh": sum(1 for v in mean.values() if v["x"] > 0),
+                "bh_mdd_avg": round(sum(s["bh_mdd"] for s in out["series"].values()) / len(out["series"]), 1),
+                "mdd_rank": 1 + sorted(mean, key=lambda q: -mean[q]["mdd"]).index((ENTER, EXIT))})
     return out

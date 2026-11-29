@@ -543,6 +543,25 @@ invested). 2026-11-27: S&P 500 rebuilt 2.3%/y vs 16.3 (12 trades, 7 whipsaws, ju
 b&h -48.3; cash since 2026-03-20); AI hardware 16.5 vs 39.3 (mdd -25.4 vs -50.8; sold 10-16); ^SOX
 12.4 vs 27.2. User-set; keep unless asked.
 
+**Adopted: raw weekly signal, enter 55% / exit 40%, drawdown first** (user, 2026-11-29: 「採用進 55%／出
+40%最適參數, 強調回檔幅度, 重寫各報告」). This is the setting in use; keep it unless asked. `backtest()` adds
+`episodes` (every buy-and-hold fall ≥ `PULLBACK` = 15%: peak → trough → recovery, the strategy's loss
+over the same weeks from its own level at the index peak, held at peak / trough, first exit inside
+the fall with the index's distance then, next re-entry vs the exit close), `strat_dd_now` /
+`bh_dd_now`, and `strat_ratio` / `bh_ratio` (annual return ÷ |max drawdown|); `param_study()` adds
+mean `mdd` per pair, `bh_mdd_avg`, `mdd_rank`. The view leads with 「回檔幅度」 (max drawdown, distance
+from the high now, the episodes sentence — 「谷底前已經空手」 vs 「谷底時仍持有…跟著跌滿」, and
+「甚至跌得更深…訊號在谷底才賣出」 when the strategy lost more), then 「報酬」 (「這是少跌的代價」 only
+when it lagged *and* fell ≥3 points less); stats table opens with drawdown rows; an episode table
+follows the chart; the drawdown panel is taller, with both max drawdowns as dotted lines and
+「持有/策略」 depths at each trough. The heatmap opens on 最大跌幅 with a drawdown sentence first.
+2026-11-27: grid rank 2 (-3.0 a year), average mdd -22.6 vs -41.2 (27th shallowest of 272).
+S&P 500 rebuilt mdd -20.2 vs -31.4, 11.4%/y vs 16.3, 4 pullbacks, out before the trough in 3 (the
+2025-04 one it sold at the trough, -20.2 vs -18.3), holding since 2025-05-16; tech -22.8 vs -34.2,
+sold 11-20; semis -22.5 vs -48.3 at the same 31.8%/y, 9 pullbacks, out in 6 (2022: -21.6 vs -48.3),
+sold 10-23, now -14.1 vs -31.9 from the highs; AI hardware -25.0 vs -50.8; ^SOX -24.8 vs -45.2,
+26.2%/y vs 27.2. Re-entries mostly bought back above the exit (median +6-8%).
+
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
 `sector_semi_sim.csv` (payload `sector_sim`, one row per simulated sector): the same group
