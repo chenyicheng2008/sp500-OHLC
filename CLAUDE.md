@@ -562,6 +562,16 @@ sold 11-20; semis -22.5 vs -48.3 at the same 31.8%/y, 9 pullbacks, out in 6 (202
 sold 10-23, now -14.1 vs -31.9 from the highs; AI hardware -25.0 vs -50.8; ^SOX -24.8 vs -45.2,
 26.2%/y vs 27.2. Re-entries mostly bought back above the exit (median +6-8%).
 
+## Briefing deck (asked 2026-11-29: 「…為主題生簡報用HTML 及PPT」)
+
+A one-off 17-slide deck on the topics the user listed (趨勢與背離, 廣度策略 55/40 and its heatmap, 集中度,
+類股, 領導地圖, AI 硬體多空結構, 多空排列差 daily/weekly, 時間序列, 預警, 背離定義, 成分股名單). HTML: a Slides
+artifact, https://claude.ai/artifact/2YQ932Wf3n9qpvuSWuwGVZ (its own export also gives an editable .pptx).
+PPT: `analysis/reports/briefing_2026-11-27.pptx`, one full-slide picture per slide plus speaker notes
+(not editable). Charts are screenshots of the 2026-11-27 report; the slide text is typed from that
+report's generated read-outs, so the deck is dated and is **not** rebuilt by the pipeline. A new data
+date needs a new deck.
+
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
 `sector_semi_sim.csv` (payload `sector_sim`, one row per simulated sector): the same group
