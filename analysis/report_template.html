@@ -3117,7 +3117,8 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     var host = document.getElementById("xo-" + id), XO0 = ML && ML.xo ? ML.xo : {};
     if (!host || !window.XO) return;
     var pre = cfg.pre || "S&P 500", nm = (/^[A-Za-z]/.test(pre) ? " " : "") + pre + (/[A-Za-z0-9]$/.test(pre) ? " " : "");
-    XO.render(host, XO0.cw, XO0.off_cw, { key: id, name: "重建" + nm + "市值加權", colA: "重建",
+    var brd = (cfg.pre || "S&P 500") + (/[A-Za-z0-9]$/.test(cfg.pre || "S&P 500") ? " " : "") + "成分股";
+    XO.render(host, XO0.cw, XO0.off_cw, { key: id, breadth: brd, name: "重建" + nm + "市值加權", colA: "重建",
       colO: XO0.off_cw && cfg.offSyms ? cfg.offSyms.split("／")[0] : "官方", rebuilt: true });
   }
 
@@ -3169,7 +3170,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
         "'></i>" + x.name + (x.dash ? "（虛線）" : "") + "</span>";
     };
     document.getElementById("lg-" + id).innerHTML = P.top.map(sw).join("") + P.bot.map(sw).join("") +
-      (wk && ML.xo && ML.xo.cw ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>10 週均線在 40 週之上（交叉策略持有）</span>" +
+      (wk && ML.xo && ML.xo.cw ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>%>10 週均線高於 %>40 週（策略持有）</span>" +
         "<span style='color:" + css("--pos") + "'>▲</span><span>買進</span><span style='color:" + css("--neg") + "'>▼</span><span>賣出</span>" : "");
     renderXo(id, ML, cfg);
     var chg = function (v) { var a = v.filter(function (x) { return x !== null; }); return pct(100 * (a[a.length - 1] / a[0] - 1), 0); };

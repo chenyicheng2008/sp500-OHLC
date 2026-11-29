@@ -1,4 +1,5 @@
-/* 10/40-week moving-average crossover: read-out, table and trade list, plus the chart signal arrays.
+/* Breadth crossover (% of members above their 10-week MA vs above their 40-week MA), traded on an
+ * index: read-out, table, trade list, equity chart and the chart signal arrays.
  * One implementation for the S&P 500 report (section 03 panels) and the ^SOX review; inlined at
  * build time through __XO_JS__. Data come from analysis/ma_cross.py's backtest(); every clause is
  * chosen from the numbers, never typed. */
@@ -134,27 +135,28 @@
     var dC = A.strat_cagr - A.bh_cagr, dM = A.strat_mdd - A.bh_mdd, L = A.last_cross, lastWeek = A.dates[A.dates.length - 1];
     var t = A.start + " 起 " + A.years + " 年（" + o.name + "，週收盤）：交叉策略 " + sg(A.strat) + "（年化 " + sg(A.strat_cagr) + "），買進持有 " + sg(A.bh) +
       "（年化 " + sg(A.bh_cagr) + "）；" + (Math.abs(dC) < 1 ? "年化報酬差不多" : "策略年化" + (dC < 0 ? "落後 " : "領先 ") + Math.abs(dC).toFixed(1) + " 個百分點") + "，" +
-      (Math.abs(dM) < 3 ? "最大跌幅" + (Math.abs(dC) < 1 ? "也" : "") + "差不多（" + sg(A.strat_mdd) + " 對 " + sg(A.bh_mdd) + "）：均線交叉太慢，躲不過急跌。"
+      (Math.abs(dM) < 3 ? "最大跌幅" + (Math.abs(dC) < 1 ? "也" : "") + "差不多（" + sg(A.strat_mdd) + " 對 " + sg(A.bh_mdd) + "）：訊號沒有避開最深的那一段下跌。"
         : dM > 0 ? (dC < 0 ? "但" : "而且") + "最大跌幅較小（" + sg(A.strat_mdd) + " 對 " + sg(A.bh_mdd) + "）。"
         : "最大跌幅反而較大（" + sg(A.strat_mdd) + " 對 " + sg(A.bh_mdd) + "）。") +
       "期間 " + A.n_trades + " 次完整交易、" + (A.n_trades && A.wins === A.n_trades ? "全部獲利" : A.wins ? A.wins + " 次獲利" : "沒有一次獲利") +
-      (A.whipsaws ? "，其中 " + A.whipsaws + " 次在 " + A.whipsaw_weeks + " 週內就反向出場" : "") + "；持有時間 " + A.exposure.toFixed(0) + "%。";
+      (A.whipsaws ? "，其中 " + A.whipsaws + " 次在 " + A.whipsaw_weeks + " 週內就反向出場" + (A.whipsaws > A.n_trades / 2 ? "（多數交易都很短）" : "") : "") +
+      "；持有時間 " + A.exposure.toFixed(0) + "%" + (A.exposure < 50 ? "，大半時間空手" : "") + "。";
     if (L) {
       var lastT = A.trades.length ? A.trades[A.trades.length - 1] : null;
       t += "目前" + (A.holding ? "持有" : "空手") + "：最近一次" + (L.k === "buy" ? "買進" : "賣出") + "訊號在 " + L.d + (L.d === lastWeek ? "，就是最新這一週" : "") +
-        (L.dd > -0.5 ? "，當時指數就在高點" : "，當時指數距高點 " + sg(L.dd)) + (A.holding && A.open ? "，這筆持有到現在 " + sg(A.open.ret) : "") +
+        (L.dd > -0.5 ? "，當時指數就在高點" : "，當時指數距高點 " + sg(L.dd)) + (A.holding && A.open ? (A.open.weeks === 0 ? "，本週收盤才進場" : "，這筆持有到現在 " + sg(A.open.ret)) : "") +
         (!A.holding && lastT ? "，賣出的這一筆從 " + lastT.entry + " 起 " + sg(lastT.ret) : "") + "。";
     }
     if (O && O.holding !== A.holding) t += o.colO + " 的訊號目前和" + o.colA + "不同（" + stateTxt(O) + "）。";
-    var cap = "以週收盤判斷，訊號出現當週收盤成交，空手期間報酬以 0 計；不含交易成本、稅與現金利息。起點是 40 週均線算得出的第一週，策略依當週狀態起始，和買進持有涵蓋同樣的週數。" +
-      "交易只有個位數次，結果對起點與參數很敏感" +
+    var cap = "以週收盤判斷，訊號出現當週收盤成交，空手期間報酬以 0 計；不含交易成本、稅與現金利息。訊號是" + o.breadth + "站上 10 週與 40 週均線的比例（上方圖下半的兩條線），報酬算在" + o.name + "上。起點是兩條比例都有讀數的第一週，策略依當週狀態起始，和買進持有涵蓋同樣的週數。" +
+      (A.n_trades < 10 ? "交易只有個位數次，結果對起點與參數很敏感" : "共 " + A.n_trades + " 次交易，若計入交易成本，策略報酬還會更低") +
       (o.rebuilt ? "；重建指數用今天的成分名單回推（存活者偏差），兩邊都偏高，比的是同一條線上的進出效果。" : "。");
     var tr = A.trades.concat(A.open ? [A.open] : []).map(function (x) {
       return "<li>" + x.entry + (x.initial ? "（期初持有）" : "") + " → " + (x.exit || "持有中") + "：" + sg(x.ret) + "，" + x.weeks + " 週</li>";
     }).join("");
     var key = o.key || "x", pick = O && SEL[key] === "O" ? O : A, pickName = pick === O ? o.colO : o.name;
     var spc = function (t) { return (/^[A-Za-z0-9^]/.test(t) ? " " : "") + t + (/[A-Za-z0-9]$/.test(t) ? " " : ""); };
-    host.innerHTML = "<h4>均線交叉模擬：10 週均線向上穿越 40 週均線買進，向下穿越賣出</h4><p>" + t + "</p>" +
+    host.innerHTML = "<h4>廣度交叉模擬：" + o.breadth + "站上 10 週均線的比例高於站上 40 週均線的比例時持有，低於時賣出</h4><p>" + t + "</p>" +
       "<div class='xo-eq'><div class='xo-eq-h'><b>模擬報酬：交叉策略與買進持有</b>" +
       (O ? "<span class='rb-row' style='display:inline-flex;margin:0 0 0 10px'><button type='button' data-x='A'" + (pick === A ? " class='on'" : "") + ">" + o.colA +
         "</button><button type='button' data-x='O'" + (pick === O ? " class='on'" : "") + ">" + o.colO + "</button></span>" : "") + "</div>" +

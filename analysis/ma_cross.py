@@ -1,24 +1,27 @@
-"""10-week / 40-week moving-average crossover on a weekly index level.
+"""Breadth crossover: hold a cap-weighted index while the share of members above their 10-week
+average is above the share above their 40-week average, cash otherwise.
 
-Asked 2026-11-29: 「模擬各指數10週均線突破40週均線買, 反之賣出之加權指數報酬分析, 並圖示於相關章節」.
+Asked 2026-11-29: 「模擬各指數10週均線突破40週均線買, 反之賣出之加權指數報酬分析, 並圖示於相關章節」, then
+「策略是站上均線比例, 重算報酬」 — the 10/40 lines are the panels' breadth lines (% of members
+above the 10-week / 40-week MA), not moving averages of the index itself.
 
 Rule, on weekly closes (W-FRI):
-    hold  while MA10 > MA40, decided at a week's close and applied from the next week's return
-          (the trade is taken at the close of the week the cross shows up);
+    hold  while %>10-week MA > %>40-week MA, decided at a week's close and applied from the next
+          week's index return (the trade is taken at the close of the week the cross shows up);
     cash  otherwise, at 0% (no interest, no costs, no taxes).
-The test starts at the first week both averages exist, in the state the rule gives that week,
-so strategy and buy-and-hold cover exactly the same weeks.
+The test starts at the first week the index and both breadth lines exist, in the state the rule
+gives that week, so strategy and buy-and-hold cover exactly the same weeks.
 
-`backtest()` returns the crosses (for the chart markers), the round-trip trades and the summary
-statistics; the report wording is generated from these. Used by build_report_data.py (section 03
-panels) and sox_review.py (^SOX).
+`backtest()` returns the crosses (for the chart markers), the round-trip trades, both equity
+curves and the summary statistics; the report wording is generated from these. Used by
+build_report_data.py (section 03 panels) and sox_review.py (^SOX, on the S&P 500 semiconductor
+names' breadth).
 """
 
 from __future__ import annotations
 
 import pandas as pd
 
-FAST, SLOW = 10, 40
 WHIPSAW = 8          # a round trip this short (weeks) counts as a whipsaw
 
 
@@ -26,13 +29,12 @@ def _mdd(x: pd.Series) -> float:
     return float((x / x.cummax() - 1).min())
 
 
-def backtest(level: pd.Series, fast: int = FAST, slow: int = SLOW) -> dict | None:
-    s = level.dropna().astype(float)
-    if len(s) < slow + 26:
+def backtest(level: pd.Series, fast: pd.Series, slow: pd.Series) -> dict | None:
+    """level: weekly index closes; fast / slow: % of members above their 10- / 40-week MA."""
+    df = pd.concat({"s": level, "f": fast, "l": slow}, axis=1).dropna().astype(float)
+    if len(df) < 52:
         return None
-    f, l = s.rolling(fast).mean(), s.rolling(slow).mean()
-    ok = l.notna()
-    s, f, l = s[ok], f[ok], l[ok]
+    s, f, l = df["s"], df["f"], df["l"]
     hold = (f > l).astype(int)
     r = s.pct_change().fillna(0.0)
     pos = hold.shift(1).fillna(hold.iloc[0])
@@ -66,7 +68,7 @@ def backtest(level: pd.Series, fast: int = FAST, slow: int = SLOW) -> dict | Non
     wins = [x for x in done if x > 0]
     last = crosses[-1] if crosses else None
     return {
-        "fast": fast, "slow": slow, "start": iso(s.index[0]), "end": iso(s.index[-1]), "weeks": int(len(s)),
+        "start": iso(s.index[0]), "end": iso(s.index[-1]), "weeks": int(len(s)),
         "years": round(yrs, 1),
         "strat": round(100 * (float(strat.iloc[-1]) - 1), 1), "bh": round(100 * (float(bh.iloc[-1]) - 1), 1),
         "strat_cagr": round(cagr(strat), 1), "bh_cagr": round(cagr(bh), 1),

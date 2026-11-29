@@ -366,7 +366,7 @@ def main() -> None:
 
     # breadth inside the group we can measure: the S&P 500 semiconductor names (the same 18 as
     # the rebuilt index), not ^SOX's own members -- several of those are not in our data
-    breadth, mcc = None, None
+    breadth, mcc, xo = None, None, None
     sd_p, sw_p, all_p = A / "breadth_daily_semi.csv", A / "breadth_long_weekly_semi.csv", A / "breadth_daily.csv"
     if sd_p.exists() and sw_p.exists() and all_p.exists():
         sd = pd.read_csv(sd_p, index_col=0, parse_dates=True)
@@ -391,6 +391,9 @@ def main() -> None:
             "p40_last_as_low": last_as_low(p40), "skip": 13,
         }
         mcc = mcclellan_study(sd["mcclellan_osc"], sd["mcclellan_sum"], c.reindex(sd.index))
+        # breadth crossover traded on ^SOX: the S&P 500 semiconductor names' %>10-week vs %>40-week
+        # MA (the lines this page's breadth chart draws); ^SOX's own weekly closes, cut at the members' date
+        xo = xo_backtest(c[c.index <= sd.index[-1]].resample("W-FRI").last(), p10, p40)
 
     # 多空排列差 of ^SOX's own members (asked 2026-11-24: 「費半分析加入多空排列差分析」)
     sq_all = members_file()
@@ -412,7 +415,7 @@ def main() -> None:
         "ep_low": cur_ep["depth"] if cur_ep else None, "ep_trough": cur_ep["trough"] if cur_ep else None, "episodes": eps, "rank": rank, "n_eps": len(eps),
         "big_day": BIG_DAY, "by_year": [{"year": y, "n": by_year.get(y, 0)} for y in years],
         "worst": worst, "worst_rank_last": int((r < r.iloc[-1]).sum()) + 1 if r.iloc[-1] < 0 else None,
-        "long": long, "xo": xo_backtest(w), "candles": candles, "events": events, "comp": comp, "breadth": breadth, "mcc": mcc, "spread": spread,
+        "long": long, "xo": xo, "candles": candles, "events": events, "comp": comp, "breadth": breadth, "mcc": mcc, "spread": spread,
     }
 
     tpl = (REPO / "analysis" / "report_template.html").read_text(encoding="utf-8")
@@ -1138,9 +1141,9 @@ td.l{text-align:left; white-space:normal; min-width:220px}
     $("long-lg").innerHTML = "<span><i class='swatch' style='background:" + c1 + "'></i>^SOX 週收盤</span>" +
       (reb ? "<span><i class='swatch' style='background:repeating-linear-gradient(90deg," + cR + " 0 5px,transparent 5px 8px)'></i>重建 S&amp;P 500 半導體指數（虛線）</span>" : "") +
       "<span><i class='swatch' style='background:" + neg + ";opacity:.5'></i>距歷史高點</span>" +
-      (D.xo ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>10 週均線在 40 週之上（交叉策略持有）</span>" +
+      (D.xo ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>半導體 %>10 週均線高於 %>40 週（策略持有）</span>" +
         "<span style='color:" + css("--pos") + "'>▲</span><span>買進</span><span style='color:" + css("--neg") + "'>▼</span><span>賣出</span>" : "");
-    if (window.XO) XO.render($("xo-sox"), D.xo, null, { key: "sox", name: "^SOX", colA: "^SOX", rebuilt: false });
+    if (window.XO) XO.render($("xo-sox"), D.xo, null, { key: "sox", breadth: "S&P 500 半導體 " + (D.breadth ? D.breadth.n + " 檔" : "成分股"), name: "^SOX", colA: "^SOX", rebuilt: false });
     $("long-cap").textContent = "圖右的百分比是目前畫面範圍內的漲跌；按鈕只改變畫面範圍，表格與文字是全期數字。";
   }
   function drawK() {
