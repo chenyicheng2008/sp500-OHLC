@@ -1,4 +1,4 @@
-<title>標普500市場內部檢視</title>
+<title>美股指數市場內部檢視</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -115,6 +115,12 @@ nav a .n{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ac
 .rb-row select{font:inherit; font-size:12px; padding:3px 6px; border-radius:3px; border:1px solid var(--rule-strong);
   background:var(--surface); color:var(--ink); max-width:100%}
 .rb-row label{font-size:12px; color:var(--ink-3)}
+.xo{padding:4px 20px 18px; border-top:1px solid var(--rule)}
+.xo h4{font-size:14px; margin:14px 0 6px}
+.xo p{font-size:13.5px; color:var(--ink-2); margin:6px 0; max-width:78ch}
+.xo .tw{margin-top:10px}
+.xo details{margin-top:8px; font-size:13px; color:var(--ink-2)}
+.xo details summary{cursor:pointer; color:var(--ink-3)}
 #t-ewcw-s td.sep{color:var(--ink-3); text-align:center; font-size:12px}
 #t-ewcw-s th:nth-child(2),#t-ewcw-s th:nth-child(3),#t-ewcw-s td:nth-child(2),#t-ewcw-s td:nth-child(3){text-align:left}
 .rb-row button:focus-visible,.rangebar svg:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
@@ -356,6 +362,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     <div class="legend" id="lg-ma"></div>
     <div class="panel-body"><div id="c-ma"></div></div>
     <figcaption id="cap-ma"></figcaption>
+    <div class="xo" id="xo-ma"></div>
   </figure>
 
   <figure class="panel" id="f-mt">
@@ -368,6 +375,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     <div class="legend" id="lg-mt"></div>
     <div class="panel-body"><div id="c-mt"></div></div>
     <figcaption id="cap-mt"></figcaption>
+    <div class="xo" id="xo-mt"></div>
   </figure>
 
   <figure class="panel" id="f-ms">
@@ -380,6 +388,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     <div class="legend" id="lg-ms"></div>
     <div class="panel-body"><div id="c-ms"></div></div>
     <figcaption id="cap-ms"></figcaption>
+    <div class="xo" id="xo-ms"></div>
   </figure>
 
   <figure class="panel" id="f-mh">
@@ -392,6 +401,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     <div class="legend" id="lg-mh"></div>
     <div class="panel-body"><div id="c-mh"></div></div>
     <figcaption id="cap-mh"></figcaption>
+    <div class="xo" id="xo-mh"></div>
   </figure>
 
   <div class="grid2">
@@ -645,6 +655,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
 
 <script>window.__SPX__=__REPORT_DATA__;window.__VIEW__="__REPORT_VIEW__";</script>
 <script>__MCC_JS__</script>
+<script>__XO_JS__</script>
 <script>
 (function () {
   "use strict";
@@ -3097,6 +3108,16 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
 
   /* 站上均線比例 + 指數：週線長期（2015 起）或日線（近兩年），可調時間範圍 ---------- */
   var MA_BASIS = {};
+
+  // 10/40-week crossover on each panel's cap-weighted line: shared view (ma_cross_view.js, payload ml.xo)
+  function renderXo(id, ML, cfg) {
+    var host = document.getElementById("xo-" + id), XO0 = ML && ML.xo ? ML.xo : {};
+    if (!host || !window.XO) return;
+    var pre = cfg.pre || "S&P 500", nm = (/^[A-Za-z]/.test(pre) ? " " : "") + pre + (/[A-Za-z0-9]$/.test(pre) ? " " : "");
+    XO.render(host, XO0.cw, XO0.off_cw, { name: "重建" + nm + "市值加權", colA: "重建",
+      colO: XO0.off_cw && cfg.offSyms ? cfg.offSyms.split("／")[0] : "官方", rebuilt: true });
+  }
+
   function drawMaPanel(cfg) {
     var ML = cfg.ML, id = cfg.id, s1 = css("--s1"), s2 = css("--s2"), s3 = css("--s3"), cI = css("--ink-2"), cE = css("--s4");
     if (!MA_BASIS[id]) MA_BASIS[id] = ML ? "w" : "d";
@@ -3131,7 +3152,12 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     var draw = function () {
       var r = rangeOf(P.key, P.dates.length);
       var cut = function (x) { return Object.assign({}, x, { values: sliceIdx(x.values, r) }); };
-      twoPanel(document.getElementById("c-" + id), { dates: sliceIdx(P.dates, r), top: P.top.map(cut), bot: P.bot.map(cut) });
+      var sig = null, X0 = wk && ML.xo && window.XO ? ML.xo.cw : null;
+      if (X0) {                                        // the crossover on the rebuilt cap-weighted line, aligned to the chart dates
+        var SG = XO.sig(P.dates, X0);
+        sig = { hold: sliceIdx(SG.hold, r), mark: sliceIdx(SG.mark, r), on: sliceIdx(ML.cw, r) };
+      }
+      twoPanel(document.getElementById("c-" + id), { dates: sliceIdx(P.dates, r), top: P.top.map(cut), bot: P.bot.map(cut), sig: sig });
     };
     rangeBar(document.getElementById("rb-" + id), P.key, P.dates, P.bot[0].values, P.presets, P.unit, draw);
     draw();
@@ -3139,7 +3165,10 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
       return "<span><i class='swatch' style='background:" + (x.dash ? "repeating-linear-gradient(90deg," + x.color + " 0 5px,transparent 5px 8px)" : x.color) +
         "'></i>" + x.name + (x.dash ? "（虛線）" : "") + "</span>";
     };
-    document.getElementById("lg-" + id).innerHTML = P.top.map(sw).join("") + P.bot.map(sw).join("");
+    document.getElementById("lg-" + id).innerHTML = P.top.map(sw).join("") + P.bot.map(sw).join("") +
+      (wk && ML.xo && ML.xo.cw ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>10 週均線在 40 週之上（交叉策略持有）</span>" +
+        "<span style='color:" + css("--pos") + "'>▲</span><span>買進</span><span style='color:" + css("--neg") + "'>▼</span><span>賣出</span>" : "");
+    renderXo(id, ML, cfg);
     var chg = function (v) { var a = v.filter(function (x) { return x !== null; }); return pct(100 * (a[a.length - 1] / a[0] - 1), 0); };
     var cap;
     if (wk) {
@@ -3208,8 +3237,28 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
       if (sr.thin) at.opacity = 0.75;
       svg.appendChild(el("path", at));
     };
+    if (o.sig) {                                       // 10/40-week crossover: shade holding weeks
+      var hs = o.sig.hold, pc = css("--pos"), run = -1;
+      for (var hi2 = 0; hi2 <= n; hi2++) {
+        var on = hi2 < n && hs[hi2] === 1;
+        if (on && run < 0) run = hi2;
+        if (!on && run >= 0) {
+          var xa = X(Math.max(0, run - 0.5)), xb = X(Math.min(n - 1, hi2 - 0.5));
+          svg.appendChild(el("rect", { x: xa, y: top.y, width: Math.max(1, xb - xa), height: top.h, fill: pc, opacity: 0.08 }));
+          run = -1;
+        }
+      }
+    }
     o.top.forEach(function (sr) { path(sr, LY); });
     o.bot.forEach(function (sr) { path(sr, PY); });
+    if (o.sig) {
+      o.sig.mark.forEach(function (k, i) {
+        var v = o.sig.on[i]; if (!k || !v) return;
+        var x = X(i), y = LY(v), up = k === "buy", c = up ? css("--pos") : css("--neg"), d = up ? 1 : -1, yy = y + d * 9;
+        svg.appendChild(el("path", { d: "M" + x + " " + (yy - d * 5) + "L" + (x - 5) + " " + (yy + d * 3) + "L" + (x + 5) + " " + (yy + d * 3) + "Z",
+          fill: c, stroke: css("--surface"), "stroke-width": 0.8 }));
+      });
+    }
     var lastIdx = function (v) { var j = v.length - 1; while (j > 0 && (v[j] === null || v[j] === undefined)) j--; return j; };
     var endLabels = function (list, Y, fmt) {
       var labs = list.map(function (sr) { var j = lastIdx(sr.values); return { y: Y(sr.values[j]), c: sr.color, dash: sr.dash, t: fmt(sr, j) }; })

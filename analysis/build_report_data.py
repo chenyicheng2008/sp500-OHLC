@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 
 from ewcw import study as ewcw_study
+from ma_cross import backtest as xo_backtest
 from mcclellan import study as mcclellan_study
 
 REPO = Path(__file__).resolve().parent.parent
@@ -182,6 +183,9 @@ def main() -> None:
               "partial": bool(lw.index[-1] > pd.Timestamp(payload["asof"])),
               "pctile": {k: round(float(100 * (lw[c] < lw[c].iloc[-1]).mean()), 0) for k, c in trio},
               "median": {k: round(float(lw[c].median()), 1) for k, c in trio}}
+        # 10/40-week crossover on the cap-weighted lines (ma_cross.py); the official line when present
+        ml["xo"] = {k: xo_backtest(lw[c]) for k, c in (("cw", "cap_weighted"), ("off_cw", "official_cw"))
+                    if c in lw and lw[c].notna().sum() > 70}
         # the daily view at full resolution (the 1-year chart series above are thinned)
         bd = daily_df[daily_df["pct_above_20dma"].notna()]
         ml["daily"] = {"dates": [x.strftime("%Y-%m-%d") for x in bd.index],

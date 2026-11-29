@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 
 from breadth_sector import pivot, drop_empty_sessions
+from ma_cross import backtest as xo_backtest
 from mcclellan import study as mcclellan_study
 from regime_backtest import BIG_DROP, H, declustered, fwd_max_dd, rank_corr
 from trend_regime import DAILY_MA, WEEKLY_MA, classify, shares as state_shares
@@ -411,13 +412,14 @@ def main() -> None:
         "ep_low": cur_ep["depth"] if cur_ep else None, "ep_trough": cur_ep["trough"] if cur_ep else None, "episodes": eps, "rank": rank, "n_eps": len(eps),
         "big_day": BIG_DAY, "by_year": [{"year": y, "n": by_year.get(y, 0)} for y in years],
         "worst": worst, "worst_rank_last": int((r < r.iloc[-1]).sum()) + 1 if r.iloc[-1] < 0 else None,
-        "long": long, "candles": candles, "events": events, "comp": comp, "breadth": breadth, "mcc": mcc, "spread": spread,
+        "long": long, "xo": xo_backtest(w), "candles": candles, "events": events, "comp": comp, "breadth": breadth, "mcc": mcc, "spread": spread,
     }
 
     tpl = (REPO / "analysis" / "report_template.html").read_text(encoding="utf-8")
     css = tpl[tpl.index("<style>") + len("<style>"): tpl.index("</style>")]
     mcc_js = (REPO / "analysis" / "mcclellan_view.js").read_text(encoding="utf-8")
-    page = (PAGE.replace("__CSS__", css).replace("__MCC_JS__", mcc_js)
+    xo_js = (REPO / "analysis" / "ma_cross_view.js").read_text(encoding="utf-8")
+    page = (PAGE.replace("__CSS__", css).replace("__MCC_JS__", mcc_js).replace("__XO_JS__", xo_js)
             .replace("__DATA__", json.dumps(payload, ensure_ascii=False, separators=(",", ":"))))
     out = Path(args.out_dir) / f"sox_review_{payload['asof']}.html"
     out.write_text(page, encoding="utf-8")
@@ -459,6 +461,7 @@ td.l{text-align:left; white-space:normal; min-width:220px}
     <div class="legend" id="long-lg"></div>
     <div class="panel-body"><div id="c-long"></div></div>
     <figcaption id="long-cap"></figcaption>
+    <div class="xo" id="xo-sox"></div>
   </figure>
   <div class="tw"><table id="t-eps"><caption>歷次回檔<small id="eps-cap">—</small></caption></table></div>
 </section>
@@ -553,6 +556,7 @@ td.l{text-align:left; white-space:normal; min-width:220px}
 </div>
 <div id="tip"></div>
 <script>__MCC_JS__</script>
+<script>__XO_JS__</script>
 <script>
 (function () {
   "use strict";
@@ -1087,8 +1091,27 @@ td.l{text-align:left; white-space:normal; min-width:220px}
     dd.forEach(function (v, i) { area += "L" + X(i).toFixed(1) + " " + DY(v).toFixed(1); });
     area += "L" + X(n - 1) + " " + DY(0) + "Z";
     s.appendChild(el("path", { d: area, fill: neg, opacity: 0.35 }));
+    var SG = D.xo && window.XO ? XO.sig(dates, D.xo) : null;
+    if (SG) {                                          // 10/40-week crossover: shade holding weeks
+      var run = -1, pc = css("--pos");
+      for (var q2 = 0; q2 <= n; q2++) {
+        var on = q2 < n && SG.hold[q2] === 1;
+        if (on && run < 0) run = q2;
+        if (!on && run >= 0) {
+          var xa = X(Math.max(0, run - 0.5)), xb = X(Math.min(n - 1, q2 - 0.5));
+          s.appendChild(el("rect", { x: xa, y: top.y, width: Math.max(1, xb - xa), height: top.h, fill: pc, opacity: 0.08 }));
+          run = -1;
+        }
+      }
+    }
     if (reb) path(reb, LY, cR, 1.4, "5 3");
     path(close, LY, c1, 2);
+    if (SG) SG.mark.forEach(function (k, i) {
+      if (!k) return;
+      var up = k === "buy", c = up ? css("--pos") : css("--neg"), dd2 = up ? 1 : -1, x = X(i), yy = LY(close[i]) + dd2 * 9;
+      s.appendChild(el("path", { d: "M" + x + " " + (yy - dd2 * 5) + "L" + (x - 5) + " " + (yy + dd2 * 3) + "L" + (x + 5) + " " + (yy + dd2 * 3) + "Z",
+        fill: c, stroke: css("--surface"), "stroke-width": 0.8 }));
+    });
     // end labels
     var lab = function (y, col, t, dash) {
       s.appendChild(el("line", { x1: m.l + iw + 4, x2: m.l + iw + 11, y1: y, y2: y, stroke: col, "stroke-width": 2, "stroke-dasharray": dash ? "3 2" : null }));
@@ -1114,7 +1137,10 @@ td.l{text-align:left; white-space:normal; min-width:220px}
     host.innerHTML = ""; host.appendChild(s);
     $("long-lg").innerHTML = "<span><i class='swatch' style='background:" + c1 + "'></i>^SOX 週收盤</span>" +
       (reb ? "<span><i class='swatch' style='background:repeating-linear-gradient(90deg," + cR + " 0 5px,transparent 5px 8px)'></i>重建 S&amp;P 500 半導體指數（虛線）</span>" : "") +
-      "<span><i class='swatch' style='background:" + neg + ";opacity:.5'></i>距歷史高點</span>";
+      "<span><i class='swatch' style='background:" + neg + ";opacity:.5'></i>距歷史高點</span>" +
+      (D.xo ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>10 週均線在 40 週之上（交叉策略持有）</span>" +
+        "<span style='color:" + css("--pos") + "'>▲</span><span>買進</span><span style='color:" + css("--neg") + "'>▼</span><span>賣出</span>" : "");
+    if (window.XO) XO.render($("xo-sox"), D.xo, null, { name: "^SOX", colA: "^SOX", rebuilt: false });
     $("long-cap").textContent = "圖右的百分比是目前畫面範圍內的漲跌；按鈕只改變畫面範圍，表格與文字是全期數字。";
   }
   function drawK() {

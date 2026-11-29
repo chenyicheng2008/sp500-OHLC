@@ -460,6 +460,29 @@ equal-weight gain led by healthcare (+1.31 of +2.18). AI hardware 08-31 → 11-2
 -26.7%; NVDA alone +13.0 points of the gap, the other 18 small names -14.9. Hidden in the
 spread view like every section but ai / bt / method.
 
+## 10/40-week crossover (section 03 panels + ^SOX page, asked 2026-11-29)
+
+「模擬各指數10週均線突破40週均線買, 反之賣出之加權指數報酬分析, 並圖示於相關章節」. `analysis/ma_cross.py`
+`backtest(level)`: weekly closes, hold while MA10 > MA40, decided at the week's close and applied
+from the next week's return; cash at 0%, no costs; starts at the first week MA40 exists, in that
+week's state, so it covers the same weeks as buy-and-hold. Returns crosses (with distance from the
+running high), round trips, the open trade, total / annualised / max drawdown for both, exposure,
+whipsaws (≤ 8 weeks) and `hold` per week. Payload: `ma_long*.xo.cw` (rebuilt cap-weighted) and
+`.xo.off_cw` (^GSPC on the S&P panel, ^SOX on the semi panel; ^SP500-45 is too short), and
+`xo` on the ^SOX page (official ^SOX, full history). One view, `analysis/ma_cross_view.js`
+(`XO.render`, `XO.sig`), inlined through `__XO_JS__` by build_report.py and sox_review.py — never
+copy it into a page. Charts shade holding weeks (`--pos`, 8%) and mark ▲ buy / ▼ sell on the
+weekly basis only. Read-out connectives come from the numbers: 「年化差不多」 under 1 point,
+「最大跌幅差不多…躲不過急跌」 within 3 points, 「當時指數就在高點」 when the cross came within
+0.5% of the high, 「就是最新這一週」 when the cross is the last bar.
+2026-11-27 (2016-05 → , 10.5 years): every index lags buy-and-hold by 4-7 points a year; S&P 500
+rebuilt +214% vs +400%, same max drawdown (-31.4%, the 2020 crash came too fast); tech +481% vs
++976% (mdd -30.0 vs -34.2); semis +1291% vs +1821% (-38.8 vs -48.3); AI hardware +2421% vs +3545%
+(-39.3 vs -50.8); 4-5 round trips each. ^SOX (2015-08 → , 11.2 years) +705% vs +1396%, 6 trades.
+Semis, AI hardware and ^SOX gave a **sell on 2026-11-27** (^SOX then -35.9% from its high); S&P 500
+and tech still hold. The S&P report's title became 「美股指數市場內部檢視」 on 2026-11-29 (another
+session republished the artifact with it; the template now carries it).
+
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
 `sector_semi_sim.csv` (payload `sector_sim`, one row per simulated sector): the same group
