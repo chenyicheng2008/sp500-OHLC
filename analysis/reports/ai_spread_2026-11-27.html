@@ -3549,7 +3549,7 @@ window.MCC = (function () {
     document.getElementById("xog-def").textContent = "同一條規則換不同門檻：訊號線是 %>40 週均線的 " + G.smooth + " 週平均，縱軸是進場門檻（由下往上穿越），橫軸是出場門檻（由上往下跌破），共 " + G.n_pairs +
       " 組。格子的數字是" + (XOG.m === "x" ? "策略年化報酬減買進持有年化報酬（百分點）" : "策略的最大跌幅（%）") + "；滑鼠移到格子上可看各指數的數字。";
     document.getElementById("xog-cap").textContent = "以 " + keys.length + " 個重建指數平均：" + G.n_pairs + " 組參數中" + (G.beats_bh ? "有 " + G.beats_bh + " 組" : "沒有一組") +
-      "的年化報酬贏過買進持有。全期平均最佳是" + R(BF) + "（每年 " + s1(BF.x) + " 點）；目前採用的" + R(C) + (C.rank === 1 ? "就是第 1 名" : "排第 " + C.rank) +
+      "的年化報酬贏過買進持有。全期平均最佳是" + R(BF) + "（每年 " + s1(BF.x) + " 點）；目前採用的" + R(C) + (C.rank === 1 ? " 就是第 1 名" : " 排第 " + C.rank) +
       "（" + s1(C.x) + " 點），" + G.split.slice(0, 4) + " 年以前 " + s1(C.tr) + " 點、之後 " + s1(C.te) + " 點；原本的" + R(O) + " 排第 " + O.rank + "（" + s1(O.x) + " 點）。" +
       (BT.enter !== C.enter || BT.exit !== C.exit
         ? "如果只用 " + G.split.slice(0, 4) + " 年以前的資料挑，會選" + R(BT) + "，之後每年 " + s1(BT.te) + " 點，" + (BT.te < C.te ? "不如" : "優於") + "目前採用的參數。"
