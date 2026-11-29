@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from ewcw import study as ewcw_study
 from mcclellan import study as mcclellan_study
 
 REPO = Path(__file__).resolve().parent.parent
@@ -40,6 +41,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--in-dir", default=str(REPO / "data" / "analysis"))
     ap.add_argument("--out", default=None)
+    ap.add_argument("--data-dir", default=str(REPO / "data" / "weekly_reutin"))
     args = ap.parse_args()
 
     d = Path(args.in_dir)
@@ -206,6 +208,9 @@ def main() -> None:
 
     # --- McClellan oscillator: chart series, current reading, signals, divergence --------
     payload["mcc"] = mcclellan_study(b["mcclellan_osc"], b["mcclellan_sum"], b["cap_weighted"], fixed=60)
+
+    # --- equal weight vs cap weight, split by sector and stock (ewcw.py) --------------
+    payload["ewcw"] = ewcw_study(Path(args.data_dir), d, REPO / "data" / "tableau" / "AIhardware_en.csv")
 
     # --- does the regime net warn of large falls? (regime_backtest.py) -------------
     bt_json = d / "regime_backtest.json"

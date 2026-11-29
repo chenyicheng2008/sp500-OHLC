@@ -436,6 +436,30 @@ above 200/50/20-day 32/18/36% vs market 65/72/68%; 40-week 32% (14th percentile)
 Rebuilt on pandas 3.1.1 (new container): outputs matched the pandas-2 files to 1e-13 except
 two weeks of %>4-week (one name each, a close sitting exactly on its average).
 
+## Equal weight vs cap weight, split by stock (section 「等權重與市值加權拆解」, asked 2026-11-29)
+
+Asked after two chat questions (「9月起AI等權重漲超加權指數, 是那些個股造成」, 「2026年9月至高點, SP500等權重拉升
+個股?」): 「加入報告，等權重與加權拆解」. `analysis/ewcw.py` (`study()`, called by
+`build_report_data.py` → payload `ewcw`, ~87 KB) ships our closes on the dates the page can pick —
+the last 12 month-ends, the latest close, and for each start the equal-weight and cap-weight highs
+after it — plus constant shares (latest cap / latest close), sector (with `SECTOR_OVERRIDES`)
+and the AI-hardware groups. The page (`renderEwcw()`, called from `renderCharts()`) does the
+attribution itself, buy-and-hold from the start close: stock i adds r_i/N to equal weight and
+w_i·r_i to cap weight, gap = Σ(1/N − w_i)·r_i. Controls: universe (S&P 500 / AI-hardware list),
+start month-end (default three month-ends back), end (latest / 等權重高點 / 市值加權高點 /
+later month-ends; same-date choices merged). Highs: official ^SPXEW / ^GSPC for the S&P 500 when
+`index_ohlc.csv` has them, else the rebuilt daily lines; AI hardware always rebuilt. A name
+enters a window only with a close on both dates (SNDK drops out of windows ending after 11-19);
+no market cap → equal weight only. Every read-out clause is chosen from the numbers: the three
+stocks pushing the gap most in its own direction, 「比整體差距還大…抵銷了大部分/一部分」 vs
+「占整體差距的 x%」, 「遠大於」 only when each weight is ≥ 2× 1/N, 漲勢/跌勢 from the sign, 「分散在
+多數股票」 only when the top name is <10% of its side and >55% of names moved that way.
+2026-08-31 → 11-04 (^SPXEW high): S&P 500 equal weight +2.2% vs cap weight -0.7% (official
++1.9% / +0.0%); 310 up / 183 down; gap driven by GOOGL/GOOG/NVDA falling (+2.27 of +2.93 points);
+equal-weight gain led by healthcare (+1.31 of +2.18). AI hardware 08-31 → 11-27: -25.5% vs
+-26.7%; NVDA alone +13.0 points of the gap, the other 18 small names -14.9. Hidden in the
+spread view like every section but ai / bt / method.
+
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
 `sector_semi_sim.csv` (payload `sector_sim`, one row per simulated sector): the same group

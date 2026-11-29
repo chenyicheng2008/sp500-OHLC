@@ -112,6 +112,11 @@ nav a .n{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ac
   border:1px solid var(--rule-strong); background:var(--surface); color:var(--ink-2)}
 .rb-row button:hover{color:var(--ink); border-color:var(--ink-3)}
 .rb-row button.on{background:var(--ink); color:var(--surface); border-color:var(--ink); font-weight:600}
+.rb-row select{font:inherit; font-size:12px; padding:3px 6px; border-radius:3px; border:1px solid var(--rule-strong);
+  background:var(--surface); color:var(--ink); max-width:100%}
+.rb-row label{font-size:12px; color:var(--ink-3)}
+#t-ewcw-s td.sep{color:var(--ink-3); text-align:center; font-size:12px}
+#t-ewcw-s th:nth-child(2),#t-ewcw-s th:nth-child(3),#t-ewcw-s td:nth-child(2),#t-ewcw-s td:nth-child(3){text-align:left}
 .rb-row button:focus-visible,.rangebar svg:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .rb-info{margin-left:auto; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ink-3)}
 .rb-hint{font-size:11.5px; color:var(--ink-3); margin-top:4px}
@@ -442,6 +447,22 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     <div class="panel-body"><div id="c-top10"></div></div>
     <figcaption id="cap-top10"></figcaption>
   </figure>
+</section>
+
+<section id="ewcw" data-toc="等權拆解" data-q="同一段期間，等權重和市值加權的漲跌差在哪裡：是哪些類股、哪些個股造成的。">
+  <div class="sec-head"><span class="sec-no"></span><h2>等權重與市值加權拆解</h2></div>
+  <p class="sec-sub" id="ewcw-sub">—</p>
+  <div class="rb-row" id="ewcw-ctl" style="margin-top:18px"></div>
+  <ul class="take" id="ewcw-take" style="margin-top:10px"></ul>
+  <figure class="panel">
+    <div class="panel-head"><h3 id="ewcw-h">各類股對兩種指數的貢獻</h3><p id="ewcw-def">—</p></div>
+    <div class="legend" id="ewcw-lg"></div>
+    <div class="panel-body"><div id="c-ewcw"></div></div>
+    <figcaption id="ewcw-cap"></figcaption>
+  </figure>
+  <div class="tw"><table id="t-ewcw-g"><caption><span id="ewcw-gt">類股拆解</span><small id="ewcw-gcap">—</small></caption></table></div>
+  <div class="rb-row" id="ewcw-sort" style="margin-top:22px"></div>
+  <div class="tw" style="margin-top:6px"><table id="t-ewcw-s"><caption>個股拆解<small id="ewcw-scap">—</small></caption></table></div>
 </section>
 
 <section id="sector" data-toc="類股" data-q="各類股的報酬、廣度、領導地位，以及評價與成長預估。">
@@ -3241,8 +3262,176 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
   }
 
   /* charts (re-rendered on resize / theme change) --------------------- */
+
+  /* ------------------------------------------------------------------ *
+   * equal weight vs cap weight, split by sector and stock (payload ewcw)
+   * buy-and-hold from the start close: stock i adds r_i/N to the equal-weight return and
+   * w_i*r_i to the cap-weighted one (w_i = constant shares x start price, normalised)
+   * ------------------------------------------------------------------ */
+  var EWCW = null, EWCW_SORT = "gap";
+  function ewcwCalc(u, s, e) {
+    var E = D.ewcw, a = E.dates.indexOf(s), b = E.dates.indexOf(e), rows = [], capSum = 0;
+    E.tickers.forEach(function (t, i) {
+      if (u === "ai" && !(E.ai && E.ai[t])) return;
+      var p0 = E.px[a][i], p1 = E.px[b][i];
+      if (p0 === null || p1 === null) return;
+      var c0 = E.shares[i] !== null ? E.shares[i] * p0 : null;
+      if (c0 !== null) capSum += c0;
+      rows.push({ t: t, name: E.name[i] || t, grp: u === "ai" ? E.ai[t] : E.sector[i], r: 100 * (p1 / p0 - 1), c0: c0 });
+    });
+    var N = rows.length;
+    rows.forEach(function (x) {
+      x.w = x.c0 !== null && capSum ? 100 * x.c0 / capSum : null;
+      x.ew = x.r / N; x.cw = x.w !== null ? x.w * x.r / 100 : 0; x.gap = x.ew - x.cw;
+    });
+    var sum = function (a, k) { return a.reduce(function (z, x) { return z + x[k]; }, 0); };
+    var med = function (a) { var v = a.map(function (x) { return x.r; }).sort(function (p, q) { return p - q; }); var m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+    var groups = {};
+    rows.forEach(function (x) { (groups[x.grp] = groups[x.grp] || []).push(x); });
+    var G = Object.keys(groups).map(function (k) {
+      var g = groups[k];
+      return { k: k, n: g.length, med: med(g), w: g.reduce(function (z, x) { return z + (x.w || 0); }, 0), ew: sum(g, "ew"), cw: sum(g, "cw"), gap: sum(g, "gap") };
+    }).sort(function (p, q) { return q.gap - p.gap; });
+    var ref = null, I = E.idx[u];
+    if (I && I.ew[a] !== null && I.ew[b] !== null && I.cw[a] !== null && I.cw[b] !== null)
+      ref = { ew: 100 * (I.ew[b] / I.ew[a] - 1), cw: 100 * (I.cw[b] / I.cw[a] - 1) };
+    return { rows: rows, N: N, EW: sum(rows, "ew"), CW: sum(rows, "cw"), G: G, med: med(rows),
+      up: rows.filter(function (x) { return x.r > 0; }).length, dn: rows.filter(function (x) { return x.r < 0; }).length,
+      noCap: rows.filter(function (x) { return x.w === null; }).length, ref: ref };
+  }
+  function renderEwcw() {
+    var E = D.ewcw, sec = document.getElementById("ewcw");
+    if (!E) { sec.style.display = "none"; return; }
+    var M = E.months;
+    if (!EWCW) EWCW = { u: "sp", s: M[Math.max(0, M.length - 3)], e: null };
+    var U = EWCW.u, H = (E.highs[U] || {})[EWCW.s] || {};
+    // end choices: latest close, the two highs after the start, later month-ends (same date merged)
+    var ends = [], seen = {};
+    var addEnd = function (d, lab) { if (!d || d <= EWCW.s) return; if (seen[d] !== undefined) { ends[seen[d]].lab += "、" + lab; return; } seen[d] = ends.length; ends.push({ d: d, lab: lab }); };
+    addEnd(E.asof, "最新收盤"); addEnd(H.ew, "等權重高點"); addEnd(H.cw, "市值加權高點");
+    M.forEach(function (d) { addEnd(d, "月底"); });
+    if (!EWCW.e || !ends.some(function (x) { return x.d === EWCW.e; })) EWCW.e = H.ew && H.ew > EWCW.s ? H.ew : E.asof;
+    var endLab = ends.filter(function (x) { return x.d === EWCW.e; })[0].lab;
+    var aiLab = D.trend && D.trend.universe ? D.trend.universe.label : "AI 硬體股", uLab = U === "ai" ? aiLab : "S&P 500";
+    var lat = function (t) { return /^[A-Za-z0-9^]/.test(t) ? " " + t : t; };          // CJK–Latin spacing
+    var latE = function (t) { return /[A-Za-z0-9]$/.test(t) ? t + " " : t; };
+    var grpWord = U === "ai" ? "族群" : "類股", grpName = function (k) { return U === "ai" ? (GRP_TC[k] || k) : secName(k); };
+
+    // controls
+    var ctl = document.getElementById("ewcw-ctl"); ctl.innerHTML = "";
+    [["sp", "S&P 500 全體"]].concat(E.ai ? [["ai", aiLab + "（" + Object.keys(E.ai).length + " 檔）"]] : []).forEach(function (o) {
+      var bt = document.createElement("button"); bt.type = "button"; bt.textContent = o[1];
+      if (U === o[0]) bt.className = "on"; bt.setAttribute("aria-pressed", U === o[0] ? "true" : "false");
+      bt.addEventListener("click", function () { EWCW.u = o[0]; EWCW.e = null; renderEwcw(); });
+      ctl.appendChild(bt);
+    });
+    var mkSel = function (lab, opts, val, on) {
+      var l = document.createElement("label"); l.textContent = lab; l.style.marginLeft = "10px";
+      var sl = document.createElement("select"); sl.setAttribute("aria-label", lab);
+      opts.forEach(function (o) { var op = document.createElement("option"); op.value = o.d; op.textContent = o.d + (o.lab ? "（" + o.lab + "）" : ""); if (o.d === val) op.selected = true; sl.appendChild(op); });
+      sl.addEventListener("change", function () { on(sl.value); renderEwcw(); });
+      ctl.appendChild(l); ctl.appendChild(sl);
+    };
+    mkSel("起點（月底收盤）", M.map(function (d) { return { d: d, lab: "" }; }), EWCW.s, function (v) { EWCW.s = v; EWCW.e = null; });
+    mkSel("終點", ends, EWCW.e, function (v) { EWCW.e = v; });
+
+    var R = ewcwCalc(U, EWCW.s, EWCW.e), gap = R.EW - R.CW;
+    var sp = function (v, d) { return (v > 0 ? "+" : "") + v.toFixed(d === undefined ? 2 : d); };
+    var refTxt = R.ref ? (E.src[U] === "official"
+      ? "（官方 ^SPXEW " + pct(R.ref.ew) + "、^GSPC " + pct(R.ref.cw) + "）"
+      : "（每日再平衡的重建指數：等權重 " + pct(R.ref.ew) + "、市值加權 " + pct(R.ref.cw) + "）") : "";
+    document.getElementById("ewcw-sub").textContent = "從 " + EWCW.s + " 收盤到 " + EWCW.e + "（" + endLab + "），" + latE(uLab) + "兩端都有價格的 " + R.N +
+      " 檔：等權重 " + pct(R.EW) + "、市值加權 " + pct(R.CW) + refTxt + "，" +
+      (Math.abs(gap) < 0.5 ? "兩者差不多。" : "等權重" + (gap > 0 ? "領先 " : "落後 ") + Math.abs(gap).toFixed(1) + " 個百分點。") +
+      "下面把兩個報酬拆成每一檔、每個" + grpWord + "的貢獻。";
+
+    // read-out, every clause chosen from the numbers
+    var take = [], byGap = R.rows.slice().sort(function (p, q) { return Math.abs(q.gap) - Math.abs(p.gap); });
+    take.push(R.up + " 檔上漲、" + R.dn + " 檔下跌，報酬中位數 " + pct(R.med) + "。");
+    if (Math.abs(gap) >= 0.5) {
+      // the stocks that moved the gap most in its own direction
+      var ewW = 100 / R.N, TOPG = R.rows.slice().sort(function (p, q) { return gap > 0 ? q.gap - p.gap : p.gap - q.gap; }).slice(0, 3);
+      var tg = TOPG.reduce(function (z, x) { return z + x.gap; }, 0), rest = gap - tg;
+      var big = TOPG.every(function (x) { return x.w !== null && x.w > ewW; });
+      take.push("把等權重往" + (gap > 0 ? "前" : "後") + "推最多的三檔是 " + TOPG.map(function (x) {
+          return x.t + "（" + pct(x.r) + "，市值權重 " + (x.w === null ? "—" : x.w.toFixed(1) + "%") + "，" + sp(x.gap) + " 點）"; }).join("、") +
+        "，合計 " + sp(tg) + " 點" + (Math.abs(tg) > Math.abs(gap)
+          ? "，比整體差距還大；其餘 " + (R.N - 3) + " 檔合計 " + sp(rest) + " 點，抵銷了" + (Math.abs(rest) > 0.5 * Math.abs(tg) ? "大部分" : "一部分") + "。"
+          : "，占整體差距的 " + (100 * tg / gap).toFixed(0) + "%。") +
+        (big && TOPG.every(function (x) { return gap > 0 ? x.r < 0 : x.r > 0; })
+          ? "這幾檔都是權值" + (TOPG.every(function (x) { return x.w >= 2 * ewW; }) ? "遠" : "") + "大於等權重每檔 " + ewW.toFixed(1) + "% 的大型股，期間" + (gap > 0 ? "下跌，主要拖累市值加權" : "上漲，主要拉高市值加權") + "。"
+          : TOPG.every(function (x) { return x.w !== null && x.w < ewW && (gap > 0 ? x.r > 0 : x.r < 0); })
+            ? "這幾檔市值權重都小於等權重每檔的 " + ewW.toFixed(1) + "%，在等權重裡的分量比在市值加權裡大。" : ""));
+    }
+    var gEW = R.G.slice().sort(function (p, q) { return R.EW >= 0 ? q.ew - p.ew : p.ew - q.ew; })[0];
+    var gCW = R.G.slice().sort(function (p, q) { return R.CW >= 0 ? q.cw - p.cw : p.cw - q.cw; })[0];
+    take.push("等權重" + (R.EW >= 0 ? "漲幅" : "跌幅") + "最大的來源是" + lat(grpName(gEW.k)) + "（" + gEW.n + " 檔，" + sp(gEW.ew) + " 點）；市值加權" + (R.CW >= 0 ? "漲幅" : "跌幅") +
+      "最大的來源" + (gCW.k === gEW.k ? "也是" + lat(grpName(gCW.k)) : "是" + lat(grpName(gCW.k))) + "（" + sp(gCW.cw) + " 點）。");
+    var posS = R.rows.filter(function (x) { return x.ew > 0; }).reduce(function (z, x) { return z + x.ew; }, 0),
+        negS = R.rows.filter(function (x) { return x.ew < 0; }).reduce(function (z, x) { return z + x.ew; }, 0);
+    var side = R.EW >= 0 ? posS : negS, top = R.rows.slice().sort(function (p, q) { return R.EW >= 0 ? q.ew - p.ew : p.ew - q.ew; })[0];
+    var share = side ? 100 * top.ew / side : 0, broad = (R.EW >= 0 ? R.up : R.dn) / R.N;
+    take.push("等權重下每檔只占 1/" + R.N + "：上漲股合計 " + sp(posS) + " 點、下跌股合計 " + sp(negS) + " 點；單檔最大的" + (R.EW >= 0 ? "正" : "負") + "貢獻是 " + top.t + "（" + pct(top.r) + "，" + sp(top.ew) +
+      " 點，占" + (R.EW >= 0 ? "上漲" : "下跌") + "股合計的 " + Math.abs(share).toFixed(0) + "%）" +
+      (share < 10 && broad > 0.55 ? "，" + (R.EW >= 0 ? "漲" : "跌") + "勢分散在多數股票。" : share >= 25 ? "，" + (R.EW >= 0 ? "漲" : "跌") + "勢相當集中在少數個股。" : "。"));
+    document.getElementById("ewcw-take").innerHTML = take.map(function (t) { return "<li><span>" + t + "</span></li>"; }).join("");
+
+    // chart: each group's contribution to both returns, sorted by its contribution to the gap
+    var G = R.G, host = document.getElementById("c-ewcw"), w = Math.max(300, host.clientWidth), small = w < 520;
+    var lw = small ? 92 : 130, rw = small ? 8 : 16, rowH = 34, h = 26 + G.length * rowH, sv = mkSvg(w, h);
+    var vals = []; G.forEach(function (g) { vals.push(g.ew, g.cw); });
+    var mx = Math.max.apply(null, vals.map(Math.abs).concat([0.01]));
+    var x0 = lw + (w - lw - rw) / 2, half = (w - lw - rw) / 2 - 34, X = function (v) { return x0 + half * v / mx; };
+    var cE = css("--s1"), cC = css("--s2"), ink2 = css("--ink-2"), ink3 = css("--ink-3");
+    sv.appendChild(el("line", { x1: x0, x2: x0, y1: 14, y2: h - 4, stroke: css("--axis") }));
+    G.forEach(function (g, i) {
+      var y = 18 + i * rowH;
+      sv.appendChild(el("text", { x: lw - 8, y: y + 14, "text-anchor": "end", fill: ink2, "font-size": 12 }, grpName(g.k)));
+      [[g.ew, cE, 0], [g.cw, cC, 1]].forEach(function (b) {
+        var yy = y + 3 + b[2] * 12, xa = Math.min(X(0), X(b[0])), wd = Math.max(1, Math.abs(X(b[0]) - X(0)));
+        sv.appendChild(el("rect", { x: xa, y: yy, width: wd, height: 10, fill: b[1], rx: 1.5 }));
+        sv.appendChild(el("text", { x: b[0] >= 0 ? xa + wd + 4 : xa - 4, y: yy + 9, "text-anchor": b[0] >= 0 ? "start" : "end", fill: ink3, "font-size": 10.5, "font-family": "IBM Plex Mono, monospace" }, sp(b[0])));
+      });
+    });
+    host.innerHTML = ""; host.appendChild(sv);
+    document.getElementById("ewcw-lg").innerHTML = "<span><i class='swatch' style='background:" + cE + "'></i>對等權重的貢獻（點）</span><span><i class='swatch' style='background:" + cC + "'></i>對市值加權的貢獻（點）</span>";
+    document.getElementById("ewcw-h").textContent = "各" + grpWord + "對兩種報酬的貢獻";
+    document.getElementById("ewcw-def").textContent = "每個" + grpWord + "兩條：上條是對等權重報酬的貢獻，下條是對市值加權報酬的貢獻（百分點）。由上到下依「等權重減市值加權」的差距貢獻排序：上面的" + grpWord + "讓等權重相對領先，下面的讓它落後。";
+    document.getElementById("ewcw-gt").textContent = grpWord + "拆解";
+    document.getElementById("ewcw-cap").textContent = "各" + grpWord + "的兩條加總分別等於等權重（" + pct(R.EW) + "）與市值加權（" + pct(R.CW) + "）的報酬。";
+
+    // group table
+    var sg = function (v, d) { return { html: sp(v, d), cls: "n", color: v > 0 ? css("--pos") : v < 0 ? css("--neg") : null }; };
+    fillTable("t-ewcw-g", [grpWord, "檔數", "報酬中位數", "期初市值權重", "等權貢獻", "加權貢獻", "差距（等權−加權）"],
+      G.map(function (g) { return [grpName(g.k), String(g.n), signed(g.med), { html: g.w.toFixed(1) + "%", cls: "n" }, sg(g.ew), sg(g.cw), sg(g.gap)]; })
+        .concat([["<b>合計</b>", "<b>" + R.N + "</b>", signed(R.med), { html: "100%", cls: "n" }, sg(R.EW), sg(R.CW), sg(gap)]]));
+    document.getElementById("ewcw-gcap").textContent = "貢獻單位是百分點，加總等於整體報酬。期初市值權重 = 固定股數（最新市值 ÷ 最新收盤）× 起點收盤，忽略期間的增資、買回與成分變動。" +
+      (R.noCap ? R.noCap + " 檔沒有市值資料，只計入等權重。" : "");
+
+    // stock table: top and bottom 12 by the chosen contribution
+    var sorts = [["gap", "對差距的貢獻"], ["ew", "對等權重的貢獻"], ["cw", "對市值加權的貢獻"]], so = document.getElementById("ewcw-sort");
+    so.innerHTML = "<label>個股排序：</label>";
+    sorts.forEach(function (o) {
+      var bt = document.createElement("button"); bt.type = "button"; bt.textContent = o[1];
+      if (EWCW_SORT === o[0]) bt.className = "on"; bt.setAttribute("aria-pressed", EWCW_SORT === o[0] ? "true" : "false");
+      bt.addEventListener("click", function () { EWCW_SORT = o[0]; renderEwcw(); });
+      so.appendChild(bt);
+    });
+    var k = EWCW_SORT, srt = R.rows.slice().sort(function (p, q) { return q[k] - p[k]; }), nTop = Math.min(12, Math.floor(srt.length / 2));
+    var line = function (x) { return ["<b>" + x.t + "</b>", { html: x.name, cls: "l" }, { html: grpName(x.grp), cls: "l" }, signed(x.r),
+      { html: x.w === null ? "—" : x.w.toFixed(2) + "%", cls: "n" }, sg(x.ew), sg(x.cw), sg(x.gap)]; };
+    var body = srt.slice(0, nTop).map(line);
+    if (srt.length > 2 * nTop) body.push([{ html: "⋯ 中間 " + (srt.length - 2 * nTop) + " 檔略 ⋯", cls: "sep" }, "", "", "", "", "", "", ""]);
+    body = body.concat(srt.slice(srt.length - nTop).map(line));
+    fillTable("t-ewcw-s", ["代號", "公司", grpWord, "報酬", "期初市值權重", "等權貢獻", "加權貢獻", "差距貢獻"], body);
+    document.getElementById("ewcw-scap").textContent = "依「" + sorts.filter(function (o) { return o[0] === k; })[0][1] + "」列出最高與最低各 " + nTop + " 檔。等權貢獻 = 報酬 ÷ " + R.N +
+      "；加權貢獻 = 期初市值權重 × 報酬；差距貢獻 = 兩者相減。報酬是起點收盤買進、持有到終點，和每日再平衡的指數會有些微差距。" +
+      "高點依" + (E.src[U] === "official" ? "官方 ^SPXEW／^GSPC 的" : "重建的等權重與市值加權日線") + "收盤判斷。";
+  }
+
   function renderCharts() {
     candleChart(document.getElementById("c-candle"));
+    renderEwcw();
     renderKDCharts();
     renderTrendCharts();
     renderBacktestCharts();
