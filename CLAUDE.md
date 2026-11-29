@@ -516,6 +516,16 @@ volatile ones. On the smoothed line the grid's best is 40/10 (-1.2, nearly alway
 55/40 ranks 66th (-6.6), train-only pick 60/10 (test -3.6); still no pair beats buy-and-hold.
 Thresholds were not re-tuned for the smoothing — the user only asked to recompute.
 
+**Thresholds re-picked on the 13-week signal: enter 40% / exit 25%** (asked 2026-11-29:
+「配合13週平均重新挑門檻」). On the smoothed line the grid's top pairs (40/10, 60/10, 55/10 …) all exit
+at 10% and hold 92-95% of the time — close to buy-and-hold; among pairs that really exit, 40/25
+ranks 6th (-2.3 a year), train -2.3 / test -2.2 (the most stable), ~6 points less drawdown, 90%
+holding. `param_study()` now also records mean exposure (`exp`), and the caption says when the
+best pair is ≥ 90% invested. 2026-11-27 with 40/25: S&P 500 rebuilt 15.3%/y vs 16.0 (1 trade,
+same mdd), tech **25.0 vs 23.9** (mdd -30.0 vs -34.2) — the only one ahead of buy-and-hold, semis
+28.5 vs 31.4 (mdd -38.8 vs -48.3), AI hardware 33.5 vs 39.9 (-39.3 vs -50.8), ^SOX 24.5 vs 26.9
+(-41.4 vs -45.2); 1-3 trades each, all holding. Keep 40/25 fixed unless the user asks.
+
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
 `sector_semi_sim.csv` (payload `sector_sim`, one row per simulated sector): the same group

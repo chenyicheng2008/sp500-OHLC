@@ -20,6 +20,10 @@ found no pair that beats buy-and-hold on average; the best are trend-following (
 through ~50-55%, exit on a fall through ~35-40%), a plateau rather than one spike. 55 / 40 sits
 in it. It was picked with the whole sample in view; picking on 2015-2021 alone gives 35 / 30,
 which did worse afterwards — the page shows the whole grid so that is visible.
+Once the signal became the 13-week average (「站上 40 週均線比例取13週平均」) the grid was re-run
+(「配合13週平均重新挑門檻」): its top pairs all exit at 10% and hold 92-95% of the time (≈ buy-and-
+hold); among pairs that really exit, 40 / 25 has the best excess return (-2.3 a year), nearly the
+same before and after 2021 (-2.3 / -2.2), decent neighbours, ~6 points less drawdown.
 
 `backtest()` returns the signals (chart markers), round trips, both equity curves and summary
 statistics; the report wording is generated from these. Used by build_report_data.py (section 03
@@ -30,7 +34,8 @@ from __future__ import annotations
 
 import pandas as pd
 
-ENTER, EXIT = 55.0, 40.0   # chosen 2026-11-29 from the grid below (「修改參數, 增加報酬率」)
+ENTER, EXIT = 40.0, 25.0   # re-picked 2026-11-29 on the 13-week signal (「配合13週平均重新挑門檻」);
+                           # 55 / 40 before, chosen on the raw weekly share (「修改參數, 增加報酬率」)
 ORIGINAL = (20.0, 50.0)    # the user's first thresholds, marked on the sensitivity map
 GRID = list(range(10, 95, 5))
 SPLIT = "2021-12-31"       # train / test split for the sensitivity study
@@ -155,14 +160,15 @@ def param_study(series: dict) -> dict:
                 tr = _stats(sr[:SPLIT], r[:SPLIT]); te = _stats(sr[SPLIT:], r[SPLIT:])
                 bh_full = b
                 rc.append(round(c, 1)); rm.append(round(m, 1))
-                a = avg.setdefault((en, ex), {"x": [], "tr": [], "te": []})
+                a = avg.setdefault((en, ex), {"x": [], "tr": [], "te": [], "exp": []})
                 a["x"].append(c - b); a["tr"].append(tr[0] - tr[1]); a["te"].append(te[0] - te[1])
+                a["exp"].append(100 * float(_run(df["s"], df["p"], en, ex)[2].mean()))
             cag.append(rc); mdd.append(rm)
         out["series"][k] = {"cagr": cag, "mdd": mdd, "bh": round(bh_full, 1),
                             "start": df.index[0].date().isoformat(), "end": df.index[-1].date().isoformat()}
-    mean = {pr: {m: sum(v[m]) / len(v[m]) for m in ("x", "tr", "te")} for pr, v in avg.items()}
+    mean = {pr: {m: sum(v[m]) / len(v[m]) for m in ("x", "tr", "te", "exp")} for pr, v in avg.items()}
     pick = lambda m: max(mean, key=lambda pr: mean[pr][m])
-    row = lambda pr: {"enter": pr[0], "exit": pr[1], **{m: round(mean[pr][m], 1) for m in ("x", "tr", "te")},
+    row = lambda pr: {"enter": pr[0], "exit": pr[1], **{m: round(mean[pr][m], 1) for m in ("x", "tr", "te", "exp")},
                       "rank": 1 + sorted(mean, key=lambda q: -mean[q]["x"]).index(pr)}
     out.update({"n_pairs": len(mean), "best_full": row(pick("x")), "best_train": row(pick("tr")),
                 "chosen_row": row((ENTER, EXIT)), "original_row": row(ORIGINAL),
