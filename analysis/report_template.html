@@ -407,6 +407,14 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     <div class="xo" id="xo-mh"></div>
   </figure>
 
+  <figure class="panel" id="f-xog">
+    <div class="panel-head"><h3>廣度策略的參數敏感度</h3><p id="xog-def">—</p></div>
+    <div class="rb-row" id="xog-rb" style="padding:0 20px"></div>
+    <div class="legend" id="xog-lg"></div>
+    <div class="panel-body"><div id="c-xog"></div></div>
+    <figcaption id="xog-cap"></figcaption>
+  </figure>
+
   <div class="grid2">
     <figure class="panel">
       <div class="panel-head"><h3>市值加權 vs 等權指數</h3><p>兩者皆以一年前 = 100。差距擴大＝漲勢集中在大型股。</p></div>
@@ -3112,6 +3120,81 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
   /* 站上均線比例 + 指數：週線長期（2015 起）或日線（近兩年），可調時間範圍 ---------- */
   var MA_BASIS = {};
 
+  /* Sensitivity map of the breadth threshold rule (payload xo_grid, ma_cross.param_study): entry on
+   * the y axis, exit on the x axis, colour = annual return minus buy-and-hold (or max drawdown). */
+  var XOG = { k: "avg", m: "x" };
+  function drawXoGrid() {
+    var G = D.xo_grid, fig = document.getElementById("f-xog");
+    if (!G) { fig.style.display = "none"; return; }
+    var names = { ma: "S&P 500", mt: "科技類股", ms: "半導體", mh: D.trend && D.trend.universe ? D.trend.universe.label : "AI 硬體股" };
+    var keys = Object.keys(G.series), E = G.enters, X = G.exits;
+    var rb = document.getElementById("xog-rb"); rb.innerHTML = "";
+    var btn = function (lab, on, fn) { var b = document.createElement("button"); b.type = "button"; b.textContent = lab; if (on) b.className = "on";
+      b.setAttribute("aria-pressed", on ? "true" : "false"); b.addEventListener("click", fn); rb.appendChild(b); };
+    btn("平均（" + keys.length + " 個重建指數）", XOG.k === "avg", function () { XOG.k = "avg"; drawXoGrid(); });
+    keys.forEach(function (k) { btn(names[k] || k, XOG.k === k, function () { XOG.k = k; drawXoGrid(); }); });
+    var sp = document.createElement("span"); sp.style.width = "12px"; rb.appendChild(sp);
+    btn("年化報酬－買進持有", XOG.m === "x", function () { XOG.m = "x"; drawXoGrid(); });
+    btn("最大跌幅", XOG.m === "mdd", function () { XOG.m = "mdd"; drawXoGrid(); });
+    var val = function (k, i, j) {
+      var S = G.series[k], c = S.cagr[i][j]; if (c === null) return null;
+      return XOG.m === "x" ? c - S.bh : S.mdd[i][j];
+    };
+    var cell = function (i, j) {
+      if (XOG.k !== "avg") return val(XOG.k, i, j);
+      var a = keys.map(function (k) { return val(k, i, j); }); if (a[0] === null) return null;
+      return a.reduce(function (s, v) { return s + v; }, 0) / a.length;
+    };
+    var host = document.getElementById("c-xog"), w = Math.max(300, host.clientWidth), small = w < 520;
+    var m = { l: small ? 34 : 46, t: 8, b: small ? 34 : 40, r: 6 }, n = E.length;
+    var cw = Math.floor((Math.min(w, 760) - m.l - m.r) / n), h = m.t + cw * n + m.b, svg = mkSvg(m.l + cw * n + m.r, h);
+    var vals = []; for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) { var v = cell(i, j); if (v !== null) vals.push(v); }
+    var mx = Math.max.apply(null, vals.map(Math.abs)), pos = css("--pos"), neg = css("--neg"), ink3 = css("--ink-3"), mono = "IBM Plex Mono, monospace";
+    var col = function (v) {
+      var c = XOG.m === "x" ? (v >= 0 ? pos : neg) : neg, a = Math.min(1, Math.abs(v) / (mx || 1));
+      return "color-mix(in srgb," + c + " " + (8 + 80 * a).toFixed(0) + "%,transparent)";
+    };
+    var Y = function (i) { return m.t + (n - 1 - i) * cw; }, Xc = function (j) { return m.l + j * cw; };
+    for (i = 0; i < n; i++) for (j = 0; j < n; j++) {
+      var v2 = cell(i, j); if (v2 === null) continue;
+      var r = el("rect", { x: Xc(j) + 0.5, y: Y(i) + 0.5, width: cw - 1, height: cw - 1 }); r.style.fill = col(v2);
+      (function (i, j, v2) {
+        r.addEventListener("mousemove", function (ev) {
+          var rows = keys.map(function (k) { var S = G.series[k]; return "<div class='tt-r'><span>" + (names[k] || k) + "</span><b>" + pct(S.cagr[i][j]) + "（持有 " + pct(S.bh) + "，跌幅 " + pct(S.mdd[i][j]) + "）</b></div>"; }).join("");
+          showTip("<div class='tt-h'>進場 " + E[i] + "%／出場 " + X[j] + "%</div>" + rows, ev);
+        });
+        r.addEventListener("mouseleave", hideTip);
+      })(i, j, v2);
+      svg.appendChild(r);
+      if (cw >= 30) svg.appendChild(el("text", { x: Xc(j) + cw / 2, y: Y(i) + cw / 2 + 3.5, "text-anchor": "middle", fill: css("--ink-2"), "font-size": 9.5, "font-family": mono, "pointer-events": "none" }, v2.toFixed(0)));
+    }
+    var mark = function (pr, dash) {
+      var i = E.indexOf(pr[0]), j = X.indexOf(pr[1]); if (i < 0 || j < 0) return;
+      svg.appendChild(el("rect", { x: Xc(j) + 1, y: Y(i) + 1, width: cw - 2, height: cw - 2, fill: "none", stroke: css("--ink"), "stroke-width": 2, "stroke-dasharray": dash ? "3 2" : null }));
+    };
+    mark(G.chosen, false); mark(G.original, true);
+    E.forEach(function (e, i) { if (small && i % 2) return; svg.appendChild(el("text", { x: m.l - 4, y: Y(i) + cw / 2 + 3.5, "text-anchor": "end", fill: ink3, "font-size": 10, "font-family": mono }, e)); });
+    X.forEach(function (x, j) { if (small && j % 2) return; svg.appendChild(el("text", { x: Xc(j) + cw / 2, y: m.t + cw * n + 13, "text-anchor": "middle", fill: ink3, "font-size": 10, "font-family": mono }, x)); });
+    svg.appendChild(el("text", { x: m.l + cw * n / 2, y: h - 4, "text-anchor": "middle", fill: ink3, "font-size": 11 }, "出場門檻：%>40 週均線跌破（%）"));
+    svg.appendChild(el("text", { x: 10, y: m.t + cw * n / 2, "text-anchor": "middle", fill: ink3, "font-size": 11, transform: "rotate(-90 10 " + (m.t + cw * n / 2) + ")" }, "進場門檻：升破（%）"));
+    host.innerHTML = ""; host.appendChild(svg);
+    document.getElementById("xog-lg").innerHTML = (XOG.m === "x"
+      ? "<span><i class='swatch' style='background:" + pos + "'></i>年化報酬高於買進持有</span><span><i class='swatch' style='background:" + neg + "'></i>低於買進持有（顏色越深差越多，單位：百分點）</span>"
+      : "<span><i class='swatch' style='background:" + neg + "'></i>最大跌幅（顏色越深跌越深，單位：%）</span>") +
+      "<span><i class='swatch' style='background:transparent;outline:2px solid " + css("--ink") + "'></i>目前採用</span><span><i class='swatch' style='background:transparent;outline:2px dashed " + css("--ink") + "'></i>原本的參數</span>";
+    var R = function (o) { return "進場 " + o.enter + "%／出場 " + o.exit + "%"; }, s1 = function (v) { return (v > 0 ? "+" : "") + v.toFixed(1); };
+    var C = G.chosen_row, O = G.original_row, BF = G.best_full, BT = G.best_train;
+    document.getElementById("xog-def").textContent = "同一條規則換不同門檻：縱軸是進場門檻（%>40 週均線由下往上穿越），橫軸是出場門檻（由上往下跌破），共 " + G.n_pairs +
+      " 組。格子的數字是" + (XOG.m === "x" ? "策略年化報酬減買進持有年化報酬（百分點）" : "策略的最大跌幅（%）") + "；滑鼠移到格子上可看各指數的數字。";
+    document.getElementById("xog-cap").textContent = "以 " + keys.length + " 個重建指數平均：" + G.n_pairs + " 組參數中" + (G.beats_bh ? "有 " + G.beats_bh + " 組" : "沒有一組") +
+      "的年化報酬贏過買進持有。全期平均最佳是" + R(BF) + "（每年 " + s1(BF.x) + " 點）；目前採用的" + R(C) + (C.rank === 1 ? "就是第 1 名" : "排第 " + C.rank) +
+      "（" + s1(C.x) + " 點），" + G.split.slice(0, 4) + " 年以前 " + s1(C.tr) + " 點、之後 " + s1(C.te) + " 點；原本的" + R(O) + " 排第 " + O.rank + "（" + s1(O.x) + " 點）。" +
+      (BT.enter !== C.enter || BT.exit !== C.exit
+        ? "如果只用 " + G.split.slice(0, 4) + " 年以前的資料挑，會選" + R(BT) + "，之後每年 " + s1(BT.te) + " 點，" + (BT.te < C.te ? "不如" : "優於") + "目前採用的參數。"
+        : "只用 " + G.split.slice(0, 4) + " 年以前的資料挑，也會選到同一組。") +
+      "參數是看過全期資料後才挑的，實際用起來的效果通常比這裡差；重建指數另有存活者偏差。表現好的格子連成一片，比單一格子突出更值得參考。";
+  }
+
   // 10/40-week crossover on each panel's cap-weighted line: shared view (ma_cross_view.js, payload ml.xo)
   function renderXo(id, ML, cfg) {
     var host = document.getElementById("xo-" + id), XO0 = ML && ML.xo ? ML.xo : {};
@@ -3491,6 +3574,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     candleChart(document.getElementById("c-candle"));
     renderEwcw();
     renderKDCharts();
+    drawXoGrid();
     renderTrendCharts();
     renderBacktestCharts();
     if (D.mcc && window.MCC) MCC.render(D.mcc, { key: "sp", idxName: "S&P 500（重建）",

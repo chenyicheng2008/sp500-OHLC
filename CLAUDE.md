@@ -488,6 +488,21 @@ since). For the record: index-MA rule lagged 4-7 points a year (4-6 trades); %>1
 26-27% of the time with 31-42 trades (S&P +62%). The S&P report's title became 「美股指數市場內部
 檢視」 on 2026-11-29 (another session republished the artifact with it; the template carries it).
 
+**Parameters changed to enter 55% / exit 40%** (asked 2026-11-29: 「修改參數, 增加報酬率」).
+`param_study()` runs every entry / exit pair on 10-90% step 5 (272 pairs) for the four rebuilt
+panels, with a 2021-12-31 train / test split; payload `xo_grid`, drawn as 「廣度策略的參數敏感度」
+heatmap after the four panels (`drawXoGrid()`: average or one index, excess annual return or
+max drawdown, chosen pair solid box, the user's original 20/50 dashed, hover per index; caption
+fully generated). Findings: **no pair beats buy-and-hold on average** (best -3.0 points a year);
+trend-following pairs (entry above exit, ~50-55 / 35-40) form a plateau; 55/35 ranks 1st and
+55/40 2nd (-3.0, train -6.5, test +1.4); the original 20/50 ranks 171st (-16.2); picking on
+2015-2021 alone gives 35/30 (test -2.9). 55/40 was chosen with the whole sample in view — the
+caption says so. With 55/40 (2026-11-27): S&P 500 rebuilt +235% vs +447% (mdd -20.2 vs -31.4,
+holding since 2025-05-16); tech +577% vs +1063% (sold 11-20); semis +2126% vs +2137% (mdd -22.5 vs
+-48.3, sold 10-23); AI hardware +3629% vs +4048% (sold 10-23); ^SOX +1268% vs +1396%. The rule
+sentence branches on enter < exit (mean-reversion wording) vs enter > exit (「介於兩者之間時維持
+原狀態」). Don't re-tune per refresh — keep 55/40 fixed unless the user asks.
+
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
 `sector_semi_sim.csv` (payload `sector_sim`, one row per simulated sector): the same group

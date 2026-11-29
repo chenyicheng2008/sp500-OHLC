@@ -15,6 +15,12 @@ The test starts in cash at the first week the index and p both exist, so the fir
 a real entry; buy-and-hold covers the same weeks. Note what the rule implies: after an entry at
 20% the position is kept until p has been at or above 50% and falls back through it.
 
+Parameters (2026-11-29, 「修改參數, 增加報酬率」): a grid over entry / exit 10-90% (`param_study()`)
+found no pair that beats buy-and-hold on average; the best are trend-following (enter on a rise
+through ~50-55%, exit on a fall through ~35-40%), a plateau rather than one spike. 55 / 40 sits
+in it. It was picked with the whole sample in view; picking on 2015-2021 alone gives 35 / 30,
+which did worse afterwards — the page shows the whole grid so that is visible.
+
 `backtest()` returns the signals (chart markers), round trips, both equity curves and summary
 statistics; the report wording is generated from these. Used by build_report_data.py (section 03
 panels) and sox_review.py (^SOX, on the S&P 500 semiconductor names' breadth).
@@ -24,7 +30,10 @@ from __future__ import annotations
 
 import pandas as pd
 
-ENTER, EXIT = 20.0, 50.0
+ENTER, EXIT = 55.0, 40.0   # chosen 2026-11-29 from the grid below (「修改參數, 增加報酬率」)
+ORIGINAL = (20.0, 50.0)    # the user's first thresholds, marked on the sensitivity map
+GRID = list(range(10, 95, 5))
+SPLIT = "2021-12-31"       # train / test split for the sensitivity study
 WHIPSAW = 8          # a round trip this short (weeks) counts as a whipsaw
 
 
@@ -101,3 +110,54 @@ def backtest(level: pd.Series, breadth: pd.Series, enter: float = ENTER, exit_: 
         "eq_b": [round(100 * float(v), 2) for v in bh],
         "dates": [iso(d) for d in s.index],
     }
+
+
+def _run(level: pd.Series, p: pd.Series, enter: float, exit_: float):
+    """weekly strategy and buy-and-hold returns and position for one parameter pair"""
+    hold = _state(p, enter, exit_)
+    r = level.pct_change().fillna(0.0)
+    pos = hold.shift(1).fillna(0)
+    return pos * r, r, pos
+
+
+def _stats(sr: pd.Series, r: pd.Series):
+    yrs = max((sr.index[-1] - sr.index[0]).days / 365.25, 1e-9)
+    eq, bh = (1 + sr).cumprod(), (1 + r).cumprod()
+    cg = lambda x: 100 * (float(x.iloc[-1]) ** (1 / yrs) - 1)
+    return cg(eq), cg(bh), 100 * _mdd(eq)
+
+
+def param_study(series: dict) -> dict:
+    """Sensitivity of the threshold rule: every entry / exit pair on GRID, for each series
+    {key: (level, breadth)}; annual return, max drawdown, and the excess over buy-and-hold in the
+    whole sample, before SPLIT (train) and after it (test). The averages across series pick out
+    the best pair overall and the pair one would have picked from the train years alone."""
+    out, avg = {"enters": GRID, "exits": GRID, "chosen": [ENTER, EXIT], "original": list(ORIGINAL),
+                "split": SPLIT, "series": {}}, {}
+    data = {k: pd.concat({"s": lv, "p": p}, axis=1).dropna().astype(float) for k, (lv, p) in series.items()}
+    for k, df in data.items():
+        cag, mdd = [], []
+        bh_full = None
+        for en in GRID:
+            rc, rm = [], []
+            for ex in GRID:
+                if en == ex:
+                    rc.append(None); rm.append(None); continue
+                sr, r, _ = _run(df["s"], df["p"], en, ex)
+                c, b, m = _stats(sr, r)
+                tr = _stats(sr[:SPLIT], r[:SPLIT]); te = _stats(sr[SPLIT:], r[SPLIT:])
+                bh_full = b
+                rc.append(round(c, 1)); rm.append(round(m, 1))
+                a = avg.setdefault((en, ex), {"x": [], "tr": [], "te": []})
+                a["x"].append(c - b); a["tr"].append(tr[0] - tr[1]); a["te"].append(te[0] - te[1])
+            cag.append(rc); mdd.append(rm)
+        out["series"][k] = {"cagr": cag, "mdd": mdd, "bh": round(bh_full, 1),
+                            "start": df.index[0].date().isoformat(), "end": df.index[-1].date().isoformat()}
+    mean = {pr: {m: sum(v[m]) / len(v[m]) for m in ("x", "tr", "te")} for pr, v in avg.items()}
+    pick = lambda m: max(mean, key=lambda pr: mean[pr][m])
+    row = lambda pr: {"enter": pr[0], "exit": pr[1], **{m: round(mean[pr][m], 1) for m in ("x", "tr", "te")},
+                      "rank": 1 + sorted(mean, key=lambda q: -mean[q]["x"]).index(pr)}
+    out.update({"n_pairs": len(mean), "best_full": row(pick("x")), "best_train": row(pick("tr")),
+                "chosen_row": row((ENTER, EXIT)), "original_row": row(ORIGINAL),
+                "beats_bh": sum(1 for v in mean.values() if v["x"] > 0)})
+    return out

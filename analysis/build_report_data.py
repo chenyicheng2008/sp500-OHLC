@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from ewcw import study as ewcw_study
-from ma_cross import backtest as xo_backtest
+from ma_cross import backtest as xo_backtest, param_study
 from mcclellan import study as mcclellan_study
 
 REPO = Path(__file__).resolve().parent.parent
@@ -214,6 +214,16 @@ def main() -> None:
 
     # --- McClellan oscillator: chart series, current reading, signals, divergence --------
     payload["mcc"] = mcclellan_study(b["mcclellan_osc"], b["mcclellan_sum"], b["cap_weighted"], fixed=60)
+
+    # --- sensitivity of the breadth threshold rule to its two parameters (ma_cross.py) ---
+    ps_in = {}
+    for key, f in (("ma", "breadth_long_weekly.csv"), ("mt", "breadth_long_weekly_tech.csv"),
+                   ("ms", "breadth_long_weekly_semi.csv"), ("mh", "breadth_long_weekly_aihw.csv")):
+        if (d / f).exists():
+            lw2 = pd.read_csv(d / f, index_col=0, parse_dates=True)
+            ps_in[key] = (lw2["cap_weighted"], lw2["pct_above_40w"])
+    if ps_in:
+        payload["xo_grid"] = param_study(ps_in)
 
     # --- equal weight vs cap weight, split by sector and stock (ewcw.py) --------------
     payload["ewcw"] = ewcw_study(Path(args.data_dir), d, REPO / "data" / "tableau" / "AIhardware_en.csv")
