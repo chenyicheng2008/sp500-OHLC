@@ -634,6 +634,10 @@ them as the true index range. Validated against reported S&P 500 closes: 10-16 -
   `SATS` now resolves to "Strive, Inc. – Series A" preferred, a different security entirely;
   a session can be missing outright, not just blank (2026-11-04 was absent at the 02:19 UTC
   fetch because the fetch-side fix dropped its unsettled rows) — the next refresh adds it;
+  `SNDK` stopped receiving daily bars after 2026-11-19 (the 11-28 fetch, data to 11-27, had
+  every other name through 11-27); it still passed the 60-bar filter, so on 11-27 the AI-hardware
+  spread counted 21 names, not 22, and the equal-weight line dropped it after 11-19. Check
+  whether it resumes before trusting SNDK readings — no cause was looked up;
   `AZO` returned a zero market cap on 2026-09-22 with its price history intact (back to
   normal on 2026-09-30 — these glitches come and go, so check the printed lines, not this list).
   The two failures are handled differently on purpose: **no usable price history** (<60
