@@ -142,6 +142,9 @@
       "期間 " + A.n_trades + " 次完整交易、" + (A.n_trades && A.wins === A.n_trades ? "全部獲利" : A.wins ? A.wins + " 次獲利" : "沒有一次獲利") +
       (A.whipsaws ? "，其中 " + A.whipsaws + " 次在 " + A.whipsaw_weeks + " 週內就反向出場" + (A.whipsaws > A.n_trades / 2 ? "（多數交易都很短）" : "") : "") +
       "；持有時間 " + A.exposure.toFixed(0) + "%" + (A.exposure < 50 ? "，大半時間空手" : "") + "。";
+    var never = function (x) { return !x.crosses.length && !x.holding; };   // no entry signal in the whole period
+    if (never(A)) t = A.start + " 起 " + A.years + " 年（" + o.name + "，週收盤）：期間" + (/^[A-Za-z]/.test(o.breadth) ? " " : "") + o.breadth + "的訊號線從未由下往上穿越 " + A.enter +
+      "%，沒有出現進場訊號，策略全程空手、報酬為 0；同期買進持有 " + sg(A.bh) + "（年化 " + sg(A.bh_cagr) + "，最大跌幅 " + sg(A.bh_mdd) + "）。";
     if (L) {
       var lastT = A.trades.length ? A.trades[A.trades.length - 1] : null;
       t += "目前" + (A.holding ? "持有" : "空手") + "：最近一次" + (L.k === "buy" ? "買進" : "賣出") + "訊號在 " + L.d + (L.d === lastWeek ? "，就是最新這一週" : "") +
@@ -152,11 +155,11 @@
     var cap = "以週收盤判斷，訊號出現當週收盤成交，空手期間報酬以 0 計；不含交易成本、稅與現金利息。訊號是" + o.breadth + "站上 40 週均線比例的 " + A.smooth + " 週平均（上方圖下半的黑色虛線，橫向虛線標出 " + A.enter + "% 與 " + A.exit + "%），報酬算在" + o.name + "上。" +
       (A.enter < A.exit ? "進場後要等比例先回到 " + A.exit + "% 以上、再跌破才出場；空手時要等比例從 " + A.enter + "% 以下回升穿越才進場。"
         : "比例介於 " + A.exit + "% 與 " + A.enter + "% 之間時維持原狀態，避免在同一條線附近反覆進出。") + "起點是比例有讀數的第一週，策略從空手開始，和買進持有涵蓋同樣的週數。" +
-      (A.n_trades < 10 ? "交易只有個位數次，結果對起點與參數很敏感" : "共 " + A.n_trades + " 次交易，若計入交易成本，策略報酬還會更低") +
+      (A.n_trades === 0 ? "期間沒有完成任何一筆交易，結果完全取決於門檻設定" : A.n_trades < 10 ? "交易只有個位數次，結果對起點與參數很敏感" : "共 " + A.n_trades + " 次交易，若計入交易成本，策略報酬還會更低") +
       (o.rebuilt ? "；重建指數用今天的成分名單回推（存活者偏差），兩邊都偏高，比的是同一條線上的進出效果。" : "。");
     var tr = A.trades.concat(A.open ? [A.open] : []).map(function (x) {
       return "<li>" + x.entry + (x.initial ? "（期初持有）" : "") + " → " + (x.exit || "持有中") + "：" + sg(x.ret) + "，" + x.weeks + " 週</li>";
-    }).join("");
+    }).join("") || "<li>期間沒有交易</li>";
     var key = o.key || "x", pick = O && SEL[key] === "O" ? O : A, pickName = pick === O ? o.colO : o.name;
     var spc = function (t) { return (/^[A-Za-z0-9^]/.test(t) ? " " : "") + t + (/[A-Za-z0-9]$/.test(t) ? " " : ""); };
     host.innerHTML = "<h4>廣度門檻模擬：" + o.breadth + "站上 40 週均線比例的 " + A.smooth + " 週平均由下往上穿越 " + A.enter + "% 的當週收盤進場、下週起持有；由上往下跌破 " + A.exit + "% 的當週收盤出場</h4><p>" + t + "</p>" +
@@ -172,9 +175,11 @@
     equityChart(host.querySelector(".xo-eq-c"), pick);
     var gap = pick.strat - pick.bh;
     host.querySelector(".xo-eq-cap").textContent = "上：以" + spc(pickName) + "計算，兩種做法的累積報酬（" + pick.start + " = 100，對數刻度），圖右是到 " + pick.end +
-      " 的期間報酬；下：各自距前高的跌幅。灰底是空手的週，期間報酬為 0，所以策略線在灰底裡是平的。期末累積報酬 " + sg(pick.strat) + " 對 " + sg(pick.bh) + "，策略" +
-      (Math.abs(gap) < 1 ? "和買進持有差不多" : (gap < 0 ? "少 " : "多 ") + Math.abs(gap).toFixed(0) + " 個百分點") +
-      "；最深跌幅 " + sg(pick.strat_mdd) + " 對 " + sg(pick.bh_mdd) + "。滑鼠移到圖上可看各週數字。";
+      " 的期間報酬；下：各自距前高的跌幅。灰底是空手的週，期間報酬為 0，所以策略線在灰底裡是平的。" +
+      (never(pick) ? "這段期間策略全程空手，策略線始終是平的；買進持有期末 " + sg(pick.bh) + "、最深跌幅 " + sg(pick.bh_mdd) + "。"
+        : "期末累積報酬 " + sg(pick.strat) + " 對 " + sg(pick.bh) + "，策略" +
+          (Math.abs(gap) < 1 ? "和買進持有差不多" : (gap < 0 ? "少 " : "多 ") + Math.abs(gap).toFixed(0) + " 個百分點") +
+          "；最深跌幅 " + sg(pick.strat_mdd) + " 對 " + sg(pick.bh_mdd) + "。") + "滑鼠移到圖上可看各週數字。";
     host.querySelectorAll(".xo-eq-h button").forEach(function (b) {
       b.addEventListener("click", function () { SEL[key] = b.getAttribute("data-x"); render(host, A, O, o); });
     });

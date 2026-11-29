@@ -526,6 +526,15 @@ same mdd), tech **25.0 vs 23.9** (mdd -30.0 vs -34.2) — the only one ahead of 
 28.5 vs 31.4 (mdd -38.8 vs -48.3), AI hardware 33.5 vs 39.9 (-39.3 vs -50.8), ^SOX 24.5 vs 26.9
 (-41.4 vs -45.2); 1-3 trades each, all holding. Keep 40/25 fixed unless the user asks.
 
+**Thresholds set by the user to enter 20% / exit 65%** (2026-11-29: 「更新參數為入場20%, 出場65%」),
+still on the 13-week signal; 40/25 and 55/40 before. It ranks 243rd of 272 on the grid (-20.1 a
+year, 18% invested). 2026-11-27: **S&P 500 and ^GSPC never trade** — the 13-week average never
+crossed up through 20% after 2015-11 — so the strategy is 0% vs +412% (the view has a
+no-signal branch: 「訊號線從未由下往上穿越…全程空手」, 「期間沒有交易」, flat equity caption);
+tech 1.1%/y vs 23.9 (1 trade, 2022-09 → 2023-05); semis 11.7 vs 31.4 (3 trades, sold 2026-11-06);
+AI hardware 18.0 vs 39.9 (2 trades, sold 2026-11-20); ^SOX 10.0 vs 26.9. All in cash now. The user
+set these values; keep them unless asked, and don't re-tune.
+
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
 `sector_semi_sim.csv` (payload `sector_sim`, one row per simulated sector): the same group

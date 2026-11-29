@@ -34,8 +34,8 @@ from __future__ import annotations
 
 import pandas as pd
 
-ENTER, EXIT = 40.0, 25.0   # re-picked 2026-11-29 on the 13-week signal (「配合13週平均重新挑門檻」);
-                           # 55 / 40 before, chosen on the raw weekly share (「修改參數, 增加報酬率」)
+ENTER, EXIT = 20.0, 65.0   # set by the user 2026-11-29 (「更新參數為入場20%, 出場65%」), on the 13-week signal;
+                           # before: 40 / 25 (re-picked on the 13-week signal), 55 / 40 (raw weekly share)
 ORIGINAL = (20.0, 50.0)    # the user's first thresholds, marked on the sensitivity map
 GRID = list(range(10, 95, 5))
 SPLIT = "2021-12-31"       # train / test split for the sensitivity study
