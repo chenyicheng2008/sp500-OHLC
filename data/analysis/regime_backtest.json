@@ -1,8 +1,8 @@
 {
- "asof": "2026-11-27",
- "last_week": "2026-11-27",
- "week_partial": false,
- "start": "2015-08-28",
+ "asof": "2026-11-30",
+ "last_week": "2026-12-04",
+ "week_partial": true,
+ "start": "2015-09-04",
  "weeks": 588,
  "horizon": 13,
  "big_drop": -10,
@@ -14,31 +14,31 @@
    "label": "科技類股",
    "n": 83,
    "overlap_n": 21,
-   "overlap_cap": 38.0
+   "overlap_cap": 39.0
   },
   "semi": {
    "label": "半導體（含設備）",
    "n": 18,
    "overlap_n": 8,
-   "overlap_cap": 86.0
+   "overlap_cap": 87.0
   }
  },
  "independent_windows": 45,
  "by_index": {
   "tech": {
-   "base_p_big": 16.9,
+   "base_p_big": 17.0,
    "base_med_fwd_ret": 7.0,
-   "corr_past": 0.62,
+   "corr_past": 0.63,
    "corr_fwd_mdd": 0.07,
    "corr_fwd_ret": -0.05,
    "buckets": [
     {
      "lo": -101,
      "hi": -50,
-     "weeks": 38,
-     "p_big": 31.6,
-     "med_fwd_ret": 6.7,
-     "med_fwd_mdd": -6.3
+     "weeks": 37,
+     "p_big": 32.4,
+     "med_fwd_ret": 5.1,
+     "med_fwd_mdd": -6.6
     },
     {
      "lo": -50,
@@ -59,10 +59,10 @@
     {
      "lo": 20,
      "hi": 50,
-     "weeks": 135,
-     "p_big": 5.2,
+     "weeks": 136,
+     "p_big": 5.9,
      "med_fwd_ret": 8.9,
-     "med_fwd_mdd": -1.8
+     "med_fwd_mdd": -1.9
     },
     {
      "lo": 50,
@@ -143,13 +143,12 @@
     {
      "id": "diverge",
      "label": "指數距高點 3% 以內，多空排列差卻 ≤ 0",
-     "n": 5,
-     "n_done": 5,
-     "hits": 2,
-     "med_fwd_ret": -0.4,
+     "n": 4,
+     "n_done": 4,
+     "hits": 1,
+     "med_fwd_ret": 3.2,
      "dates": [
-      "2015-08-28",
-      "2015-12-04",
+      "2015-09-04",
       "2018-07-20",
       "2021-10-15",
       "2024-12-20"
@@ -290,15 +289,15 @@
      "lead_weeks": 2,
      "at_cross": -6.4,
      "cross_to_peak": null,
-     "cross_to_trough": -17.8
+     "cross_to_trough": -17.9
     }
    ],
-   "dd_now": -17.5,
+   "dd_now": -16.8,
    "peak": "2026-10-02"
   },
   "semi": {
-   "base_p_big": 25.4,
-   "base_med_fwd_ret": 8.9,
+   "base_p_big": 25.6,
+   "base_med_fwd_ret": 8.8,
    "corr_past": 0.71,
    "corr_fwd_mdd": 0.1,
    "corr_fwd_ret": -0.03,
@@ -306,9 +305,9 @@
     {
      "lo": -101,
      "hi": -50,
-     "weeks": 38,
-     "p_big": 42.1,
-     "med_fwd_ret": 11.9,
+     "weeks": 37,
+     "p_big": 43.2,
+     "med_fwd_ret": 12.9,
      "med_fwd_mdd": -6.9
     },
     {
@@ -330,10 +329,10 @@
     {
      "lo": 20,
      "hi": 50,
-     "weeks": 135,
-     "p_big": 15.6,
-     "med_fwd_ret": 11.4,
-     "med_fwd_mdd": -2.5
+     "weeks": 136,
+     "p_big": 16.2,
+     "med_fwd_ret": 11.3,
+     "med_fwd_mdd": -2.6
     },
     {
      "lo": 50,
@@ -414,13 +413,12 @@
     {
      "id": "diverge",
      "label": "指數距高點 3% 以內，多空排列差卻 ≤ 0",
-     "n": 4,
-     "n_done": 4,
-     "hits": 2,
-     "med_fwd_ret": 1.8,
+     "n": 3,
+     "n_done": 3,
+     "hits": 1,
+     "med_fwd_ret": 17.7,
      "dates": [
-      "2015-08-28",
-      "2015-12-04",
+      "2015-09-04",
       "2021-10-15",
       "2024-12-27"
      ],
@@ -595,7 +593,7 @@
      "cross_to_trough": -30.3
     }
    ],
-   "dd_now": -31.9,
+   "dd_now": -30.3,
    "peak": "2026-10-02"
   }
  },
@@ -1263,20 +1261,20 @@
     "dir": "down",
     "start": "2025-10-03",
     "end": null,
-    "weeks": 60,
+    "weeks": 61,
     "from": 100.0,
-    "to": -57.1,
+    "to": -54.5,
     "open": true,
-    "tech": 8.4,
-    "semi": 5.8
+    "tech": 9.3,
+    "semi": 8.2
    }
   ],
   "acf": {
    "zero": 33,
-   "min_lag": 90,
+   "min_lag": 62,
    "min": -0.34,
-   "peak_lag": 231,
-   "peak": 0.19
+   "peak_lag": 230,
+   "peak": 0.2
   }
  },
  "divergence": {
@@ -1426,8 +1424,8 @@
       "h2_val": 94.7,
       "i1": "2017-01-13",
       "i2": "2017-02-24",
-      "i1_lvl": 127.79,
-      "i2_lvl": 137.9,
+      "i1_lvl": 131.59,
+      "i2_lvl": 142.0,
       "idx_chg": 7.9,
       "complete": true,
       "ret13": 8.4,
@@ -1438,7 +1436,7 @@
       "dip52": 0.0,
       "w5": null,
       "w10": null,
-      "weeks_left": 511,
+      "weeks_left": 512,
       "confirm": "2017-03-24",
       "confirm_pending": false
      },
@@ -1450,8 +1448,8 @@
       "h2_val": 80.0,
       "i1": "2017-02-24",
       "i2": "2017-07-21",
-      "i1_lvl": 137.9,
-      "i2_lvl": 152.13,
+      "i1_lvl": 142.0,
+      "i2_lvl": 156.65,
       "idx_chg": 10.3,
       "complete": true,
       "ret13": 7.3,
@@ -1462,7 +1460,7 @@
       "dip52": -0.4,
       "w5": null,
       "w10": null,
-      "weeks_left": 489,
+      "weeks_left": 490,
       "confirm": "2017-08-25",
       "confirm_pending": false
      },
@@ -1474,8 +1472,8 @@
       "h2_val": 60.0,
       "i1": "2017-11-03",
       "i2": "2018-01-26",
-      "i1_lvl": 173.27,
-      "i2_lvl": 187.77,
+      "i1_lvl": 178.42,
+      "i2_lvl": 193.35,
       "idx_chg": 8.4,
       "complete": true,
       "ret13": -0.0,
@@ -1486,7 +1484,7 @@
       "dip52": -4.5,
       "w5": null,
       "w10": null,
-      "weeks_left": 464,
+      "weeks_left": 465,
       "confirm": "2018-02-16",
       "confirm_pending": false
      },
@@ -1498,8 +1496,8 @@
       "h2_val": 40.0,
       "i1": "2018-03-09",
       "i2": "2018-06-15",
-      "i1_lvl": 195.31,
-      "i2_lvl": 201.74,
+      "i1_lvl": 201.11,
+      "i2_lvl": 207.73,
       "idx_chg": 3.3,
       "complete": true,
       "ret13": 7.5,
@@ -1510,7 +1508,7 @@
       "dip52": -15.0,
       "w5": 23,
       "w10": 27,
-      "weeks_left": 441,
+      "weeks_left": 442,
       "confirm": "2018-07-27",
       "confirm_pending": false
      },
@@ -1522,8 +1520,8 @@
       "h2_val": 57.1,
       "i1": "2019-05-03",
       "i2": "2019-07-26",
-      "i1_lvl": 230.43,
-      "i2_lvl": 240.32,
+      "i1_lvl": 237.28,
+      "i2_lvl": 247.46,
       "idx_chg": 4.3,
       "complete": true,
       "ret13": 0.5,
@@ -1534,7 +1532,7 @@
       "dip52": -10.0,
       "w5": 37,
       "w10": 37,
-      "weeks_left": 386,
+      "weeks_left": 387,
       "confirm": "2019-08-16",
       "confirm_pending": false
      },
@@ -1546,8 +1544,8 @@
       "h2_val": 61.9,
       "i1": "2019-07-26",
       "i2": "2019-09-13",
-      "i1_lvl": 240.32,
-      "i2_lvl": 233.89,
+      "i1_lvl": 247.46,
+      "i2_lvl": 240.84,
       "idx_chg": -2.7,
       "complete": true,
       "ret13": 10.7,
@@ -1558,7 +1556,7 @@
       "dip52": -10.7,
       "w5": 27,
       "w10": 27,
-      "weeks_left": 376,
+      "weeks_left": 377,
       "confirm": "2019-10-25",
       "confirm_pending": false
      },
@@ -1570,8 +1568,8 @@
       "h2_val": 57.1,
       "i1": "2021-04-16",
       "i2": "2021-08-20",
-      "i1_lvl": 442.8,
-      "i2_lvl": 486.11,
+      "i1_lvl": 455.96,
+      "i2_lvl": 500.56,
       "idx_chg": 9.8,
       "complete": true,
       "ret13": 8.6,
@@ -1582,7 +1580,7 @@
       "dip52": -17.7,
       "w5": 39,
       "w10": 42,
-      "weeks_left": 278,
+      "weeks_left": 279,
       "confirm": "2021-09-10",
       "confirm_pending": false
      },
@@ -1594,8 +1592,8 @@
       "h2_val": 61.9,
       "i1": "2024-07-12",
       "i2": "2024-10-18",
-      "i1_lvl": 842.39,
-      "i2_lvl": 849.42,
+      "i1_lvl": 867.42,
+      "i2_lvl": 874.66,
       "idx_chg": 0.8,
       "complete": true,
       "ret13": 7.7,
@@ -1606,7 +1604,7 @@
       "dip52": -18.0,
       "w5": 26,
       "w10": 27,
-      "weeks_left": 113,
+      "weeks_left": 114,
       "confirm": "2024-11-08",
       "confirm_pending": false
      },
@@ -1618,8 +1616,8 @@
       "h2_val": 68.2,
       "i1": "2026-05-15",
       "i2": "2026-10-02",
-      "i1_lvl": 1265.24,
-      "i2_lvl": 1415.31,
+      "i1_lvl": 1303.81,
+      "i2_lvl": 1458.56,
       "idx_chg": 11.9,
       "complete": false,
       "ret13": null,
@@ -1630,7 +1628,7 @@
       "dip52": null,
       "w5": 2,
       "w10": 5,
-      "weeks_left": 8,
+      "weeks_left": 9,
       "confirm": "2026-11-13",
       "confirm_pending": false
      }
@@ -1664,21 +1662,21 @@
     "horizons": {
      "at_high": {
       "13": {
-       "n": 230,
+       "n": 231,
        "median": -2.0,
-       "p5": 32.6,
-       "p10": 13.0
+       "p5": 32.9,
+       "p10": 13.4
       },
       "26": {
        "n": 228,
        "median": -3.7,
-       "p5": 45.6,
+       "p5": 45.2,
        "p10": 25.4
       },
       "52": {
        "n": 221,
-       "median": -6.4,
-       "p5": 54.8,
+       "median": -6.2,
+       "p5": 54.3,
        "p10": 37.6
       }
      },
@@ -1735,8 +1733,8 @@
       "h2_val": 94.7,
       "i1": "2016-12-23",
       "i2": "2017-03-03",
-      "i1_lvl": 154.95,
-      "i2_lvl": 160.29,
+      "i1_lvl": 158.65,
+      "i2_lvl": 164.11,
       "idx_chg": 3.4,
       "complete": true,
       "ret13": 8.2,
@@ -1747,7 +1745,7 @@
       "dip52": -0.1,
       "w5": null,
       "w10": null,
-      "weeks_left": 511,
+      "weeks_left": 512,
       "confirm": "2017-03-24",
       "confirm_pending": false
      },
@@ -1759,8 +1757,8 @@
       "h2_val": 80.0,
       "i1": "2017-03-03",
       "i2": "2017-07-21",
-      "i1_lvl": 160.29,
-      "i2_lvl": 181.6,
+      "i1_lvl": 164.11,
+      "i2_lvl": 185.93,
       "idx_chg": 13.3,
       "complete": true,
       "ret13": 11.3,
@@ -1771,7 +1769,7 @@
       "dip52": -2.3,
       "w5": null,
       "w10": null,
-      "weeks_left": 489,
+      "weeks_left": 490,
       "confirm": "2017-08-25",
       "confirm_pending": false
      },
@@ -1783,8 +1781,8 @@
       "h2_val": 60.0,
       "i1": "2017-11-03",
       "i2": "2018-01-26",
-      "i1_lvl": 219.11,
-      "i2_lvl": 233.54,
+      "i1_lvl": 224.33,
+      "i2_lvl": 239.11,
       "idx_chg": 6.6,
       "complete": true,
       "ret13": -2.6,
@@ -1795,7 +1793,7 @@
       "dip52": -16.6,
       "w5": 41,
       "w10": 42,
-      "weeks_left": 464,
+      "weeks_left": 465,
       "confirm": "2018-02-16",
       "confirm_pending": false
      },
@@ -1807,8 +1805,8 @@
       "h2_val": 40.0,
       "i1": "2018-03-09",
       "i2": "2018-06-15",
-      "i1_lvl": 241.77,
-      "i2_lvl": 250.01,
+      "i1_lvl": 247.53,
+      "i2_lvl": 255.97,
       "idx_chg": 3.4,
       "complete": true,
       "ret13": -6.1,
@@ -1819,7 +1817,7 @@
       "dip52": -25.9,
       "w5": 2,
       "w10": 9,
-      "weeks_left": 441,
+      "weeks_left": 442,
       "confirm": "2018-07-27",
       "confirm_pending": false
      },
@@ -1831,8 +1829,8 @@
       "h2_val": 57.1,
       "i1": "2021-04-09",
       "i2": "2021-08-06",
-      "i1_lvl": 503.24,
-      "i2_lvl": 536.24,
+      "i1_lvl": 515.23,
+      "i2_lvl": 549.02,
       "idx_chg": 6.6,
       "complete": true,
       "ret13": 7.3,
@@ -1843,7 +1841,7 @@
       "dip52": -23.4,
       "w5": 38,
       "w10": 42,
-      "weeks_left": 278,
+      "weeks_left": 279,
       "confirm": "2021-09-10",
       "confirm_pending": false
      },
@@ -1855,8 +1853,8 @@
       "h2_val": 85.7,
       "i1": "2024-06-14",
       "i2": "2024-07-12",
-      "i1_lvl": 1517.49,
-      "i2_lvl": 1515.84,
+      "i1_lvl": 1553.65,
+      "i2_lvl": 1551.96,
       "idx_chg": -0.1,
       "complete": true,
       "ret13": -0.7,
@@ -1867,7 +1865,7 @@
       "dip52": -30.0,
       "w5": 1,
       "w10": 2,
-      "weeks_left": 124,
+      "weeks_left": 125,
       "confirm": "2024-08-23",
       "confirm_pending": false
      },
@@ -1879,8 +1877,8 @@
       "h2_val": 77.3,
       "i1": "2025-10-24",
       "i2": "2026-01-16",
-      "i1_lvl": 2181.14,
-      "i2_lvl": 2300.44,
+      "i1_lvl": 2233.12,
+      "i2_lvl": 2355.27,
       "idx_chg": 5.5,
       "complete": true,
       "ret13": -2.0,
@@ -1891,7 +1889,7 @@
       "dip52": null,
       "w5": 12,
       "w10": 46,
-      "weeks_left": 47,
+      "weeks_left": 48,
       "confirm": "2026-02-13",
       "confirm_pending": false
      },
@@ -1903,8 +1901,8 @@
       "h2_val": 68.2,
       "i1": "2026-05-15",
       "i2": "2026-10-02",
-      "i1_lvl": 3058.56,
-      "i2_lvl": 3284.68,
+      "i1_lvl": 3131.44,
+      "i2_lvl": 3362.96,
       "idx_chg": 7.4,
       "complete": false,
       "ret13": null,
@@ -1915,7 +1913,7 @@
       "dip52": null,
       "w5": 2,
       "w10": 2,
-      "weeks_left": 8,
+      "weeks_left": 9,
       "confirm": "2026-11-13",
       "confirm_pending": false
      }
@@ -1956,14 +1954,14 @@
       },
       "26": {
        "n": 186,
-       "median": -4.2,
-       "p5": 46.2,
+       "median": -4.0,
+       "p5": 45.7,
        "p10": 28.0
       },
       "52": {
        "n": 176,
        "median": -5.0,
-       "p5": 50.6,
+       "p5": 50.0,
        "p10": 35.8
       }
      },
@@ -2025,231 +2023,231 @@
     "name": "NVIDIA Corporation",
     "group": "AI Compute Chips",
     "industry": "semiconductors",
-    "cap_bn": 3633.9,
-    "weight": 42.11,
+    "cap_bn": 3683.6,
+    "weight": 41.45,
     "state": "bear",
-    "ret_1m": -30.1,
-    "from_high": -37.1
+    "ret_1m": -28.6,
+    "from_high": -36.2
    },
    {
     "ticker": "AVGO",
     "name": "Broadcom Inc.",
     "group": "AI Compute Chips",
     "industry": "semiconductors",
-    "cap_bn": 1491.0,
-    "weight": 17.28,
+    "cap_bn": 1548.1,
+    "weight": 17.42,
     "state": "bear",
-    "ret_1m": -11.2,
-    "from_high": -34.9
+    "ret_1m": -6.0,
+    "from_high": -32.4
    },
    {
     "ticker": "MU",
     "name": "Micron Technology, Inc.",
     "group": "Memory and Storage",
     "industry": "semiconductors",
-    "cap_bn": 734.2,
-    "weight": 8.51,
+    "cap_bn": 783.6,
+    "weight": 8.82,
     "state": "neither",
-    "ret_1m": -34.2,
-    "from_high": -46.7
+    "ret_1m": -26.1,
+    "from_high": -43.1
    },
    {
     "ticker": "AMD",
     "name": "Advanced Micro Devices, Inc.",
     "group": "AI Compute Chips",
     "industry": "semiconductors",
-    "cap_bn": 702.6,
-    "weight": 8.14,
+    "cap_bn": 708.0,
+    "weight": 7.97,
     "state": "neither",
-    "ret_1m": -26.6,
-    "from_high": -34.6
+    "ret_1m": -24.5,
+    "from_high": -34.1
    },
    {
     "ticker": "AMAT",
     "name": "Applied Materials, Inc.",
     "group": "Semiconductor Equipment",
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 255.6,
+    "cap_bn": 263.2,
     "weight": 2.96,
     "state": "bear",
-    "ret_1m": -22.5,
-    "from_high": -55.3
+    "ret_1m": -21.2,
+    "from_high": -54.0
    },
    {
     "ticker": "LRCX",
     "name": "Lam Research Corporation",
     "group": "Semiconductor Equipment",
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 240.7,
-    "weight": 2.79,
+    "cap_bn": 247.4,
+    "weight": 2.78,
     "state": "bear",
-    "ret_1m": -24.1,
-    "from_high": -55.5
+    "ret_1m": -22.1,
+    "from_high": -54.2
    },
    {
     "ticker": "ANET",
     "name": "Arista Networks, Inc.",
     "group": "AI Servers and Networking",
     "industry": "computer-hardware",
-    "cap_bn": 220.8,
-    "weight": 2.56,
+    "cap_bn": 230.1,
+    "weight": 2.59,
     "state": "neither",
-    "ret_1m": -6.4,
-    "from_high": -19.4
+    "ret_1m": -1.1,
+    "from_high": -16.0
    },
    {
     "ticker": "DELL",
     "name": "Dell Technologies Inc.",
     "group": "AI Servers and Networking",
     "industry": "computer-hardware",
-    "cap_bn": 201.5,
-    "weight": 2.34,
+    "cap_bn": 208.8,
+    "weight": 2.35,
     "state": "neither",
-    "ret_1m": -35.8,
-    "from_high": -46.1
+    "ret_1m": -30.9,
+    "from_high": -44.1
    },
    {
     "ticker": "APH",
     "name": "Amphenol Corporation",
     "group": "Connectors and Components",
     "industry": "electronic-components",
-    "cap_bn": 185.5,
-    "weight": 2.15,
+    "cap_bn": 195.8,
+    "weight": 2.2,
     "state": "neither",
-    "ret_1m": -7.2,
-    "from_high": -15.2
+    "ret_1m": -3.4,
+    "from_high": -10.5
    },
    {
     "ticker": "KLAC",
     "name": "KLA Corporation",
     "group": "Semiconductor Equipment",
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 183.5,
-    "weight": 2.13,
+    "cap_bn": 190.2,
+    "weight": 2.14,
     "state": "bear",
-    "ret_1m": -11.1,
-    "from_high": -53.2
+    "ret_1m": -12.7,
+    "from_high": -51.5
    },
    {
     "ticker": "STX",
     "name": "Seagate Technology Holdings PLC",
     "group": "Memory and Storage",
     "industry": "computer-hardware",
-    "cap_bn": 117.0,
-    "weight": 1.36,
+    "cap_bn": 129.4,
+    "weight": 1.46,
     "state": "bear",
-    "ret_1m": -27.0,
-    "from_high": -53.3
+    "ret_1m": -19.5,
+    "from_high": -48.4
    },
    {
     "ticker": "WDC",
     "name": "Western Digital Corporation",
     "group": "Memory and Storage",
     "industry": "computer-hardware",
-    "cap_bn": 109.3,
-    "weight": 1.27,
+    "cap_bn": 120.4,
+    "weight": 1.35,
     "state": "bear",
-    "ret_1m": -26.3,
-    "from_high": -60.8
+    "ret_1m": -18.7,
+    "from_high": -56.9
    },
    {
     "ticker": "SNDK",
     "name": "Sandisk Corporation",
     "group": "Memory and Storage",
     "industry": "computer-hardware",
-    "cap_bn": 97.2,
-    "weight": 1.13,
-    "state": null,
-    "ret_1m": -46.2,
-    "from_high": -67.7
+    "cap_bn": 102.3,
+    "weight": 1.15,
+    "state": "bear",
+    "ret_1m": -46.0,
+    "from_high": -69.2
    },
    {
     "ticker": "GLW",
     "name": "Corning Incorporated",
     "group": "Optical Communication",
     "industry": "electronic-components",
-    "cap_bn": 90.5,
+    "cap_bn": 93.5,
     "weight": 1.05,
     "state": "bear",
-    "ret_1m": -19.7,
-    "from_high": -58.7
+    "ret_1m": -15.5,
+    "from_high": -57.3
    },
    {
     "ticker": "VRT",
     "name": "Vertiv Holdings, LLC",
     "group": "Data Center Power and Cooling",
     "industry": "electrical-equipment-parts",
-    "cap_bn": 68.8,
-    "weight": 0.8,
+    "cap_bn": 72.3,
+    "weight": 0.81,
     "state": "bear",
-    "ret_1m": -26.4,
-    "from_high": -52.5
+    "ret_1m": -23.6,
+    "from_high": -50.1
    },
    {
     "ticker": "TEL",
     "name": "TE Connectivity plc",
     "group": "Connectors and Components",
     "industry": "electronic-components",
-    "cap_bn": 62.4,
-    "weight": 0.72,
+    "cap_bn": 61.6,
+    "weight": 0.69,
     "state": "bull",
-    "ret_1m": -1.2,
-    "from_high": -11.0
+    "ret_1m": -3.2,
+    "from_high": -12.3
    },
    {
     "ticker": "HPE",
     "name": "Hewlett Packard Enterprise Comp",
     "group": "AI Servers and Networking",
     "industry": "communication-equipment",
-    "cap_bn": 56.3,
-    "weight": 0.65,
+    "cap_bn": 58.8,
+    "weight": 0.66,
     "state": "neither",
-    "ret_1m": -29.1,
-    "from_high": -41.8
+    "ret_1m": -24.2,
+    "from_high": -39.2
    },
    {
     "ticker": "LITE",
     "name": "Lumentum Holdings Inc.",
     "group": "Optical Communication",
     "industry": "communication-equipment",
-    "cap_bn": 46.7,
-    "weight": 0.54,
+    "cap_bn": 49.9,
+    "weight": 0.56,
     "state": "bear",
-    "ret_1m": -43.7,
-    "from_high": -54.6
+    "ret_1m": -40.1,
+    "from_high": -51.4
    },
    {
     "ticker": "COHR",
     "name": "Coherent Corp.",
     "group": "Optical Communication",
     "industry": "scientific-technical-instruments",
-    "cap_bn": 44.1,
-    "weight": 0.51,
+    "cap_bn": 47.8,
+    "weight": 0.54,
     "state": "bear",
-    "ret_1m": -6.6,
-    "from_high": -47.6
+    "ret_1m": 2.3,
+    "from_high": -43.2
    },
    {
     "ticker": "CIEN",
     "name": "Ciena Corporation",
     "group": "Optical Communication",
     "industry": "communication-equipment",
-    "cap_bn": 36.4,
-    "weight": 0.42,
+    "cap_bn": 39.2,
+    "weight": 0.44,
     "state": "bear",
-    "ret_1m": -29.4,
-    "from_high": -59.1
+    "ret_1m": -20.9,
+    "from_high": -55.9
    },
    {
     "ticker": "TER",
     "name": "Teradyne, Inc.",
     "group": "Semiconductor Equipment",
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 34.8,
-    "weight": 0.4,
+    "cap_bn": 36.9,
+    "weight": 0.42,
     "state": "bear",
-    "ret_1m": -28.8,
-    "from_high": -53.9
+    "ret_1m": -20.1,
+    "from_high": -51.0
    },
    {
     "ticker": "SMCI",
@@ -2259,7 +2257,7 @@
     "cap_bn": 15.7,
     "weight": 0.18,
     "state": "neither",
-    "ret_1m": -33.6,
+    "ret_1m": -30.9,
     "from_high": -52.6
    }
   ],
@@ -2269,648 +2267,637 @@
     "name": "Apple Inc.",
     "group": null,
     "industry": "consumer-electronics",
-    "cap_bn": 5210.4,
-    "weight": 23.12,
+    "cap_bn": 5144.4,
+    "weight": 22.63,
     "state": "bull",
-    "ret_1m": 4.4,
-    "from_high": 0.0
-   },
-   {
-    "ticker": "MSFT",
-    "name": "Microsoft Corporation",
-    "group": null,
-    "industry": "software-infrastructure",
-    "cap_bn": 3660.0,
-    "weight": 16.24,
-    "state": "neither",
-    "ret_1m": -7.0,
-    "from_high": -11.2
+    "ret_1m": 1.5,
+    "from_high": -1.3
    },
    {
     "ticker": "NVDA",
     "name": "NVIDIA Corporation",
     "group": "AI Compute Chips",
     "industry": "semiconductors",
-    "cap_bn": 3633.9,
-    "weight": 16.12,
+    "cap_bn": 3683.6,
+    "weight": 16.2,
     "state": "bear",
-    "ret_1m": -30.1,
-    "from_high": -37.1
+    "ret_1m": -28.6,
+    "from_high": -36.2
+   },
+   {
+    "ticker": "MSFT",
+    "name": "Microsoft Corporation",
+    "group": null,
+    "industry": "software-infrastructure",
+    "cap_bn": 3618.0,
+    "weight": 15.91,
+    "state": "neither",
+    "ret_1m": -7.9,
+    "from_high": -12.2
    },
    {
     "ticker": "AVGO",
     "name": "Broadcom Inc.",
     "group": "AI Compute Chips",
     "industry": "semiconductors",
-    "cap_bn": 1491.0,
-    "weight": 6.62,
+    "cap_bn": 1548.1,
+    "weight": 6.81,
     "state": "bear",
-    "ret_1m": -11.2,
-    "from_high": -34.9
+    "ret_1m": -6.0,
+    "from_high": -32.4
    },
    {
     "ticker": "MU",
     "name": "Micron Technology, Inc.",
     "group": "Memory and Storage",
     "industry": "semiconductors",
-    "cap_bn": 734.2,
-    "weight": 3.26,
+    "cap_bn": 783.6,
+    "weight": 3.45,
     "state": "neither",
-    "ret_1m": -34.2,
-    "from_high": -46.7
+    "ret_1m": -26.1,
+    "from_high": -43.1
    },
    {
     "ticker": "AMD",
     "name": "Advanced Micro Devices, Inc.",
     "group": "AI Compute Chips",
     "industry": "semiconductors",
-    "cap_bn": 702.6,
-    "weight": 3.12,
+    "cap_bn": 708.0,
+    "weight": 3.11,
     "state": "neither",
-    "ret_1m": -26.6,
-    "from_high": -34.6
+    "ret_1m": -24.5,
+    "from_high": -34.1
    },
    {
     "ticker": "PLTR",
     "name": "Palantir Technologies Inc.",
     "group": null,
     "industry": "software-infrastructure",
-    "cap_bn": 414.8,
-    "weight": 1.84,
+    "cap_bn": 405.7,
+    "weight": 1.78,
     "state": "neither",
-    "ret_1m": -12.5,
-    "from_high": -17.6
+    "ret_1m": -14.3,
+    "from_high": -19.4
    },
    {
     "ticker": "CSCO",
     "name": "Cisco Systems, Inc.",
     "group": null,
     "industry": "communication-equipment",
-    "cap_bn": 382.6,
+    "cap_bn": 386.9,
     "weight": 1.7,
     "state": "neither",
-    "ret_1m": -12.0,
-    "from_high": -24.8
+    "ret_1m": -9.6,
+    "from_high": -23.9
    },
    {
     "ticker": "ORCL",
     "name": "Oracle Corporation",
     "group": null,
     "industry": "software-infrastructure",
-    "cap_bn": 334.0,
-    "weight": 1.48,
+    "cap_bn": 344.3,
+    "weight": 1.51,
     "state": "bear",
-    "ret_1m": -25.9,
-    "from_high": -56.5
-   },
-   {
-    "ticker": "INTC",
-    "name": "Intel Corporation",
-    "group": null,
-    "industry": "semiconductors",
-    "cap_bn": 305.1,
-    "weight": 1.35,
-    "state": "bear",
-    "ret_1m": -39.9,
-    "from_high": -59.3
+    "ret_1m": -20.9,
+    "from_high": -55.2
    },
    {
     "ticker": "PANW",
     "name": "Palo Alto Networks, Inc.",
     "group": null,
     "industry": "software-infrastructure",
-    "cap_bn": 301.1,
-    "weight": 1.34,
+    "cap_bn": 331.7,
+    "weight": 1.46,
     "state": "bull",
-    "ret_1m": -7.0,
-    "from_high": -12.7
+    "ret_1m": 6.1,
+    "from_high": -3.8
    },
    {
-    "ticker": "TXN",
-    "name": "Texas Instruments Incorporated",
+    "ticker": "INTC",
+    "name": "Intel Corporation",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 257.5,
-    "weight": 1.14,
-    "state": "neither",
-    "ret_1m": -8.6,
-    "from_high": -14.3
+    "cap_bn": 314.6,
+    "weight": 1.38,
+    "state": "bear",
+    "ret_1m": -35.7,
+    "from_high": -58.0
    },
    {
     "ticker": "AMAT",
     "name": "Applied Materials, Inc.",
     "group": "Semiconductor Equipment",
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 255.6,
-    "weight": 1.13,
+    "cap_bn": 263.2,
+    "weight": 1.16,
     "state": "bear",
-    "ret_1m": -22.5,
-    "from_high": -55.3
+    "ret_1m": -21.2,
+    "from_high": -54.0
+   },
+   {
+    "ticker": "TXN",
+    "name": "Texas Instruments Incorporated",
+    "group": null,
+    "industry": "semiconductors",
+    "cap_bn": 259.9,
+    "weight": 1.14,
+    "state": "neither",
+    "ret_1m": -8.7,
+    "from_high": -13.5
    },
    {
     "ticker": "LRCX",
     "name": "Lam Research Corporation",
     "group": "Semiconductor Equipment",
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 240.7,
-    "weight": 1.07,
+    "cap_bn": 247.4,
+    "weight": 1.09,
     "state": "bear",
-    "ret_1m": -24.1,
-    "from_high": -55.5
-   },
-   {
-    "ticker": "IBM",
-    "name": "International Business Machines",
-    "group": null,
-    "industry": "information-technology-services",
-    "cap_bn": 234.5,
-    "weight": 1.04,
-    "state": "neither",
-    "ret_1m": -1.4,
-    "from_high": -23.6
+    "ret_1m": -22.1,
+    "from_high": -54.2
    },
    {
     "ticker": "CRWD",
     "name": "CrowdStrike Holdings, Inc.",
     "group": null,
     "industry": "software-infrastructure",
-    "cap_bn": 223.8,
-    "weight": 0.99,
+    "cap_bn": 242.4,
+    "weight": 1.07,
     "state": "neither",
-    "ret_1m": -18.5,
-    "from_high": -22.1
+    "ret_1m": -9.9,
+    "from_high": -15.6
+   },
+   {
+    "ticker": "IBM",
+    "name": "International Business Machines",
+    "group": null,
+    "industry": "information-technology-services",
+    "cap_bn": 231.8,
+    "weight": 1.02,
+    "state": "neither",
+    "ret_1m": -4.4,
+    "from_high": -24.5
    },
    {
     "ticker": "ANET",
     "name": "Arista Networks, Inc.",
     "group": "AI Servers and Networking",
     "industry": "computer-hardware",
-    "cap_bn": 220.8,
-    "weight": 0.98,
+    "cap_bn": 230.1,
+    "weight": 1.01,
     "state": "neither",
-    "ret_1m": -6.4,
-    "from_high": -19.4
+    "ret_1m": -1.1,
+    "from_high": -16.0
    },
    {
     "ticker": "DELL",
     "name": "Dell Technologies Inc.",
     "group": "AI Servers and Networking",
     "industry": "computer-hardware",
-    "cap_bn": 201.5,
-    "weight": 0.89,
+    "cap_bn": 208.8,
+    "weight": 0.92,
     "state": "neither",
-    "ret_1m": -35.8,
-    "from_high": -46.1
-   },
-   {
-    "ticker": "QCOM",
-    "name": "QUALCOMM Incorporated",
-    "group": null,
-    "industry": "semiconductors",
-    "cap_bn": 191.8,
-    "weight": 0.85,
-    "state": "bull",
-    "ret_1m": -2.0,
-    "from_high": -27.9
+    "ret_1m": -30.9,
+    "from_high": -44.1
    },
    {
     "ticker": "APH",
     "name": "Amphenol Corporation",
     "group": "Connectors and Components",
     "industry": "electronic-components",
-    "cap_bn": 185.5,
-    "weight": 0.82,
+    "cap_bn": 195.8,
+    "weight": 0.86,
     "state": "neither",
-    "ret_1m": -7.2,
-    "from_high": -15.2
+    "ret_1m": -3.4,
+    "from_high": -10.5
    },
    {
     "ticker": "KLAC",
     "name": "KLA Corporation",
     "group": "Semiconductor Equipment",
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 183.5,
-    "weight": 0.81,
+    "cap_bn": 190.2,
+    "weight": 0.84,
     "state": "bear",
-    "ret_1m": -11.1,
-    "from_high": -53.2
+    "ret_1m": -12.7,
+    "from_high": -51.5
+   },
+   {
+    "ticker": "QCOM",
+    "name": "QUALCOMM Incorporated",
+    "group": null,
+    "industry": "semiconductors",
+    "cap_bn": 182.7,
+    "weight": 0.8,
+    "state": "neither",
+    "ret_1m": -7.9,
+    "from_high": -31.4
    },
    {
     "ticker": "ADI",
     "name": "Analog Devices, Inc.",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 167.0,
+    "cap_bn": 169.4,
     "weight": 0.74,
     "state": "neither",
-    "ret_1m": -19.2,
-    "from_high": -22.1
+    "ret_1m": -19.0,
+    "from_high": -21.0
    },
    {
     "ticker": "CRM",
     "name": "Salesforce, Inc.",
     "group": null,
     "industry": "software-application",
-    "cap_bn": 163.1,
-    "weight": 0.72,
+    "cap_bn": 159.3,
+    "weight": 0.7,
     "state": "neither",
-    "ret_1m": -18.1,
-    "from_high": -25.0
+    "ret_1m": -16.2,
+    "from_high": -26.8
    },
    {
     "ticker": "ACN",
     "name": "Accenture plc",
     "group": null,
     "industry": "information-technology-services",
-    "cap_bn": 142.9,
-    "weight": 0.63,
+    "cap_bn": 140.8,
+    "weight": 0.62,
     "state": "bull",
-    "ret_1m": -0.6,
-    "from_high": -13.8
+    "ret_1m": -3.6,
+    "from_high": -15.0
    },
    {
     "ticker": "UBER",
     "name": "Uber Technologies, Inc.",
     "group": null,
     "industry": "software-application",
-    "cap_bn": 136.1,
-    "weight": 0.6,
+    "cap_bn": 134.4,
+    "weight": 0.59,
     "state": "bear",
-    "ret_1m": 2.1,
-    "from_high": -28.0
-   },
-   {
-    "ticker": "ADP",
-    "name": "Automatic Data Processing, Inc.",
-    "group": null,
-    "industry": "software-application",
-    "cap_bn": 126.1,
-    "weight": 0.56,
-    "state": "bull",
-    "ret_1m": 11.9,
-    "from_high": 0.0
+    "ret_1m": 0.2,
+    "from_high": -28.9
    },
    {
     "ticker": "STX",
     "name": "Seagate Technology Holdings PLC",
     "group": "Memory and Storage",
     "industry": "computer-hardware",
-    "cap_bn": 117.0,
-    "weight": 0.52,
+    "cap_bn": 129.4,
+    "weight": 0.57,
     "state": "bear",
-    "ret_1m": -27.0,
-    "from_high": -53.3
+    "ret_1m": -19.5,
+    "from_high": -48.4
+   },
+   {
+    "ticker": "ADP",
+    "name": "Automatic Data Processing, Inc.",
+    "group": null,
+    "industry": "software-application",
+    "cap_bn": 124.4,
+    "weight": 0.55,
+    "state": "bull",
+    "ret_1m": 10.2,
+    "from_high": -1.3
    },
    {
     "ticker": "WDC",
     "name": "Western Digital Corporation",
     "group": "Memory and Storage",
     "industry": "computer-hardware",
-    "cap_bn": 109.3,
-    "weight": 0.49,
+    "cap_bn": 120.4,
+    "weight": 0.53,
     "state": "bear",
-    "ret_1m": -26.3,
-    "from_high": -60.8
+    "ret_1m": -18.7,
+    "from_high": -56.9
    },
    {
     "ticker": "FTNT",
     "name": "Fortinet, Inc.",
     "group": null,
     "industry": "software-infrastructure",
-    "cap_bn": 102.5,
-    "weight": 0.45,
+    "cap_bn": 106.1,
+    "weight": 0.47,
     "state": "neither",
-    "ret_1m": -19.9,
-    "from_high": -28.4
+    "ret_1m": 3.8,
+    "from_high": -25.8
    },
    {
     "ticker": "SNDK",
     "name": "Sandisk Corporation",
     "group": "Memory and Storage",
     "industry": "computer-hardware",
-    "cap_bn": 97.2,
-    "weight": 0.43,
-    "state": null,
-    "ret_1m": -46.2,
-    "from_high": -67.7
+    "cap_bn": 102.3,
+    "weight": 0.45,
+    "state": "bear",
+    "ret_1m": -46.0,
+    "from_high": -69.2
    },
    {
     "ticker": "NOW",
     "name": "ServiceNow, Inc.",
     "group": null,
     "industry": "software-application",
-    "cap_bn": 96.3,
-    "weight": 0.43,
-    "state": "neither",
-    "ret_1m": -38.2,
-    "from_high": -46.5
-   },
-   {
-    "ticker": "ADBE",
-    "name": "Adobe Inc.",
-    "group": null,
-    "industry": "software-application",
-    "cap_bn": 91.4,
+    "cap_bn": 94.1,
     "weight": 0.41,
-    "state": "bear",
-    "ret_1m": -6.0,
-    "from_high": -34.3
+    "state": "neither",
+    "ret_1m": -17.3,
+    "from_high": -47.7
    },
    {
     "ticker": "GLW",
     "name": "Corning Incorporated",
     "group": "Optical Communication",
     "industry": "electronic-components",
-    "cap_bn": 90.5,
-    "weight": 0.4,
+    "cap_bn": 93.5,
+    "weight": 0.41,
     "state": "bear",
-    "ret_1m": -19.7,
-    "from_high": -58.7
+    "ret_1m": -15.5,
+    "from_high": -57.3
    },
    {
     "ticker": "MSI",
     "name": "Motorola Solutions, Inc.",
     "group": null,
     "industry": "communication-equipment",
-    "cap_bn": 90.1,
+    "cap_bn": 90.4,
     "weight": 0.4,
     "state": "bull",
-    "ret_1m": 12.7,
+    "ret_1m": 11.1,
     "from_high": 0.0
+   },
+   {
+    "ticker": "ADBE",
+    "name": "Adobe Inc.",
+    "group": null,
+    "industry": "software-application",
+    "cap_bn": 88.1,
+    "weight": 0.39,
+    "state": "bear",
+    "ret_1m": -8.7,
+    "from_high": -36.7
    },
    {
     "ticker": "CDNS",
     "name": "Cadence Design Systems, Inc.",
     "group": null,
     "industry": "software-application",
-    "cap_bn": 83.4,
+    "cap_bn": 84.2,
     "weight": 0.37,
     "state": "bear",
-    "ret_1m": -11.3,
-    "from_high": -27.0
+    "ret_1m": -10.5,
+    "from_high": -26.3
    },
    {
     "ticker": "SNPS",
     "name": "Synopsys, Inc.",
     "group": null,
     "industry": "software-infrastructure",
-    "cap_bn": 80.5,
+    "cap_bn": 81.9,
     "weight": 0.36,
     "state": "neither",
     "ret_1m": -12.8,
-    "from_high": -21.4
+    "from_high": -20.0
    },
    {
     "ticker": "INTU",
     "name": "Intuit Inc.",
     "group": null,
     "industry": "software-application",
-    "cap_bn": 71.6,
-    "weight": 0.32,
+    "cap_bn": 71.3,
+    "weight": 0.31,
     "state": "bear",
-    "ret_1m": -17.1,
-    "from_high": -59.2
+    "ret_1m": -18.3,
+    "from_high": -59.4
    },
    {
     "ticker": "NXPI",
     "name": "NXP Semiconductors N.V.",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 63.8,
-    "weight": 0.28,
+    "cap_bn": 65.0,
+    "weight": 0.29,
     "state": "neither",
-    "ret_1m": 0.6,
-    "from_high": -23.3
-   },
-   {
-    "ticker": "TEL",
-    "name": "TE Connectivity plc",
-    "group": "Connectors and Components",
-    "industry": "electronic-components",
-    "cap_bn": 62.4,
-    "weight": 0.28,
-    "state": "bull",
-    "ret_1m": -1.2,
-    "from_high": -11.0
+    "ret_1m": -3.1,
+    "from_high": -21.9
    },
    {
     "ticker": "MPWR",
     "name": "Monolithic Power Systems, Inc.",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 61.7,
-    "weight": 0.27,
-    "state": "bear",
-    "ret_1m": 4.4,
-    "from_high": -24.9
+    "cap_bn": 64.2,
+    "weight": 0.28,
+    "state": "neither",
+    "ret_1m": 9.8,
+    "from_high": -21.9
    },
    {
     "ticker": "DDOG",
     "name": "Datadog, Inc.",
     "group": null,
     "industry": "software-application",
-    "cap_bn": 59.8,
+    "cap_bn": 61.7,
     "weight": 0.27,
     "state": "neither",
-    "ret_1m": -40.5,
-    "from_high": -43.5
+    "ret_1m": -35.7,
+    "from_high": -41.7
+   },
+   {
+    "ticker": "TEL",
+    "name": "TE Connectivity plc",
+    "group": "Connectors and Components",
+    "industry": "electronic-components",
+    "cap_bn": 61.6,
+    "weight": 0.27,
+    "state": "bull",
+    "ret_1m": -3.2,
+    "from_high": -12.3
    },
    {
     "ticker": "HPE",
     "name": "Hewlett Packard Enterprise Comp",
     "group": "AI Servers and Networking",
     "industry": "communication-equipment",
-    "cap_bn": 56.3,
-    "weight": 0.25,
+    "cap_bn": 58.8,
+    "weight": 0.26,
     "state": "neither",
-    "ret_1m": -29.1,
-    "from_high": -41.8
+    "ret_1m": -24.2,
+    "from_high": -39.2
    },
    {
     "ticker": "GRMN",
     "name": "Garmin Ltd.",
     "group": null,
     "industry": "scientific-technical-instruments",
-    "cap_bn": 55.4,
-    "weight": 0.25,
+    "cap_bn": 55.3,
+    "weight": 0.24,
     "state": "bull",
-    "ret_1m": 5.5,
-    "from_high": -7.9
+    "ret_1m": 2.5,
+    "from_high": -8.0
    },
    {
     "ticker": "ADSK",
     "name": "Autodesk, Inc.",
     "group": null,
     "industry": "software-application",
-    "cap_bn": 52.4,
-    "weight": 0.23,
+    "cap_bn": 50.2,
+    "weight": 0.22,
     "state": "bull",
-    "ret_1m": 3.9,
-    "from_high": -18.8
-   },
-   {
-    "ticker": "ROP",
-    "name": "Roper Technologies, Inc.",
-    "group": null,
-    "industry": "software-application",
-    "cap_bn": 48.0,
-    "weight": 0.21,
-    "state": "bull",
-    "ret_1m": 9.9,
-    "from_high": -1.6
-   },
-   {
-    "ticker": "KEYS",
-    "name": "Keysight Technologies Inc.",
-    "group": null,
-    "industry": "scientific-technical-instruments",
-    "cap_bn": 47.4,
-    "weight": 0.21,
-    "state": "neither",
-    "ret_1m": -16.9,
-    "from_high": -28.2
-   },
-   {
-    "ticker": "XYZ",
-    "name": "Block, Inc.",
-    "group": null,
-    "industry": "software-infrastructure",
-    "cap_bn": 47.0,
-    "weight": 0.21,
-    "state": "neither",
-    "ret_1m": 3.3,
-    "from_high": -12.3
+    "ret_1m": -0.1,
+    "from_high": -22.1
    },
    {
     "ticker": "LITE",
     "name": "Lumentum Holdings Inc.",
     "group": "Optical Communication",
     "industry": "communication-equipment",
-    "cap_bn": 46.7,
-    "weight": 0.21,
+    "cap_bn": 49.9,
+    "weight": 0.22,
     "state": "bear",
-    "ret_1m": -43.7,
-    "from_high": -54.6
+    "ret_1m": -40.1,
+    "from_high": -51.4
+   },
+   {
+    "ticker": "KEYS",
+    "name": "Keysight Technologies Inc.",
+    "group": null,
+    "industry": "scientific-technical-instruments",
+    "cap_bn": 48.8,
+    "weight": 0.21,
+    "state": "neither",
+    "ret_1m": -12.9,
+    "from_high": -26.0
    },
    {
     "ticker": "COHR",
     "name": "Coherent Corp.",
     "group": "Optical Communication",
     "industry": "scientific-technical-instruments",
-    "cap_bn": 44.1,
-    "weight": 0.2,
+    "cap_bn": 47.8,
+    "weight": 0.21,
     "state": "bear",
-    "ret_1m": -6.6,
-    "from_high": -47.6
+    "ret_1m": 2.3,
+    "from_high": -43.2
+   },
+   {
+    "ticker": "ROP",
+    "name": "Roper Technologies, Inc.",
+    "group": null,
+    "industry": "software-application",
+    "cap_bn": 47.7,
+    "weight": 0.21,
+    "state": "bull",
+    "ret_1m": 7.2,
+    "from_high": -2.0
+   },
+   {
+    "ticker": "XYZ",
+    "name": "Block, Inc.",
+    "group": null,
+    "industry": "software-infrastructure",
+    "cap_bn": 46.6,
+    "weight": 0.2,
+    "state": "neither",
+    "ret_1m": 0.1,
+    "from_high": -13.0
    },
    {
     "ticker": "WDAY",
     "name": "Workday, Inc.",
     "group": null,
     "industry": "software-application",
-    "cap_bn": 43.3,
+    "cap_bn": 42.3,
     "weight": 0.19,
     "state": "neither",
-    "ret_1m": -11.0,
-    "from_high": -19.0
+    "ret_1m": -9.1,
+    "from_high": -20.9
    },
    {
     "ticker": "PAYX",
     "name": "Paychex, Inc.",
     "group": null,
     "industry": "software-application",
-    "cap_bn": 42.1,
-    "weight": 0.19,
+    "cap_bn": 41.0,
+    "weight": 0.18,
     "state": "bull",
-    "ret_1m": 9.2,
-    "from_high": -6.3
+    "ret_1m": 5.4,
+    "from_high": -8.5
    },
    {
     "ticker": "CIEN",
     "name": "Ciena Corporation",
     "group": "Optical Communication",
     "industry": "communication-equipment",
-    "cap_bn": 36.4,
-    "weight": 0.16,
+    "cap_bn": 39.2,
+    "weight": 0.17,
     "state": "bear",
-    "ret_1m": -29.4,
-    "from_high": -59.1
+    "ret_1m": -20.9,
+    "from_high": -55.9
    },
    {
     "ticker": "TER",
     "name": "Teradyne, Inc.",
     "group": "Semiconductor Equipment",
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 34.8,
-    "weight": 0.15,
+    "cap_bn": 36.9,
+    "weight": 0.16,
     "state": "bear",
-    "ret_1m": -28.8,
-    "from_high": -53.9
-   },
-   {
-    "ticker": "NTAP",
-    "name": "NetApp, Inc.",
-    "group": null,
-    "industry": "software-infrastructure",
-    "cap_bn": 33.9,
-    "weight": 0.15,
-    "state": "neither",
-    "ret_1m": -22.8,
-    "from_high": -27.8
+    "ret_1m": -20.1,
+    "from_high": -51.0
    },
    {
     "ticker": "MCHP",
     "name": "Microchip Technology Incorporat",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 32.9,
+    "cap_bn": 33.7,
     "weight": 0.15,
     "state": "bear",
-    "ret_1m": -23.6,
-    "from_high": -40.4
+    "ret_1m": -23.0,
+    "from_high": -38.8
+   },
+   {
+    "ticker": "NTAP",
+    "name": "NetApp, Inc.",
+    "group": null,
+    "industry": "software-infrastructure",
+    "cap_bn": 33.2,
+    "weight": 0.15,
+    "state": "neither",
+    "ret_1m": -22.5,
+    "from_high": -29.3
    },
    {
     "ticker": "TDY",
     "name": "Teledyne Technologies Incorpora",
     "group": null,
     "industry": "scientific-technical-instruments",
-    "cap_bn": 29.7,
+    "cap_bn": 29.9,
     "weight": 0.13,
     "state": "neither",
-    "ret_1m": -3.0,
-    "from_high": -6.6
+    "ret_1m": -4.2,
+    "from_high": -6.2
    },
    {
     "ticker": "CPAY",
     "name": "Corpay, Inc.",
     "group": null,
     "industry": "software-infrastructure",
-    "cap_bn": 29.3,
-    "weight": 0.13,
-    "state": "bull",
-    "ret_1m": 15.8,
-    "from_high": -0.8
-   },
-   {
-    "ticker": "HPQ",
-    "name": "HP Inc.",
-    "group": null,
-    "industry": "computer-hardware",
     "cap_bn": 29.0,
     "weight": 0.13,
     "state": "bull",
-    "ret_1m": -0.9,
-    "from_high": -9.4
+    "ret_1m": 13.9,
+    "from_high": -2.0
    },
    {
     "ticker": "VRSN",
     "name": "VeriSign, Inc.",
     "group": null,
     "industry": "software-infrastructure",
-    "cap_bn": 28.7,
+    "cap_bn": 29.0,
     "weight": 0.13,
     "state": "bull",
-    "ret_1m": 4.6,
+    "ret_1m": 5.9,
     "from_high": 0.0
    },
    {
@@ -2918,154 +2905,165 @@
     "name": "Cognizant Technology Solutions ",
     "group": null,
     "industry": "information-technology-services",
-    "cap_bn": 28.4,
-    "weight": 0.13,
+    "cap_bn": 28.3,
+    "weight": 0.12,
     "state": "bull",
-    "ret_1m": -3.9,
-    "from_high": -25.1
+    "ret_1m": 1.9,
+    "from_high": -25.2
+   },
+   {
+    "ticker": "HPQ",
+    "name": "HP Inc.",
+    "group": null,
+    "industry": "computer-hardware",
+    "cap_bn": 27.6,
+    "weight": 0.12,
+    "state": "bull",
+    "ret_1m": -3.7,
+    "from_high": -13.6
    },
    {
     "ticker": "ON",
     "name": "ON Semiconductor Corporation",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 25.8,
-    "weight": 0.11,
+    "cap_bn": 26.6,
+    "weight": 0.12,
     "state": "bear",
-    "ret_1m": -12.4,
-    "from_high": -50.5
+    "ret_1m": -9.2,
+    "from_high": -49.0
    },
    {
     "ticker": "JBL",
     "name": "Jabil Inc.",
     "group": null,
     "industry": "electronic-components",
-    "cap_bn": 24.3,
+    "cap_bn": 25.3,
     "weight": 0.11,
     "state": "bear",
-    "ret_1m": -18.9,
-    "from_high": -38.8
+    "ret_1m": -14.5,
+    "from_high": -36.2
    },
    {
     "ticker": "Q",
     "name": "Qnity Electronics, Inc.",
     "group": null,
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 23.2,
-    "weight": 0.1,
+    "cap_bn": 24.0,
+    "weight": 0.11,
     "state": "bear",
-    "ret_1m": -9.6,
-    "from_high": -36.8
-   },
-   {
-    "ticker": "CDW",
-    "name": "CDW Corporation",
-    "group": null,
-    "industry": "information-technology-services",
-    "cap_bn": 22.4,
-    "weight": 0.1,
-    "state": "bull",
-    "ret_1m": 10.6,
-    "from_high": 0.0
+    "ret_1m": -6.5,
+    "from_high": -34.7
    },
    {
     "ticker": "PTC",
     "name": "PTC Inc.",
     "group": null,
     "industry": "software-application",
-    "cap_bn": 21.5,
-    "weight": 0.1,
+    "cap_bn": 21.4,
+    "weight": 0.09,
     "state": "bull",
-    "ret_1m": 1.0,
-    "from_high": 0.0
+    "ret_1m": 0.9,
+    "from_high": -0.2
+   },
+   {
+    "ticker": "CDW",
+    "name": "CDW Corporation",
+    "group": null,
+    "industry": "information-technology-services",
+    "cap_bn": 21.2,
+    "weight": 0.09,
+    "state": "bull",
+    "ret_1m": 3.4,
+    "from_high": -5.0
    },
    {
     "ticker": "BR",
     "name": "Broadridge Financial Solutions,",
     "group": null,
     "industry": "information-technology-services",
-    "cap_bn": 21.1,
+    "cap_bn": 20.9,
     "weight": 0.09,
     "state": "bull",
-    "ret_1m": 5.5,
-    "from_high": -17.7
+    "ret_1m": 3.7,
+    "from_high": -18.6
    },
    {
     "ticker": "SWKS",
     "name": "Skyworks Solutions, Inc.",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 20.4,
+    "cap_bn": 20.0,
     "weight": 0.09,
     "state": "bull",
-    "ret_1m": -0.7,
-    "from_high": -5.2
+    "ret_1m": -4.8,
+    "from_high": -6.9
    },
    {
     "ticker": "FTV",
     "name": "Fortive Corporation",
     "group": null,
     "industry": "scientific-technical-instruments",
-    "cap_bn": 19.7,
+    "cap_bn": 19.8,
     "weight": 0.09,
     "state": "bull",
-    "ret_1m": 3.1,
-    "from_high": -3.3
+    "ret_1m": 1.3,
+    "from_high": -2.4
    },
    {
     "ticker": "FFIV",
     "name": "F5, Inc.",
     "group": null,
     "industry": "software-infrastructure",
-    "cap_bn": 18.4,
+    "cap_bn": 18.7,
     "weight": 0.08,
     "state": "neither",
-    "ret_1m": -11.7,
-    "from_high": -32.7
+    "ret_1m": -9.6,
+    "from_high": -31.5
    },
    {
     "ticker": "GEN",
     "name": "Gen Digital Inc.",
     "group": null,
     "industry": "software-infrastructure",
-    "cap_bn": 18.1,
+    "cap_bn": 17.8,
     "weight": 0.08,
     "state": "bull",
-    "ret_1m": 25.7,
-    "from_high": -2.6
+    "ret_1m": 6.8,
+    "from_high": -4.1
    },
    {
     "ticker": "TYL",
     "name": "Tyler Technologies, Inc.",
     "group": null,
     "industry": "software-application",
-    "cap_bn": 16.8,
+    "cap_bn": 16.5,
     "weight": 0.07,
     "state": "bull",
-    "ret_1m": 17.1,
-    "from_high": -10.0
-   },
-   {
-    "ticker": "FSLR",
-    "name": "First Solar, Inc.",
-    "group": null,
-    "industry": "solar",
-    "cap_bn": 16.1,
-    "weight": 0.07,
-    "state": "bear",
-    "ret_1m": -15.0,
-    "from_high": -52.9
+    "ret_1m": 11.0,
+    "from_high": -11.6
    },
    {
     "ticker": "LDOS",
     "name": "Leidos Holdings, Inc.",
     "group": null,
     "industry": "information-technology-services",
-    "cap_bn": 16.1,
+    "cap_bn": 16.0,
     "weight": 0.07,
     "state": "neither",
-    "ret_1m": -5.6,
-    "from_high": -32.9
+    "ret_1m": -7.3,
+    "from_high": -33.5
+   },
+   {
+    "ticker": "FSLR",
+    "name": "First Solar, Inc.",
+    "group": null,
+    "industry": "solar",
+    "cap_bn": 15.9,
+    "weight": 0.07,
+    "state": "bear",
+    "ret_1m": -16.3,
+    "from_high": -53.5
    },
    {
     "ticker": "SMCI",
@@ -3075,7 +3073,7 @@
     "cap_bn": 15.7,
     "weight": 0.07,
     "state": "neither",
-    "ret_1m": -33.6,
+    "ret_1m": -30.9,
     "from_high": -52.6
    },
    {
@@ -3083,11 +3081,11 @@
     "name": "Zebra Technologies Corporation",
     "group": null,
     "industry": "communication-equipment",
-    "cap_bn": 15.6,
+    "cap_bn": 15.5,
     "weight": 0.07,
     "state": "neither",
-    "ret_1m": -13.8,
-    "from_high": -15.2
+    "ret_1m": -12.6,
+    "from_high": -15.7
    },
    {
     "ticker": "FICO",
@@ -3097,52 +3095,41 @@
     "cap_bn": 15.1,
     "weight": 0.07,
     "state": "bear",
-    "ret_1m": 1.5,
-    "from_high": -61.6
+    "ret_1m": -0.3,
+    "from_high": -61.7
    },
    {
     "ticker": "FIS",
     "name": "Fidelity National Information S",
     "group": null,
     "industry": "information-technology-services",
-    "cap_bn": 14.5,
+    "cap_bn": 14.2,
     "weight": 0.06,
     "state": "bear",
-    "ret_1m": -22.7,
-    "from_high": -56.9
+    "ret_1m": -26.0,
+    "from_high": -57.8
    },
    {
     "ticker": "AKAM",
     "name": "Akamai Technologies, Inc.",
     "group": null,
     "industry": "software-infrastructure",
-    "cap_bn": 13.1,
+    "cap_bn": 13.6,
     "weight": 0.06,
     "state": "bear",
-    "ret_1m": -7.6,
-    "from_high": -43.8
+    "ret_1m": -5.3,
+    "from_high": -41.6
    },
    {
     "ticker": "TRMB",
     "name": "Trimble Inc.",
     "group": null,
     "industry": "scientific-technical-instruments",
-    "cap_bn": 12.8,
+    "cap_bn": 12.6,
     "weight": 0.06,
     "state": "bear",
-    "ret_1m": -13.3,
-    "from_high": -33.2
-   },
-   {
-    "ticker": "JKHY",
-    "name": "Jack Henry & Associates, Inc.",
-    "group": null,
-    "industry": "information-technology-services",
-    "cap_bn": 12.7,
-    "weight": 0.06,
-    "state": "bull",
-    "ret_1m": 15.1,
-    "from_high": -4.4
+    "ret_1m": -16.0,
+    "from_high": -34.3
    },
    {
     "ticker": "GDDY",
@@ -3152,19 +3139,30 @@
     "cap_bn": 12.5,
     "weight": 0.06,
     "state": "neither",
-    "ret_1m": -3.3,
-    "from_high": -20.9
+    "ret_1m": -2.5,
+    "from_high": -20.7
+   },
+   {
+    "ticker": "JKHY",
+    "name": "Jack Henry & Associates, Inc.",
+    "group": null,
+    "industry": "information-technology-services",
+    "cap_bn": 12.4,
+    "weight": 0.05,
+    "state": "bull",
+    "ret_1m": 11.4,
+    "from_high": -6.6
    },
    {
     "ticker": "IT",
     "name": "Gartner, Inc.",
     "group": null,
     "industry": "information-technology-services",
-    "cap_bn": 11.8,
+    "cap_bn": 11.6,
     "weight": 0.05,
     "state": "neither",
-    "ret_1m": -14.9,
-    "from_high": -26.7
+    "ret_1m": -18.3,
+    "from_high": -27.7
    },
    {
     "ticker": "EPAM",
@@ -3174,8 +3172,8 @@
     "cap_bn": 8.4,
     "weight": 0.04,
     "state": "bull",
-    "ret_1m": 20.3,
-    "from_high": -26.0
+    "ret_1m": 21.8,
+    "from_high": -25.9
    }
   ],
   "semi": [
@@ -3184,198 +3182,198 @@
     "name": "NVIDIA Corporation",
     "group": "AI Compute Chips",
     "industry": "semiconductors",
-    "cap_bn": 3633.9,
-    "weight": 43.13,
+    "cap_bn": 3683.6,
+    "weight": 42.73,
     "state": "bear",
-    "ret_1m": -30.1,
-    "from_high": -37.1
+    "ret_1m": -28.6,
+    "from_high": -36.2
    },
    {
     "ticker": "AVGO",
     "name": "Broadcom Inc.",
     "group": "AI Compute Chips",
     "industry": "semiconductors",
-    "cap_bn": 1491.0,
-    "weight": 17.7,
+    "cap_bn": 1548.1,
+    "weight": 17.96,
     "state": "bear",
-    "ret_1m": -11.2,
-    "from_high": -34.9
+    "ret_1m": -6.0,
+    "from_high": -32.4
    },
    {
     "ticker": "MU",
     "name": "Micron Technology, Inc.",
     "group": "Memory and Storage",
     "industry": "semiconductors",
-    "cap_bn": 734.2,
-    "weight": 8.71,
+    "cap_bn": 783.6,
+    "weight": 9.09,
     "state": "neither",
-    "ret_1m": -34.2,
-    "from_high": -46.7
+    "ret_1m": -26.1,
+    "from_high": -43.1
    },
    {
     "ticker": "AMD",
     "name": "Advanced Micro Devices, Inc.",
     "group": "AI Compute Chips",
     "industry": "semiconductors",
-    "cap_bn": 702.6,
-    "weight": 8.34,
+    "cap_bn": 708.0,
+    "weight": 8.21,
     "state": "neither",
-    "ret_1m": -26.6,
-    "from_high": -34.6
+    "ret_1m": -24.5,
+    "from_high": -34.1
    },
    {
     "ticker": "INTC",
     "name": "Intel Corporation",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 305.1,
-    "weight": 3.62,
+    "cap_bn": 314.6,
+    "weight": 3.65,
     "state": "bear",
-    "ret_1m": -39.9,
-    "from_high": -59.3
-   },
-   {
-    "ticker": "TXN",
-    "name": "Texas Instruments Incorporated",
-    "group": null,
-    "industry": "semiconductors",
-    "cap_bn": 257.5,
-    "weight": 3.06,
-    "state": "neither",
-    "ret_1m": -8.6,
-    "from_high": -14.3
+    "ret_1m": -35.7,
+    "from_high": -58.0
    },
    {
     "ticker": "AMAT",
     "name": "Applied Materials, Inc.",
     "group": "Semiconductor Equipment",
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 255.6,
-    "weight": 3.03,
+    "cap_bn": 263.2,
+    "weight": 3.05,
     "state": "bear",
-    "ret_1m": -22.5,
-    "from_high": -55.3
+    "ret_1m": -21.2,
+    "from_high": -54.0
+   },
+   {
+    "ticker": "TXN",
+    "name": "Texas Instruments Incorporated",
+    "group": null,
+    "industry": "semiconductors",
+    "cap_bn": 259.9,
+    "weight": 3.01,
+    "state": "neither",
+    "ret_1m": -8.7,
+    "from_high": -13.5
    },
    {
     "ticker": "LRCX",
     "name": "Lam Research Corporation",
     "group": "Semiconductor Equipment",
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 240.7,
-    "weight": 2.86,
+    "cap_bn": 247.4,
+    "weight": 2.87,
     "state": "bear",
-    "ret_1m": -24.1,
-    "from_high": -55.5
-   },
-   {
-    "ticker": "QCOM",
-    "name": "QUALCOMM Incorporated",
-    "group": null,
-    "industry": "semiconductors",
-    "cap_bn": 191.8,
-    "weight": 2.28,
-    "state": "bull",
-    "ret_1m": -2.0,
-    "from_high": -27.9
+    "ret_1m": -22.1,
+    "from_high": -54.2
    },
    {
     "ticker": "KLAC",
     "name": "KLA Corporation",
     "group": "Semiconductor Equipment",
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 183.5,
-    "weight": 2.18,
+    "cap_bn": 190.2,
+    "weight": 2.21,
     "state": "bear",
-    "ret_1m": -11.1,
-    "from_high": -53.2
+    "ret_1m": -12.7,
+    "from_high": -51.5
+   },
+   {
+    "ticker": "QCOM",
+    "name": "QUALCOMM Incorporated",
+    "group": null,
+    "industry": "semiconductors",
+    "cap_bn": 182.7,
+    "weight": 2.12,
+    "state": "neither",
+    "ret_1m": -7.9,
+    "from_high": -31.4
    },
    {
     "ticker": "ADI",
     "name": "Analog Devices, Inc.",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 167.0,
-    "weight": 1.98,
+    "cap_bn": 169.4,
+    "weight": 1.96,
     "state": "neither",
-    "ret_1m": -19.2,
-    "from_high": -22.1
+    "ret_1m": -19.0,
+    "from_high": -21.0
    },
    {
     "ticker": "NXPI",
     "name": "NXP Semiconductors N.V.",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 63.8,
-    "weight": 0.76,
+    "cap_bn": 65.0,
+    "weight": 0.75,
     "state": "neither",
-    "ret_1m": 0.6,
-    "from_high": -23.3
+    "ret_1m": -3.1,
+    "from_high": -21.9
    },
    {
     "ticker": "MPWR",
     "name": "Monolithic Power Systems, Inc.",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 61.7,
-    "weight": 0.73,
-    "state": "bear",
-    "ret_1m": 4.4,
-    "from_high": -24.9
+    "cap_bn": 64.2,
+    "weight": 0.74,
+    "state": "neither",
+    "ret_1m": 9.8,
+    "from_high": -21.9
    },
    {
     "ticker": "TER",
     "name": "Teradyne, Inc.",
     "group": "Semiconductor Equipment",
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 34.8,
-    "weight": 0.41,
+    "cap_bn": 36.9,
+    "weight": 0.43,
     "state": "bear",
-    "ret_1m": -28.8,
-    "from_high": -53.9
+    "ret_1m": -20.1,
+    "from_high": -51.0
    },
    {
     "ticker": "MCHP",
     "name": "Microchip Technology Incorporat",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 32.9,
+    "cap_bn": 33.7,
     "weight": 0.39,
     "state": "bear",
-    "ret_1m": -23.6,
-    "from_high": -40.4
+    "ret_1m": -23.0,
+    "from_high": -38.8
    },
    {
     "ticker": "ON",
     "name": "ON Semiconductor Corporation",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 25.8,
+    "cap_bn": 26.6,
     "weight": 0.31,
     "state": "bear",
-    "ret_1m": -12.4,
-    "from_high": -50.5
+    "ret_1m": -9.2,
+    "from_high": -49.0
    },
    {
     "ticker": "Q",
     "name": "Qnity Electronics, Inc.",
     "group": null,
     "industry": "semiconductor-equipment-materials",
-    "cap_bn": 23.2,
+    "cap_bn": 24.0,
     "weight": 0.28,
     "state": "bear",
-    "ret_1m": -9.6,
-    "from_high": -36.8
+    "ret_1m": -6.5,
+    "from_high": -34.7
    },
    {
     "ticker": "SWKS",
     "name": "Skyworks Solutions, Inc.",
     "group": null,
     "industry": "semiconductors",
-    "cap_bn": 20.4,
-    "weight": 0.24,
+    "cap_bn": 20.0,
+    "weight": 0.23,
     "state": "bull",
-    "ret_1m": -0.7,
-    "from_high": -5.2
+    "ret_1m": -4.8,
+    "from_high": -6.9
    }
   ]
  },
@@ -3383,11 +3381,11 @@
   "label": "AI 硬體股等權重",
   "n": 22,
   "n_start": 18,
-  "dd_now": -34.2,
+  "dd_now": -31.7,
   "peak": "2026-10-02",
-  "ret_1y": 58.9,
-  "tech_ret_1y": 8.1,
-  "semi_ret_1y": 2.5
+  "ret_1y": 60.4,
+  "tech_ret_1y": 7.5,
+  "semi_ret_1y": 3.1
  },
  "official": {
   "tech": {
@@ -3396,11 +3394,11 @@
    "available": false,
    "short": {
     "bars": 1,
-    "first": "2026-11-27",
-    "last": "2026-11-27"
+    "first": "2026-11-30",
+    "last": "2026-11-30"
    }
   }
  },
- "net_now": -57.1,
- "d4_now": -29.9
+ "net_now": -54.5,
+ "d4_now": -9.1
 }

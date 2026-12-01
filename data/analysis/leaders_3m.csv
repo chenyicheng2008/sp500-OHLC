@@ -1,16 +1,16 @@
 ﻿Ticker,ret_3m,ret_12m,Short Name,Sector,Industry,Market Cap
-MRNA,65.69315913316281,823.7979773319129,"Moderna, Inc.",healthcare,biotechnology,92512534528
-EPAM,42.70905703477344,-11.824542981618247,"EPAM Systems, Inc.",technology,information-technology-services,8359153152
-SWKS,31.722149956159097,39.29095975465309,"Skyworks Solutions, Inc.",technology,semiconductors,20352501760
-IDXX,29.593324766995455,-6.1890244509220205,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,56665444352
-WMT,29.139596092778895,25.468132262571675,Walmart Inc.,consumer-defensive,discount-stores,1056219660288
-ACN,28.56920471966935,-0.17111569359614665,Accenture plc,technology,information-technology-services,142863941632
-BBY,27.696691716765454,37.74593505632924,"Best Buy Co., Inc.",consumer-cyclical,specialty-retail,21849432064
-APP,25.63254631995051,-28.203519518559617,Applovin Corporation,communication-services,advertising-agencies,132267081728
-PTC,25.26249681764663,13.497465021091681,PTC Inc.,technology,software-application,21461706752
-REGN,25.05207803635454,26.631311136945122,"Regeneron Pharmaceuticals, Inc.",healthcare,biotechnology,102634758144
-VTRS,24.383381001059835,97.00147398355776,Viatris Inc.,healthcare,drug-manufacturers-specialty-generic,23158386688
-ULTA,24.154589371980673,23.315798993298344,"Ulta Beauty, Inc.",consumer-cyclical,specialty-retail,27471675392
-ALLE,22.206752787488316,16.78970103851052,Allegion plc,industrials,security-protection-services,16170320896
-GILD,22.18348939461943,42.67959792691636,"Gilead Sciences, Inc.",healthcare,drug-manufacturers-general,219539931136
-VLTO,21.978190973158828,16.13699800641315,Veralto Corp,industrials,pollution-treatment-controls,29191606272
+MRNA,73.72097008237833,874.8100792506781,"Moderna, Inc.",healthcare,biotechnology,98646589440
+EPAM,39.23448613182905,-11.17007126000632,"EPAM Systems, Inc.",technology,information-technology-services,8370888192
+APP,31.03249282045755,-30.26587354375718,Applovin Corporation,communication-services,advertising-agencies,135477600256
+BBY,29.542291498358118,33.64071103320823,"Best Buy Co., Inc.",consumer-cyclical,specialty-retail,21549520896
+IDXX,27.403040673256072,-6.18022519449728,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,55877976064
+SWKS,27.025817091505488,32.98383432495457,"Skyworks Solutions, Inc.",technology,semiconductors,19990827008
+ACN,26.613661949717525,-1.0639336199768423,Accenture plc,technology,information-technology-services,140802277376
+PTC,26.184665044901934,13.294129289774915,PTC Inc.,technology,software-application,21425729536
+WMT,23.99160424693978,20.187713306970025,Walmart Inc.,consumer-defensive,discount-stores,1031624982528
+ALLE,23.548419773395366,16.69502704196333,Allegion plc,industrials,security-protection-services,16116356096
+MAR,23.38271227487001,39.23574673988837,Marriott International,consumer-cyclical,lodging,108396478464
+VTRS,23.346394547069195,95.90742185022822,Viatris Inc.,healthcare,drug-manufacturers-specialty-generic,23204245504
+MCK,21.73952471834786,22.311472129311994,McKesson Corporation,healthcare,medical-distribution,124305260544
+REGN,21.4631863369106,24.181889559057645,"Regeneron Pharmaceuticals, Inc.",healthcare,biotechnology,100303036416
+LUV,21.27652357629122,35.025818918827035,Southwest Airlines Company,industrials,airlines,22771404800

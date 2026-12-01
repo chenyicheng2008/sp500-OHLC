@@ -742,8 +742,10 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     "Intermediate trend (% > 50DMA)": function (s) { return s.latest.pct_above_50dma.toFixed(1) + "% 位於 50 日均線之上"; },
     "Short-term (% > 20DMA)": function (s) { return s.latest.pct_above_20dma.toFixed(1) + "% 位於 20 日均線之上"; },
     "Breadth vs index divergence": function (s) {
-      return "指數處於自身半年區間的第 " + s.divergence.index_pctile.toFixed(0) +
-        " 百分位，%&gt;200日均線卻只在第 " + s.divergence.breadth_pctile.toFixed(0) + " 百分位";
+      var ip = s.divergence.index_pctile, bp = s.divergence.breadth_pctile, gap = bp - ip;
+      var verb = gap <= -10 ? "卻只在" : gap >= 10 ? "反而在" : "也在";
+      return "指數處於自身半年區間的第 " + ip.toFixed(0) +
+        " 百分位，%&gt;200日均線" + verb + "第 " + bp.toFixed(0) + " 百分位";
     },
     "McClellan oscillator": function (s) { return s.latest.mcclellan_osc.toFixed(0) + "（淨上漲家數的 19／39 日 EMA 差）"; },
     "Net new 52w highs (10d avg)": function (s) { return (s.latest.net_hl_10d >= 0 ? "+" : "") + s.latest.net_hl_10d.toFixed(1) + " 家／日（近 10 個交易日平均）"; },

@@ -231,6 +231,15 @@ every page label says 多空排列差 — don't reintroduce 淨值.
   (11-27) were not searched — data moves only. **Top-ten share went negative** (-8.4%: the
   ten largest lost cap over 12 months while the index rose 7.7%); 「只貢獻了 -8%」 read wrong,
   so all three places that word `top10_share_of_12m_gain` now branch on its sign.
+- As of 2026-11-30 (refresh 2026-12-01): AI hardware bull 5%, neither 32%, bear 64%, net -59.1 (lowest of the
+  daily year), weekly -54.5; market +17.9. **SNDK resumed daily bars** (priced through 11-30), so all 22 count
+  again and the 11-27 net reads -59.1 on 22 names (it was -57.1 on 21 in the 11-27 report). 11-30: ^GSPC +0.65%,
+  ^SOX +2.74%, but only 183 of 493 rose; storage led (STX +10.6%, WDC +10.1%). Event E41 (Kalkine: storage-led
+  month-end rebound, narrow — decliners ~1.6× advancers; Seagate CFO at UBS on demand and buybacks). GOOG/GOOGL
+  +7%, PANW +10%, CRWD +8% and LULU -6.4% found no dated source — data moves only. Strategy 55/40: S&P 500
+  holding; tech, semis and AI hardware in cash. Wording fix: the signal-board line 「%>200日均線卻只在第 N
+  百分位」 was fixed text and read wrong when breadth's percentile (41) was above the index's (10); it now picks
+  卻只在 / 反而在 / 也在 from the gap (≥10 points).
 - As of 2026-11-23 (refresh asked as 「更新資料日至11-20」; main already had 11-23 and the
   user chose it): AI hardware bull 0%, neither 48%, bear 52%, net -52.4 (lowest of the daily
   year), weekly -57.1; market +7.3. 11-20 crash (^GSPC -3.70%, ^SOX -10.73%, NVDA -14.0%) and
@@ -564,7 +573,7 @@ sold 10-23, now -14.1 vs -31.9 from the highs; AI hardware -25.0 vs -50.8; ^SOX 
 
 ## Briefing deck (asked 2026-11-29: 「…為主題生簡報用HTML 及PPT」)
 
-A one-off 26-slide deck, titled 「美股指數與 AI 硬體股廣度分析」 (renamed by the user 2026-11-29), on the topics the user listed (趨勢與背離, 廣度策略 55/40 and its heatmap, 集中度,
+A one-off 27-slide deck, titled 「美股指數與 AI 硬體股廣度分析」 (renamed by the user 2026-11-29), on the topics the user listed (趨勢與背離, 廣度策略 55/40 and its heatmap, 集中度,
 類股, 領導地圖, AI 硬體多空結構, and (added 2026-11-29 as slides 3-6) one breadth page per index — S&P 500, tech, semis with ^SOX, AI hardware — showing only %>40-week MA and its 13-week average, drawn by a one-off script from `breadth_long_weekly*.csv`, 多空排列差 daily/weekly, 時間序列, 預警, 背離定義, 成分股名單). HTML: a Slides
 artifact, https://claude.ai/artifact/2YQ932Wf3n9qpvuSWuwGVZ (its own export also gives an editable .pptx).
 PPT: `analysis/reports/briefing_2026-11-27.pptx`, one full-slide picture per slide plus speaker notes
@@ -592,7 +601,12 @@ page the user added before the strategy slides) explains why 55% entry / 40% exi
 cost line (+5-point buffer above 50), exit when 60% have broken it, the 15-point band as hysteresis. Evidence from
 `xo_grid` and a scratch run of `ma_cross.backtest`: trend-following pairs (entry > exit) average -8.4 points a year vs
 buy-and-hold, mean-reversion pairs -18.1; 50/50 instead of 55/40 raises ≤8-week round trips from 5 to 37 across the
-four rebuilt indices. Deck is now 26 slides.
+four rebuilt indices. Deck is now 26 slides. Then slide 21 (id 03e43a6b, user-added, dark) on the
+多空排列差's design and what it adds to %-above-MA breadth: both sides counted (a 10% reading cannot tell mild dips
+from full downtrends), the close/MA50/MA200 order, and the 整理 bucket as information (transitions). It also says
+what it does not fix: it confirms rather than warns, it is equal-count, and on the AI-hardware daily data it changes
+state about as often as a single 50-day MA does (~18 vs ~17 times per name-year, scratch count) — its value is
+classification, not noise filtering. Deck is now 27 slides.
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
