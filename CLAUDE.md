@@ -607,6 +607,13 @@ from full downtrends), the close/MA50/MA200 order, and the 整理 bucket as info
 what it does not fix: it confirms rather than warns, it is equal-count, and on the AI-hardware daily data it changes
 state about as often as a single 50-day MA does (~18 vs ~17 times per name-year, scratch count) — its value is
 classification, not noise filtering. Deck is now 27 slides.
+**Moved to data date 2026-11-30** (user, 2026-12-01: 「簡報更新到 11-30 資料日; 各頁附上原圖HTML連結」): every chart re-captured
+from the 11-30 report (scratch scripts cap2.js / cap_all.js / cap_zoom.js with the ①②③ x positions re-measured, bchart.py),
+the one-off study rerun, every figure on every slide replaced, and each slide's footer links to its source report section
+(`<artifact url>#<section id>`; sections have ids such as `trend`, `conc`, `sector`, `ai`, `bt`, `members`). SNDK's return
+shifted the reconstructed weights: the rebuilt S&P daily high is now 10-06 (weekly bar still the 10-09 week), +15.6% from a
+year earlier with tech 10.7 / semis 6.8 points; weekly levels 608.7 (08-14) / 611.5 (10-09). The grid's best pair is now
+55/40 itself (rank 1, -3.5 a year). PPT: `analysis/reports/briefing_2026-11-30.pptx`; the 11-27 file stays as the archive.
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
@@ -683,6 +690,16 @@ net (2015-08 → 2026-11, 587 weeks): **no — it confirms, it doesn't warn.**
   as connectors between the two compared highs (amber A, orange B) on the spread and the
   index panels. The zig-zag pivots (R=60) are too coarse for this — 2026-10-02 is not a
   confirmed pivot — which is why divergence uses its own local-high rule.
+- **A moved to spread lows** (user, 2026-12-01: 「多空差在50%以上時, 只列B 背離; 50%以下時列A背離」, then 「B: 多空排列差
+  高點須 ≥ +40，比較相鄰兩個高點; A: 多空排列差高點須 < 0，比較相鄰兩個低點」, figures and statistics both). B is unchanged.
+  A is now a **bottom divergence**: `spread_lows()` = min within ±6 weeks and < `DIV_LOW_LEVEL` (0), skipping the first
+  6 weeks (the series' opening week is not a visible low); index at a low = its min within ±3 weeks; consecutive lows
+  where the index makes a lower low and the spread's low is more than 5 points higher. Its statistics look at the
+  *rise* after (`up26`, `rise13/26/52`; summary `hit: "rise"`), against `all_lows` (every consecutive low pair) and
+  `at_low` (weeks within 1% of the trailing 52-week low). The chart draws A below the lows, B above the highs.
+  2026-11-30: A once per index (2022-07-01 -95 → 2022-10-07 -86; tech +25.0%, semis +47.7% over 26 weeks) vs 13/15
+  consecutive lows followed by a ≥10% rise — too few to conclude; the read-out says so. The old A (spread holds at a
+  high, index fails the previous high) is gone — don't bring it back unasked.
 - **"Why does a fall always seem to follow a divergence?"** (asked 2026-11-10). Each row
   now carries `dip13/26/52`, weeks to -5% / -10% (`w5`, `w10`) and its `confirm` week (h2 +
   6 weeks — the high is only knowable then; stats still run from h2, the caption says so).

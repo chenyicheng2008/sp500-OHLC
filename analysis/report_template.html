@@ -2047,18 +2047,19 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     };
     LINES.forEach(function (k) { line(W[k], LY, css(BT_COL[k]), /_off$/.test(k)); });
     line(W.net, NY, css("--s3"));
-    // divergences: connect the two compared highs, on the spread and on that index
+    // divergences: connect the two compared highs (B) or lows (A), on the spread and on that index
     if (B.divergence) {
       var seenNet = {};
       BT_KEYS.forEach(function (k) {
         B.divergence.by_index[k].rows.forEach(function (r) {
           var a = idx[r.h1], b = idx[r.h2], ia = idx[r.i1], ib = idx[r.i2], col = css(DIV_COL[r.type]);
+          var off = r.at === "low" ? 6 : -6, lab = r.at === "low" ? 17 : -11;   // above highs, below lows
           if (ia !== undefined && ib !== undefined)
-            svg.appendChild(el("line", { x1: X(ia), y1: LY(W[k][ia]) - 6, x2: X(ib), y2: LY(W[k][ib]) - 6, stroke: col, "stroke-width": 2.5, "stroke-linecap": "round" }));
+            svg.appendChild(el("line", { x1: X(ia), y1: LY(W[k][ia]) + off, x2: X(ib), y2: LY(W[k][ib]) + off, stroke: col, "stroke-width": 2.5, "stroke-linecap": "round" }));
           if (a === undefined || b === undefined || seenNet[r.h1 + r.h2 + r.type]) return;
           seenNet[r.h1 + r.h2 + r.type] = true;
-          svg.appendChild(el("line", { x1: X(a), y1: NY(r.h1_val) - 6, x2: X(b), y2: NY(r.h2_val) - 6, stroke: col, "stroke-width": 2.5, "stroke-linecap": "round" }));
-          svg.appendChild(el("text", { x: X(b), y: NY(r.h2_val) - 11, "text-anchor": "middle", fill: css("--ink"), "font-size": 10.5, "font-weight": 700,
+          svg.appendChild(el("line", { x1: X(a), y1: NY(r.h1_val) + off, x2: X(b), y2: NY(r.h2_val) + off, stroke: col, "stroke-width": 2.5, "stroke-linecap": "round" }));
+          svg.appendChild(el("text", { x: X(b), y: NY(r.h2_val) + lab, "text-anchor": "middle", fill: css("--ink"), "font-size": 10.5, "font-weight": 700,
             stroke: css("--surface"), "stroke-width": 3, "paint-order": "stroke" }, r.type));
         });
       });
@@ -2353,11 +2354,13 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     if (!V) return [];
     var U = B.universe_label, H = V.horizon, BIG = Math.abs(B.big_drop);
     var nm = function (k) { return btShort(B.indices[k].label); };
+    var sg = function (v) { return (v >= 0 ? "+" : "") + v.toFixed(0); };
     document.getElementById("bt-div-def").textContent =
-      "高點＝前後 " + V.k + " 週內最高、且至少 +" + V.level + " 的多空排列差讀數；指數在該高點的位置取前後 " + V.w + " 週內的最高點。" +
-      "比較相鄰兩個高點：A 型「" + DIV_TC.A + "」＝多空排列差的高點守住或更高（不比前一個低超過 " + V.tol + " 點），指數卻沒有突破前一個高點；" +
-      "B 型「" + DIV_TC.B + "」（傳統的頂背離）＝指數創了更高的高點，多空排列差的高點卻比前一個低超過 " + V.tol + " 點。" +
-      "時間序列圖上以連線標出（黃色 A、橘色 B），兩端是被比較的兩個高點。";
+      "B 型「" + DIV_TC.B + "」看高檔：高點＝前後 " + V.k + " 週內最高、且至少 +" + V.level + " 的多空排列差讀數，指數在該高點的位置取前後 " + V.w +
+      " 週內的最高點；比較相鄰兩個高點，指數創了更高的高點，多空排列差的高點卻比前一個低超過 " + V.tol + " 點（傳統的頂背離）。" +
+      "A 型「" + DIV_TC.A + "」看低檔：低點＝前後 " + V.k + " 週內最低、且低於 " + V.low_level + " 的多空排列差讀數，指數取前後 " + V.w +
+      " 週內的最低點；比較相鄰兩個低點，指數創了更低的低點，多空排列差的低點卻比前一個高超過 " + V.tol + " 點（底背離）。" +
+      "時間序列圖上以連線標出（黃色 A 畫在低點下方、橘色 B 畫在高點上方），兩端是被比較的兩個點。";
     var rows = [];
     BT_KEYS.forEach(function (k) {
       V.by_index[k].rows.forEach(function (r) {
@@ -2365,63 +2368,74 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
           { html: nm(k) },
           { html: r.h2 + "<div class='sub'>前一個 " + r.h1 + "</div>", cls: "mono" },
           { html: r.confirm_pending ? "待確認" : r.confirm, cls: "mono" },
-          { html: "+" + r.h1_val.toFixed(0) + " → " + (r.h2_val >= 0 ? "+" : "") + r.h2_val.toFixed(0), cls: "n" },
+          { html: sg(r.h1_val) + " → " + sg(r.h2_val), cls: "n" },
           { html: pct(r.idx_chg, 1), cls: "n" },
           { html: r.ret26 === null ? "尚無結果" : pct(r.ret26, 1), cls: "n" },
+          { html: pct(r.up26, 1) + (r.complete ? "" : "*"), cls: "n", color: r.up26 >= BIG ? css("--pos") : null },
           { html: pct(r.mdd26, 1) + (r.complete ? "" : "*"), cls: "n", color: r.mdd26 <= -BIG ? css("--neg") : null },
           { html: r.dip52 === null ? "尚無結果" : pct(r.dip52, 1), cls: "n", color: r.dip52 !== null && r.dip52 <= -BIG ? css("--neg") : null },
           { html: wkDown(r.w5, r.weeks_left) + " / " + wkDown(r.w10, r.weeks_left), cls: "n" }]);
       });
     });
     rows.sort(function (a, b) { return a[2].html < b[2].html ? 1 : -1; });
-    fillTable("t-bt-div", ["型態", "指數", "第二個高點", "確認週", "多空排列差", "指數高點變化", 2 * H + " 週後報酬", 2 * H + " 週內最大跌幅",
+    fillTable("t-bt-div", ["型態", "指數", "第二個高／低點", "確認週", "多空排列差", "指數高／低點變化", 2 * H + " 週後報酬", 2 * H + " 週內最大漲幅", 2 * H + " 週內最大跌幅",
       V.horizons[V.horizons.length - 1] + " 週內最大跌幅", "回落 5%／10%"], rows);
-    document.getElementById("bt-div-cap").textContent = "型態 A＝" + DIV_TC.A + "，B＝" + DIV_TC.B + "。新到舊。報酬、跌幅與週數都從第二個高點那週起算；但那個高點要再過 " + V.k +
-      " 週沒有被超過才算成立，「確認週」是當時真正看得到背離的時間，在它之前發生的跌幅事前無法利用。*尚未滿 " + 2 * H +
-      " 週，是到資料日為止的跌幅。紅字＝跌幅達 " + BIG + "%。回落週數＝指數首次比第二個高點那週低 5%／10% 所經過的週數。";
+    document.getElementById("bt-div-cap").textContent = "型態 A＝" + DIV_TC.A + "（低檔），B＝" + DIV_TC.B + "（高檔）。新到舊。報酬、漲跌幅與週數都從第二個高點（A 型是低點）那週起算；但那個點要再過 " + V.k +
+      " 週沒有被超過才算成立，「確認週」是當時真正看得到背離的時間，在它之前發生的漲跌事前無法利用。*尚未滿 " + 2 * H +
+      " 週，是到資料日為止的數字。藍字＝漲幅達 " + BIG + "%，紅字＝跌幅達 " + BIG + "%。回落週數＝指數首次比第二個點那週低 5%／10% 所經過的週數。";
     // what came after, over 13 / 26 / 52 weeks, against every week the index sat at its high
     var HZ = V.horizons, hRows = [];
     BT_KEYS.forEach(function (k) {
-      ["B", "A", "at_high"].forEach(function (t) {
-        var Z = V.by_index[k].horizons[t];
-        hRows.push([{ html: nm(k) }, { html: t === "at_high" ? "指數在高點的任何一週（對照）" : t + " " + DIV_TC[t] }]
+      ["B", "at_high", "A", "at_low"].forEach(function (t) {
+        var Z = V.by_index[k].horizons[t], up = t === "A" || t === "at_low";
+        hRows.push([{ html: nm(k) }, { html: t === "at_high" ? "指數在歷史高點的任何一週（對照 B）" : t === "at_low" ? "指數在 52 週低點附近的任何一週（對照 A）" : t + " " + DIV_TC[t] }]
           .concat(HZ.map(function (h) {
             var z = Z[String(h)];
-            return { html: z.n ? pct(z.median, 1) + "<div class='sub'>跌 ≥10%：" + z.p10.toFixed(0) + "%（n=" + z.n + "）</div>" : "—", cls: "n" };
+            return { html: z.n ? (up ? "漲 " : "跌 ") + pct(z.median, 1) + "<div class='sub'>" + (up ? "漲" : "跌") + " ≥10%：" + z.p10.toFixed(0) + "%（n=" + z.n + "）</div>" : "—", cls: "n" };
           })));
       });
     });
-    fillTable("t-bt-div-h", ["指數", "起點"].concat(HZ.map(function (h) { return h + " 週內最大跌幅中位數"; })), hRows);
-    document.getElementById("bt-div-h-cap").textContent = "背離從第二個高點那週起算；對照組是指數離自己的歷史高點不到 " + V.at_high +
-      "% 的每一週（B 型的定義本來就要求指數創新高，所以要和同樣站在高點的時候比）。只計已滿該期間的次數。";
+    fillTable("t-bt-div-h", ["指數", "起點"].concat(HZ.map(function (h) { return h + " 週內最大跌幅（B）／漲幅（A）中位數"; })), hRows);
+    document.getElementById("bt-div-h-cap").textContent = "背離從第二個點那週起算。B 型的對照組是指數離自己的歷史高點不到 " + V.at_high +
+      "% 的每一週（B 型本來就要求指數創新高）；A 型的對照組是指數離自己 52 週低點不到 " + V.at_high + "% 的每一週（A 型本來就要求指數破底），A 型看的是之後的最大漲幅。只計已滿該期間的次數。";
 
     var sumRows = [];
     BT_KEYS.forEach(function (k) {
-      ["A", "B", "all_highs"].forEach(function (t) {
-        var x = V.by_index[k].summary[t];
-        sumRows.push([{ html: nm(k) }, { html: t === "all_highs" ? "所有相鄰高點（對照）" : t + " " + DIV_TC[t] },
-          { html: x.n + " 次", cls: "n" }, { html: x.n_done ? x.hits + " / " + x.n_done : "—", cls: "n" },
+      ["B", "all_highs", "A", "all_lows"].forEach(function (t) {
+        var x = V.by_index[k].summary[t], up = x.hit === "rise";
+        sumRows.push([{ html: nm(k) }, { html: t === "all_highs" ? "所有相鄰高點（對照 B）" : t === "all_lows" ? "所有相鄰低點（對照 A）" : t + " " + DIV_TC[t] },
+          { html: x.n + " 次", cls: "n" }, { html: x.n_done ? (up ? "漲 " : "跌 ") + x.hits + " / " + x.n_done : "—", cls: "n" },
           { html: x.med_ret13 === null ? "—" : pct(x.med_ret13, 1), cls: "n" }, { html: x.med_ret26 === null ? "—" : pct(x.med_ret26, 1), cls: "n" },
           { html: x.med_mdd26 === null ? "—" : pct(x.med_mdd26, 1), cls: "n" }]);
       });
     });
-    fillTable("t-bt-div-sum", ["指數", "型態", "次數", 2 * H + " 週內跌 ≥" + BIG + "%", H + " 週報酬中位數", 2 * H + " 週報酬中位數", 2 * H + " 週最大跌幅中位數"], sumRows);
-    document.getElementById("bt-div-sum-cap").textContent = "只計已滿 " + 2 * H + " 週的次數。對照組是每一對相鄰高點（不論是否背離）之後的表現。";
+    fillTable("t-bt-div-sum", ["指數", "型態", "次數", 2 * H + " 週內跌（B）／漲（A）≥" + BIG + "%", H + " 週報酬中位數", 2 * H + " 週報酬中位數", 2 * H + " 週最大跌幅中位數"], sumRows);
+    document.getElementById("bt-div-sum-cap").textContent = "只計已滿 " + 2 * H + " 週的次數。對照組是每一對相鄰高點（B）或相鄰低點（A），不論是否背離，之後的表現。";
 
     // read-out
     var lines = [];
     var txt = BT_KEYS.map(function (k) {
       var S = V.by_index[k].summary;
-      return nm(k) + "：A 型 " + S.A.n + " 次、B 型 " + S.B.n + " 次；B 型之後 " + 2 * H + " 週內跌 ≥" + BIG + "% 的 " + S.B.hits + "/" + S.B.n_done +
+      return nm(k) + "：B 型 " + S.B.n + " 次；B 型之後 " + 2 * H + " 週內跌 ≥" + BIG + "% 的 " + S.B.hits + "/" + S.B.n_done +
         "（所有高點 " + S.all_highs.hits + "/" + S.all_highs.n_done + "），" + 2 * H + " 週報酬中位數 " + pct(S.B.med_ret26, 1) + "（所有高點 " + pct(S.all_highs.med_ret26, 1) + "）";
     });
     var bWeaker = BT_KEYS.every(function (k) {
       var S = V.by_index[k].summary;
       return S.B.n_done && S.B.hits / S.B.n_done > S.all_highs.hits / S.all_highs.n_done + 0.1;
     });
+    var aTxt = BT_KEYS.map(function (k) {
+      var S = V.by_index[k].summary;
+      return nm(k) + " " + S.A.n + " 次" + (S.A.n_done ? "，之後 " + 2 * H + " 週內漲 ≥" + BIG + "% 的 " + S.A.hits + "/" + S.A.n_done +
+        "（所有相鄰低點 " + S.all_lows.hits + "/" + S.all_lows.n_done + "）" : "");
+    });
     var aRare = BT_KEYS.every(function (k) { return V.by_index[k].summary.A.n <= 2; });
+    var aNoEdge = BT_KEYS.every(function (k) {
+      var S = V.by_index[k].summary;
+      return !S.A.n_done || S.A.hits / S.A.n_done <= S.all_lows.hits / S.all_lows.n_done + 0.1;
+    });
     lines.push("背離：" + txt.join("；") + "。" +
-      (aRare ? "A 型（多空排列差守在高檔、指數卻過不了前高）在這段期間很少出現，樣本不足以下結論。" : "") +
+      "A 型（低檔底背離：指數破底、多空排列差低點墊高）：" + aTxt.join("；") + "。" +
+      (aRare ? "樣本太少，不足以下結論" + (aNoEdge ? "；而且指數跌到低檔之後，本來就常常反彈，A 型並沒有明顯比較好。" : "。") : "") +
       (bWeaker ? "B 型之後下跌的比例明顯偏高。" : "B 型（傳統頂背離）之後並沒有比一般高點更常大跌——這個指標的頂背離不是可靠的賣出訊號。"));
     var hTxt = BT_KEYS.map(function (k) {
       var Z = V.by_index[k].horizons, h1 = String(HZ[1]), hL = String(HZ[HZ.length - 1]);
@@ -2441,8 +2455,9 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     BT_KEYS.forEach(function (k) { var r = V.by_index[k].rows; if (r.length && !r[r.length - 1].complete) latest.push({ k: k, r: r[r.length - 1] }); });
     if (latest.length) {
       lines.push("最近一次：" + latest.map(function (x) {
-        return nm(x.k) + " " + x.r.type + " 型（" + x.r.h1 + " +" + x.r.h1_val.toFixed(0) + " → " + x.r.h2 + " +" + x.r.h2_val.toFixed(0) +
-          "，指數高點 " + pct(x.r.idx_chg, 1) + "），之後到資料日最大跌幅 " + pct(x.r.mdd26, 1);
+        var lo = x.r.at === "low", sg = function (v) { return (v >= 0 ? "+" : "") + v.toFixed(0); };
+        return nm(x.k) + " " + x.r.type + " 型（" + x.r.h1 + " " + sg(x.r.h1_val) + " → " + x.r.h2 + " " + sg(x.r.h2_val) +
+          "，指數" + (lo ? "低點 " : "高點 ") + pct(x.r.idx_chg, 1) + "），之後到資料日" + (lo ? "最大漲幅 " + pct(x.r.up26, 1) : "最大跌幅 " + pct(x.r.mdd26, 1));
       }).join("；") + "。還沒滿 " + 2 * H + " 週，不計入上面的統計。");
     }
     return lines;
@@ -2491,7 +2506,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
       css("--ink-2") + "'></i>多空排列差跌破 0</span>" +
       (B.cycles ? "<span><i class='swatch dot' style='background:" + css("--s3") + "'></i>週期高點</span><span><i class='swatch dot' style='background:transparent;border:2px solid " +
         css("--s3") + ";box-sizing:border-box'></i>週期低點</span>" : "") +
-      (B.divergence ? "<span><i class='swatch' style='height:3px;background:" + css(DIV_COL.A) + "'></i>A 背離（多空強、指數弱）</span>" +
+      (B.divergence ? "<span><i class='swatch' style='height:3px;background:" + css(DIV_COL.A) + "'></i>A 背離（低檔：指數破底、多空墊高）</span>" +
         "<span><i class='swatch' style='height:3px;background:" + css(DIV_COL.B) + "'></i>B 背離（指數強、多空弱）</span>" : "");
 
     // episodes table + per-episode verdict

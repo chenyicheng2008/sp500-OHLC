@@ -193,13 +193,13 @@ def main() -> None:
 
     # ------------------------------------------------------------------ 背離
     dv = wb.create_sheet("背離")
-    header(dv, 1, ["型態", "指數", "高點 1", "排列差 1", "高點 2", "排列差 2", "確認週", "指數高點變化",
+    header(dv, 1, ["型態", "指數", "高／低點 1", "排列差 1", "高／低點 2", "排列差 2", "確認週", "指數高／低點變化",
                    "13 週後報酬", "26 週後報酬", "26 週內最大跌幅", "52 週內最大跌幅", "回落 5% 週數", "回落 10% 週數", "已滿 26 週"],
            [18, 10, 12, 9, 12, 9, 12, 11, 11, 11, 12, 12, 11, 11, 9])
     r = 2
     for k in INDICES:
         for x in rb["divergence"]["by_index"][k]["rows"]:
-            vals = [("A 多空強、指數弱" if x["type"] == "A" else "B 指數強、多空弱"), labels[k],
+            vals = [("A 多空強、指數弱（低檔）" if x["type"] == "A" else "B 指數強、多空弱（高檔）"), labels[k],
                     date.fromisoformat(x["h1"]), x["h1_val"], date.fromisoformat(x["h2"]), x["h2_val"],
                     "待確認" if x["confirm_pending"] else date.fromisoformat(x["confirm"]),
                     x["idx_chg"] / 100, None if x["ret13"] is None else x["ret13"] / 100,
@@ -211,9 +211,10 @@ def main() -> None:
             for c, (v, fm) in enumerate(zip(vals, fmts), 1):
                 put(dv, r, c, v, fm)
             r += 1
-    put(dv, r + 1, 1, f"高點＝前後 {rb['divergence']['k']} 週內最高、至少 +{rb['divergence']['level']}；指數高點取前後 "
-                      f"{rb['divergence']['w']} 週內最高。A：排列差高點不低於前一個 − {rb['divergence']['tol']} 點、指數未過前高；"
-                      f"B：指數創更高的高點、排列差高點低於前一個超過 {rb['divergence']['tol']} 點。", font=FN)
+    V = rb["divergence"]
+    put(dv, r + 1, 1, f"B（高檔）：高點＝前後 {V['k']} 週內最高、至少 +{V['level']}，指數取前後 {V['w']} 週內最高；指數創更高的高點、"
+                      f"排列差高點低於前一個超過 {V['tol']} 點。A（低檔）：低點＝前後 {V['k']} 週內最低、低於 {V.get('low_level', 0)}，"
+                      f"指數取前後 {V['w']} 週內最低；指數創更低的低點、排列差低點高於前一個超過 {V['tol']} 點。", font=FN)
 
     # ------------------------------------------------------------------ 週期段落
     cy = wb.create_sheet("週期段落")

@@ -49,6 +49,10 @@ INDEX_SWING = 0.15                    # index reversal, same size as an episode
 #   B ("指數強、多空弱", classic top divergence): index makes a higher high while the spread's
 #     high is more than DIV_TOL lower.
 DIV_K, DIV_LEVEL, DIV_W, DIV_TOL = 6, 40, 3, 5
+# A-type divergence sits at spread *lows* (user, 2026-12-01: 「B: 多空排列差高點須 ≥ +40，比較相鄰兩個高點;
+# A: 多空排列差高點須 < 0，比較相鄰兩個低點」): lows below DIV_LOW_LEVEL, compared pairwise; the index
+# makes a lower low while the spread's low is more than DIV_TOL higher (a bottom divergence).
+DIV_LOW_LEVEL = 0
 # Horizons for "what came after": the eye judges a divergence over about a year, so the
 # max dip is reported at 13/26/52 weeks, against every week the index sat at its high
 # (within AT_HIGH of its running high) -- B requires an index high, so that is the fair base.
@@ -296,17 +300,32 @@ def spread_highs(net: np.ndarray) -> list:
     return out
 
 
+def spread_lows(net: np.ndarray) -> list:
+    out = []
+    for i in range(len(net)):
+        win = net[max(0, i - DIV_K): i + DIV_K + 1]
+        # the first DIV_K weeks are skipped: the series' opening week is not a low anyone could see
+        if i >= DIV_K and net[i] < DIV_LOW_LEVEL and net[i] == win.min() and (not out or i - out[-1] > DIV_K):
+            out.append(i)
+    return out
+
+
 def divergence_study(df: pd.DataFrame) -> dict:
     net, n = df["net"].values, len(df)
     dates = [d.date().isoformat() for d in df.index]
-    highs = spread_highs(net)
-    res = {"k": DIV_K, "level": DIV_LEVEL, "w": DIV_W, "tol": DIV_TOL, "horizon": H,
-           "highs": [{"date": dates[i], "value": round(float(net[i]), 1)} for i in highs], "by_index": {}}
+    highs, lows = spread_highs(net), spread_lows(net)
+    res = {"k": DIV_K, "level": DIV_LEVEL, "low_level": DIV_LOW_LEVEL, "w": DIV_W, "tol": DIV_TOL, "horizon": H,
+           "highs": [{"date": dates[i], "value": round(float(net[i]), 1)} for i in highs],
+           "lows": [{"date": dates[i], "value": round(float(net[i]), 1)} for i in lows], "by_index": {}}
     for k in INDICES:
         lv = df[k].values
         near = lambda i: max(range(max(0, i - DIV_W), min(n, i + DIV_W + 1)), key=lambda j: lv[j])
+        near_lo = lambda i: min(range(max(0, i - DIV_W), min(n, i + DIV_W + 1)), key=lambda j: lv[j])
         def dip(i, h):          # max fall within h weeks after week i (None until h weeks have passed)
             return round(100 * float(lv[i:i + h + 1].min() / lv[i] - 1), 1) if i + h < n else None
+
+        def rise(i, h):         # max gain within h weeks after week i (None until h weeks have passed)
+            return round(100 * float(lv[i:i + h + 1].max() / lv[i] - 1), 1) if i + h < n else None
 
         def weeks_down(i, thr):  # weeks until the index first sits thr below its level at week i
             hit = np.nonzero(lv[i:] / lv[i] - 1 <= thr)[0]
@@ -318,45 +337,65 @@ def divergence_study(df: pd.DataFrame) -> dict:
                     "ret13": round(100 * float(lv[b + H] / lv[b] - 1), 1) if b + H < n else None,
                     "ret26": round(100 * float(lv[b + 2 * H] / lv[b] - 1), 1) if done else None,
                     "mdd26": round(100 * float(lv[b:min(n, b + 2 * H + 1)].min() / lv[b] - 1), 1),
+                    "up26": round(100 * float(lv[b:min(n, b + 2 * H + 1)].max() / lv[b] - 1), 1),
                     **{f"dip{h}": dip(b, h) for h in DIV_HORIZONS},
+                    **{f"rise{h}": rise(b, h) for h in DIV_HORIZONS},
                     "w5": weeks_down(b, -0.05), "w10": weeks_down(b, -0.10), "weeks_left": n - 1 - b,
                     # a high is only known once DIV_K more weeks have passed without a higher one
                     "confirm": dates[min(b + DIV_K, n - 1)], "confirm_pending": b + DIV_K > n - 1}
-        rows, base = [], []
+        rows, base, base_lo = [], [], []
+        # B: consecutive spread highs (>= DIV_LEVEL); the index makes a higher high, the spread's high is lower
         for a, b in zip(highs, highs[1:]):
             ia, ib = near(a), near(b)
-            hold, new_hi = net[b] >= net[a] - DIV_TOL, lv[ib] > lv[ia]
-            typ = "A" if hold and not new_hi else "B" if new_hi and not hold else None
             out = after(b)
             base.append(out)
-            if typ:
-                rows.append({"type": typ, "h1": dates[a], "h1_val": round(float(net[a]), 1),
+            if lv[ib] > lv[ia] and net[b] < net[a] - DIV_TOL:
+                rows.append({"type": "B", "at": "high", "h1": dates[a], "h1_val": round(float(net[a]), 1),
                              "h2": dates[b], "h2_val": round(float(net[b]), 1),
                              "i1": dates[ia], "i2": dates[ib], "i1_lvl": round(float(lv[ia]), 2), "i2_lvl": round(float(lv[ib]), 2),
                              "idx_chg": round(100 * float(lv[ib] / lv[ia] - 1), 1), **out})
-        def summ(xs):
+        # A: consecutive spread lows (< DIV_LOW_LEVEL); the index makes a lower low, the spread's low is higher
+        for a, b in zip(lows, lows[1:]):
+            ia, ib = near_lo(a), near_lo(b)
+            out = after(b)
+            base_lo.append(out)
+            if lv[ib] < lv[ia] and net[b] > net[a] + DIV_TOL:
+                rows.append({"type": "A", "at": "low", "h1": dates[a], "h1_val": round(float(net[a]), 1),
+                             "h2": dates[b], "h2_val": round(float(net[b]), 1),
+                             "i1": dates[ia], "i2": dates[ib], "i1_lvl": round(float(lv[ia]), 2), "i2_lvl": round(float(lv[ib]), 2),
+                             "idx_chg": round(100 * float(lv[ib] / lv[ia] - 1), 1), **out})
+        rows.sort(key=lambda r: r["h2"])
+
+        def summ(xs, up=False):  # hits: fell >= BIG_DROP within 26 weeks (B, highs) / rose that much (A, lows)
             done = [x for x in xs if x["complete"]]
             med = lambda key: round(float(np.median([x[key] for x in done])), 1) if done else None
-            return {"n": len(xs), "n_done": len(done), "hits": sum(x["mdd26"] <= 100 * BIG_DROP for x in done),
-                    "med_ret13": med("ret13"), "med_ret26": med("ret26"), "med_mdd26": med("mdd26")}
-        def horizons(xs):       # median max dip and the share of ≥5% / ≥10% dips, per horizon
+            hit = (lambda x: x["up26"] >= -100 * BIG_DROP) if up else (lambda x: x["mdd26"] <= 100 * BIG_DROP)
+            return {"n": len(xs), "n_done": len(done), "hits": sum(hit(x) for x in done), "hit": "rise" if up else "fall",
+                    "med_ret13": med("ret13"), "med_ret26": med("ret26"), "med_mdd26": med("mdd26"), "med_up26": med("up26")}
+
+        def horizons(xs, up=False):  # median max dip (or rise) and the share of >=5% / >=10% moves, per horizon
             out = {}
             for h in DIV_HORIZONS:
                 v = np.array([x for x in xs if x is not None], dtype=float)
+                hit = (lambda t: (v >= t).mean()) if up else (lambda t: (v <= -t).mean())
                 out[str(h)] = {"n": int(len(v)),
                                "median": round(float(np.median(v)), 1) if len(v) else None,
-                               "p5": round(100 * float((v <= -5).mean()), 1) if len(v) else None,
-                               "p10": round(100 * float((v <= -10).mean()), 1) if len(v) else None}
+                               "p5": round(100 * float(hit(5)), 1) if len(v) else None,
+                               "p10": round(100 * float(hit(10)), 1) if len(v) else None}
             return out
         at_high = [i for i in range(n) if lv[i] >= (1 - AT_HIGH) * lv[:i + 1].max()]
-        hz = {"at_high": {}, "A": {}, "B": {}}
+        # the fair base for A: every week the index sat within AT_HIGH of its trailing 52-week low
+        at_low = [i for i in range(n) if lv[i] <= (1 + AT_HIGH) * lv[max(0, i - 52):i + 1].min()]
+        hz = {"at_high": {}, "B": {}, "at_low": {}, "A": {}}
         for h in DIV_HORIZONS:
             hz["at_high"][str(h)] = horizons([dip(i, h) for i in at_high])[str(h)]
-            for t in ("A", "B"):
-                hz[t][str(h)] = horizons([r[f"dip{h}"] for r in rows if r["type"] == t])[str(h)]
+            hz["B"][str(h)] = horizons([r[f"dip{h}"] for r in rows if r["type"] == "B"])[str(h)]
+            hz["at_low"][str(h)] = horizons([rise(i, h) for i in at_low], up=True)[str(h)]
+            hz["A"][str(h)] = horizons([r[f"rise{h}"] for r in rows if r["type"] == "A"], up=True)[str(h)]
         res["by_index"][k] = {"rows": rows, "summary": {
-            "A": summ([r for r in rows if r["type"] == "A"]), "B": summ([r for r in rows if r["type"] == "B"]),
-            "all_highs": summ(base)}, "horizons": hz, "n_at_high": len(at_high)}
+            "A": summ([r for r in rows if r["type"] == "A"], up=True), "B": summ([r for r in rows if r["type"] == "B"]),
+            "all_highs": summ(base), "all_lows": summ(base_lo, up=True)}, "horizons": hz,
+            "n_at_high": len(at_high), "n_at_low": len(at_low)}
     res["horizons"] = list(DIV_HORIZONS)
     res["at_high"] = round(100 * AT_HIGH)
     return res
@@ -506,7 +545,7 @@ def main() -> None:
               f"{o['official']['dd_now']}" if o["available"] else
               f"too short to compare: {o['short']}" if o["short"] else "index_ohlc.csv missing -- not compared"))
     for k, v in res["divergence"]["by_index"].items():
-        print(f"  divergence {k}: " + ", ".join(f"{t} {s['n']} ({s['hits']}/{s['n_done']} fell ≥{-round(100*BIG_DROP)}% in 26w, "
+        print(f"  divergence {k}: " + ", ".join(f"{t} {s['n']} ({s['hits']}/{s['n_done']} {'rose' if s.get('hit') == 'rise' else 'fell'} ≥{-round(100*BIG_DROP)}% in 26w, "
               f"median 26w {s['med_ret26']}%)" for t, s in v["summary"].items()))
 
 if __name__ == "__main__":
