@@ -564,7 +564,7 @@ sold 10-23, now -14.1 vs -31.9 from the highs; AI hardware -25.0 vs -50.8; ^SOX 
 
 ## Briefing deck (asked 2026-11-29: 「…為主題生簡報用HTML 及PPT」)
 
-A one-off 23-slide deck, titled 「美股指數與 AI 硬體股廣度分析」 (renamed by the user 2026-11-29), on the topics the user listed (趨勢與背離, 廣度策略 55/40 and its heatmap, 集中度,
+A one-off 24-slide deck, titled 「美股指數與 AI 硬體股廣度分析」 (renamed by the user 2026-11-29), on the topics the user listed (趨勢與背離, 廣度策略 55/40 and its heatmap, 集中度,
 類股, 領導地圖, AI 硬體多空結構, and (added 2026-11-29 as slides 3-6) one breadth page per index — S&P 500, tech, semis with ^SOX, AI hardware — showing only %>40-week MA and its 13-week average, drawn by a one-off script from `breadth_long_weekly*.csv`, 多空排列差 daily/weekly, 時間序列, 預警, 背離定義, 成分股名單). HTML: a Slides
 artifact, https://claude.ai/artifact/2YQ932Wf3n9qpvuSWuwGVZ (its own export also gives an editable .pptx).
 PPT: `analysis/reports/briefing_2026-11-27.pptx`, one full-slide picture per slide plus speaker notes
@@ -578,7 +578,9 @@ weeks with <60% above the 40-week MA: 18 since 2015, 6% followed by a ≥10% fal
 broad highs); S&P breadth page adds the tech / semis distortion (9.7 + 5.9 of +14.6 points to the 10-09
 high; ex-tech -3.0% vs -7.1% from the high); tech page 「背離明顯，AI 相關股領先」 (AI-hardware 20 names
 gave 33 of 47 points from the 2025-07 breadth peak to the 10-02 high); new slide 「2025 年以來領漲個股解析」.
-The one-off numbers came from a scratch script on the 11-27 data, not from the pipeline.
+The one-off numbers came from a scratch script on the 11-27 data, not from the pipeline. Slide 3
+「局部放大」 (asked 2026-12-01) is the same report chart narrowed with its own range control (「1 年」 then
+the + key) to 2026-07-10..11-27, with ①②③ markers drawn onto the screenshot at 08-14, 10-09, 11-20.
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
