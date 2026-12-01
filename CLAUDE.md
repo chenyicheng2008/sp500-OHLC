@@ -135,6 +135,15 @@ be computed, so they live in a hand-maintained CSV — and it is the one place w
   blocked by the proxy (403), Alpha Vantage needs a premium plan for recent US prices, and
   some recap sites fail WebFetch DNS — so the candles are built from our own data.
 
+**Window widened to 40 weeks** (user, 2026-12-01: 「近兩週K線與大事記: 改為近40週」): `build_report_data.CANDLE_WEEKS = 40`
+(was `CANDLE_DAYS = 10`), payload `candles.weeks`; the h2 (`#ev-h2`), subtitle and caption read it — the section's
+「兩週」 is no longer typed anywhere (toc label 「K線大事」, `data-q` without a span). The chart now takes ~194 sessions:
+candles and wicks thin with the band, date labels every ceil(44/band) sessions counted back from the last, and event
+badges sit in rows above the plot (first row with room at that x; 9 rows on desktop, 4 on phones, the overflow as
+ticks on the plot's top edge — the bar tooltip still names every event). The split-day sentence lists dates only
+up to five, else a count plus the latest three. Events in the CSV only start in October 2026, so the first ~30 weeks
+of the window carry no badges — adding them would need sourced rows for 2026-02..10.
+
 ## KD crosses (`kd_signals.py`)
 
 KD(9,3,3), Taiwan convention: RSV over 9 bars, K = 2/3·K' + 1/3·RSV, D = 2/3·D' + 1/3·K,

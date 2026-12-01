@@ -27,7 +27,8 @@ ENC = "utf-8-sig"
 CHART_DAYS = 260
 
 # Candlestick window: the last two weeks of sessions, plus the close before them as the base.
-CANDLE_DAYS = 10
+# K-line window of the events section, in weeks (user, 2026-12-01: 「近兩週K線與大事記: 改為近40週」; was 10 sessions)
+CANDLE_WEEKS = 40
 
 
 def pct_rank(series: pd.Series, window: int = 252) -> float:
@@ -118,10 +119,13 @@ def main() -> None:
         "laggards": read("laggards_3m.csv").round(1).to_dict("records"),
     }
 
-    # --- two-week candles, rebased so the close before the window = 100 ---------
-    c = pd.read_csv(d / "index_ohlc_daily.csv", index_col=0, parse_dates=True).tail(CANDLE_DAYS + 1)
+    # --- daily candles for the last CANDLE_WEEKS weeks, rebased so the close before the window = 100 ---
+    c = pd.read_csv(d / "index_ohlc_daily.csv", index_col=0, parse_dates=True)
+    start = c.index[-1] - pd.Timedelta(weeks=CANDLE_WEEKS)
+    c = c.iloc[max(0, int((c.index <= start).sum()) - 1):]      # keep the session before the window as the base
     base = float(c["Close"].iloc[0])
     payload["candles"] = {
+        "weeks": CANDLE_WEEKS,
         "base_date": c.index[0].date().isoformat(),
         "bars": [
             {"date": t.date().isoformat(),
