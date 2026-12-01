@@ -614,6 +614,12 @@ the one-off study rerun, every figure on every slide replaced, and each slide's 
 shifted the reconstructed weights: the rebuilt S&P daily high is now 10-06 (weekly bar still the 10-09 week), +15.6% from a
 year earlier with tech 10.7 / semis 6.8 points; weekly levels 608.7 (08-14) / 611.5 (10-09). The grid's best pair is now
 55/40 itself (rank 1, -3.5 a year). PPT: `analysis/reports/briefing_2026-11-30.pptx`; the 11-27 file stays as the archive.
+Then (user, same day): the 背離 slide got a 1/3/5-week table (B vs weeks at a high: share of ≥5% falls; A vs weeks near the
+52-week low: median max rise), and slide 20 (id 3becca67, user-added) explains the AI-hardware scope and why it is
+studied alone — largest fall (3M -25.1%, worst of all sectors and simulated sectors), the earlier leaders (34 of tech's
+48 points to the 10-02 high; 14 of the top 30 since 2025), ~13% of S&P 500 cap with NVDA 41% of the list, spans tech and
+industrials, 7 groups to compare. The user's own lines 「背離產生後，指數容易短線大跌」 (divdef) and the timeline's
+「確認背離，指數開始大跌」/「跌破50%時…蘊釀反彈」 are theirs; our statistics do not support them — say so, don't rewrite them.
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
