@@ -700,6 +700,12 @@ net (2015-08 → 2026-11, 587 weeks): **no — it confirms, it doesn't warn.**
   2026-11-30: A once per index (2022-07-01 -95 → 2022-10-07 -86; tech +25.0%, semis +47.7% over 26 weeks) vs 13/15
   consecutive lows followed by a ≥10% rise — too few to conclude; the read-out says so. The old A (spread holds at a
   high, index fails the previous high) is gone — don't bring it back unasked.
+- **Horizons changed to 1/3/5 weeks** (user, 2026-12-01: 「背離之後多久、跌多少：13／26／52 週 .. 改為1/3/5週」):
+  `DIV_HORIZONS = (1, 3, 5)`; the table caption, the detail table's last column (`dip{last}`), the xlsx column and the
+  「背離之後多久才跌」 read-out all follow `horizons` (the caption had 「13／26／52 週」 typed in). The cells now show the
+  share of ≥5% and ≥10% moves. The old 52-week finding (B: 57%/60% vs 38%/36% at highs) is no longer on the page; the
+  26-week summary table is separate and unchanged. 2026-11-30: within 3/5 weeks B is not more often followed by a ≥10%
+  fall than any week at a high (tech 0%/13% vs 2%/5%, semis 14%/14% vs 4%/8%, n = 7-8).
 - **"Why does a fall always seem to follow a divergence?"** (asked 2026-11-10). Each row
   now carries `dip13/26/52`, weeks to -5% / -10% (`w5`, `w10`) and its `confirm` week (h2 +
   6 weeks — the high is only knowable then; stats still run from h2, the caption says so).

@@ -575,7 +575,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     <div style="height:14px"></div>
   </div>
   <div class="tw"><table id="t-bt-div"><caption>背離清單<small id="bt-div-cap">—</small></caption></table></div>
-  <div class="tw"><table id="t-bt-div-h"><caption>背離之後多久、跌多少：13／26／52 週<small id="bt-div-h-cap">—</small></caption></table></div>
+  <div class="tw"><table id="t-bt-div-h"><caption><span id="bt-div-h-t">背離之後多久、跌多少</span><small id="bt-div-h-cap">—</small></caption></table></div>
   <div class="tw"><table id="t-bt-div-sum"><caption>背離之後：與所有高點比較<small id="bt-div-sum-cap">—</small></caption></table></div>
   <div class="tw"><table id="t-bt-legs"><caption id="bt-legs-h">—<small id="bt-legs-cap">—</small></caption></table></div>
   <figure class="panel">
@@ -2355,6 +2355,8 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     var U = B.universe_label, H = V.horizon, BIG = Math.abs(B.big_drop);
     var nm = function (k) { return btShort(B.indices[k].label); };
     var sg = function (v) { return (v >= 0 ? "+" : "") + v.toFixed(0); };
+    var dL = "dip" + V.horizons[V.horizons.length - 1];
+    document.getElementById("bt-div-h-t").textContent = "背離之後多久、跌多少：" + V.horizons.join("／") + " 週";
     document.getElementById("bt-div-def").textContent =
       "B 型「" + DIV_TC.B + "」看高檔：高點＝前後 " + V.k + " 週內最高、且至少 +" + V.level + " 的多空排列差讀數，指數在該高點的位置取前後 " + V.w +
       " 週內的最高點；比較相鄰兩個高點，指數創了更高的高點，多空排列差的高點卻比前一個低超過 " + V.tol + " 點（傳統的頂背離）。" +
@@ -2373,7 +2375,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
           { html: r.ret26 === null ? "尚無結果" : pct(r.ret26, 1), cls: "n" },
           { html: pct(r.up26, 1) + (r.complete ? "" : "*"), cls: "n", color: r.up26 >= BIG ? css("--pos") : null },
           { html: pct(r.mdd26, 1) + (r.complete ? "" : "*"), cls: "n", color: r.mdd26 <= -BIG ? css("--neg") : null },
-          { html: r.dip52 === null ? "尚無結果" : pct(r.dip52, 1), cls: "n", color: r.dip52 !== null && r.dip52 <= -BIG ? css("--neg") : null },
+          { html: r[dL] === null ? "尚無結果" : pct(r[dL], 1), cls: "n", color: r[dL] !== null && r[dL] <= -BIG ? css("--neg") : null },
           { html: wkDown(r.w5, r.weeks_left) + " / " + wkDown(r.w10, r.weeks_left), cls: "n" }]);
       });
     });
@@ -2391,7 +2393,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
         hRows.push([{ html: nm(k) }, { html: t === "at_high" ? "指數在歷史高點的任何一週（對照 B）" : t === "at_low" ? "指數在 52 週低點附近的任何一週（對照 A）" : t + " " + DIV_TC[t] }]
           .concat(HZ.map(function (h) {
             var z = Z[String(h)];
-            return { html: z.n ? (up ? "漲 " : "跌 ") + pct(z.median, 1) + "<div class='sub'>" + (up ? "漲" : "跌") + " ≥10%：" + z.p10.toFixed(0) + "%（n=" + z.n + "）</div>" : "—", cls: "n" };
+            return { html: z.n ? pct(z.median, 1) + "<div class='sub'>" + (up ? "漲" : "跌") + " ≥5%：" + z.p5.toFixed(0) + "%，≥10%：" + z.p10.toFixed(0) + "%（n=" + z.n + "）</div>" : "—", cls: "n" };
           })));
       });
     });
@@ -2447,10 +2449,11 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
           (ws.length ? "；有回落 10% 的，等了 " + ws.join("、") + " 週" : "") };
     });
     var allHalf = hTxt.every(function (x) { return x.half; }), allYear = hTxt.every(function (x) { return x.year; });
+    var hS = HZ[1], hLg = HZ[HZ.length - 1];
     lines.push("背離之後多久才跌：" + hTxt.map(function (x) { return x.txt; }).join("；") + "。" +
-      (allHalf && allYear ? "半年內 B 型之後並沒有比較常大跌，拉長到一年才明顯偏高——在長期走勢圖上，背離後大半年才出現的下跌看起來像是緊接在後，" +
-        "期間指數往往還先創新高。B 型比較像「行情走到後段」的提醒，不是「接下來就跌」的訊號；樣本只有個位數。"
-        : allYear ? "一年內 B 型之後較常大跌，但樣本只有個位數。" : "不論半年或一年，B 型之後的大跌比例都沒有明顯高於指數在高點的任何一週。"));
+      (allHalf && allYear ? hS + " 週內 B 型之後並沒有比較常大跌，拉長到 " + hLg + " 週才明顯偏高；樣本只有個位數。"
+        : allYear ? hLg + " 週內 B 型之後較常大跌，但樣本只有個位數。"
+        : "不論 " + hS + " 週或 " + hLg + " 週，B 型之後跌 ≥10% 的比例都沒有明顯高於指數在高點的任何一週。"));
     var latest = [];
     BT_KEYS.forEach(function (k) { var r = V.by_index[k].rows; if (r.length && !r[r.length - 1].complete) latest.push({ k: k, r: r[r.length - 1] }); });
     if (latest.length) {

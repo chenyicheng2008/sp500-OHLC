@@ -53,10 +53,10 @@ DIV_K, DIV_LEVEL, DIV_W, DIV_TOL = 6, 40, 3, 5
 # A: 多空排列差高點須 < 0，比較相鄰兩個低點」): lows below DIV_LOW_LEVEL, compared pairwise; the index
 # makes a lower low while the spread's low is more than DIV_TOL higher (a bottom divergence).
 DIV_LOW_LEVEL = 0
-# Horizons for "what came after": the eye judges a divergence over about a year, so the
-# max dip is reported at 13/26/52 weeks, against every week the index sat at its high
+# Horizons for "what came after": max dip (B) / rise (A) at 1/3/5 weeks (user, 2026-12-01: 「背離之後多久、
+# 跌多少：13／26／52 週 .. 改為1/3/5週」; was 13/26/52), against every week the index sat at its high
 # (within AT_HIGH of its running high) -- B requires an index high, so that is the fair base.
-DIV_HORIZONS = (13, 26, 52)
+DIV_HORIZONS = (1, 3, 5)
 AT_HIGH = 0.01
 BUCKETS = [-101, -50, -20, 20, 50, 80, 101]
 INDICES = {
