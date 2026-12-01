@@ -564,7 +564,7 @@ sold 10-23, now -14.1 vs -31.9 from the highs; AI hardware -25.0 vs -50.8; ^SOX 
 
 ## Briefing deck (asked 2026-11-29: 「…為主題生簡報用HTML 及PPT」)
 
-A one-off 25-slide deck, titled 「美股指數與 AI 硬體股廣度分析」 (renamed by the user 2026-11-29), on the topics the user listed (趨勢與背離, 廣度策略 55/40 and its heatmap, 集中度,
+A one-off 26-slide deck, titled 「美股指數與 AI 硬體股廣度分析」 (renamed by the user 2026-11-29), on the topics the user listed (趨勢與背離, 廣度策略 55/40 and its heatmap, 集中度,
 類股, 領導地圖, AI 硬體多空結構, and (added 2026-11-29 as slides 3-6) one breadth page per index — S&P 500, tech, semis with ^SOX, AI hardware — showing only %>40-week MA and its 13-week average, drawn by a one-off script from `breadth_long_weekly*.csv`, 多空排列差 daily/weekly, 時間序列, 預警, 背離定義, 成分股名單). HTML: a Slides
 artifact, https://claude.ai/artifact/2YQ932Wf3n9qpvuSWuwGVZ (its own export also gives an editable .pptx).
 PPT: `analysis/reports/briefing_2026-11-27.pptx`, one full-slide picture per slide plus speaker notes
@@ -587,6 +587,12 @@ Later the same day: the 「近 1 年」 slide's chart was switched to the 「全
 cost, disposition effect, loss aversion, forced selling vs capitulation, FOMO) why a breadth reversal
 from high levels amplifies bad news and one from low levels amplifies good news — framed as an
 explanation, with the 18-week narrow-high statistic beside it so it is not read as a rule.
+Then (user): the 「趨勢與背離」 slide title lost 「近 1 年」 (chart is full range), and slide 11 (id 00ab0b14, a blank
+page the user added before the strategy slides) explains why 55% entry / 40% exit: majority back above the 40-week
+cost line (+5-point buffer above 50), exit when 60% have broken it, the 15-point band as hysteresis. Evidence from
+`xo_grid` and a scratch run of `ma_cross.backtest`: trend-following pairs (entry > exit) average -8.4 points a year vs
+buy-and-hold, mean-reversion pairs -18.1; 50/50 instead of 55/40 raises ≤8-week round trips from 5 to 37 across the
+four rebuilt indices. Deck is now 26 slides.
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
