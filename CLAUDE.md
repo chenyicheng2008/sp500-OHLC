@@ -575,8 +575,9 @@ at a 760 px page width so their own labels scale up; slide 2 retitled 「近 1 �
 report's own chart with its range control set to 「1 年」 — Slides embeds cannot be clicked, so the slide
 links to the report artifact for the draggable range; new slide 3 「指數與廣度背離：定義與現象解析」 (near-high
 weeks with <60% above the 40-week MA: 18 since 2015, 6% followed by a ≥10% fall in 26 weeks vs 19% for
-broad highs); S&P breadth page adds the tech / semis distortion (9.7 + 5.9 of +14.6 points to the 10-09
-high; ex-tech -3.0% vs -7.1% from the high); tech page 「背離明顯，AI 相關股領先」 (AI-hardware 20 names
+broad highs); S&P breadth page adds the tech / semis distortion (9.7 of +14.6 points to the 10-09 high came from tech, 5.9 of those from semis, which are a subset of tech —
+never add the two;
+ ex-tech -3.0% vs -7.1% from the high); tech page 「背離明顯，AI 相關股領先」 (AI-hardware 20 names
 gave 33 of 47 points from the 2025-07 breadth peak to the 10-02 high); new slide 「2025 年以來領漲個股解析」.
 The one-off numbers came from a scratch script on the 11-27 data, not from the pipeline. Slide 3
 「局部放大」 (asked 2026-12-01) is the same report chart narrowed with its own range control (「1 年」 then
