@@ -1,13 +1,13 @@
 ﻿Ticker,Short Name,Market Cap,Sector,Industry,PE Ratio,Dividend Yield,Forward P/E Ratio,50日均差%,200日均差%,CurrentY成長,NextY成長,CurrentQ成長,NextQ成長
-TSM,N/A,0,,,0,0,0,0,0,0,0,0,0
-ASML,N/A,0,,,0,0,0,0,0,0,0,0,0
-MRVL,N/A,0,,,0,0,0,0,0,0,0,0,0
-ALAB,N/A,0,,,0,0,0,0,0,0,0,0,0
-ARM,N/A,0,,,0,0,0,0,0,0,0,0,0
-CRDO,N/A,0,,,0,0,0,0,0,0,0,0,0
-GFS,N/A,0,,,0,0,0,0,0,0,0,0,0
-ENTG,N/A,0,,,0,0,0,0,0,0,0,0,0
-MTSI,N/A,0,,,0,0,0,0,0,0,0,0,0
-LSCC,N/A,0,,,0,0,0,0,0,0,0,0,0
-TSEM,N/A,0,,,0,0,0,0,0,0,0,0,0
-SITM,N/A,0,,,0,0,0,0,0,0,0,0,0
+TSM,Taiwan Semiconductor Manufactur,1950373117952,technology,semiconductors,24.371353,0.07555112,16.060019,-0.08808598,-0.06799156,0.6436,0.3377,0.6446,0.4946
+ASML,ASML Holding N.V. - New York Re,527336243200,technology,semiconductor-equipment-materials,33.666832,0.0057188612,21.373672,-0.13413037,-0.14401877,0.6743,0.3773,1.0965,0.8095
+MRVL,"Marvell Technology, Inc.",145301438464,technology,semiconductors,53.10855,0.0015592516,21.83468,-0.21921626,-0.1537712,0.5252,0.9971,0.44869998,1.1268001
+ALAB,"Astera Labs, Inc.",38015102976,technology,semiconductors,85.96838,0.0,30.052395,-0.20296624,-0.16612953,1.381,0.65199995,1.837,1.7358
+ARM,Arm Holdings plc,192204111872,technology,semiconductors,206.47127,0.0,58.04065,-0.20202886,-0.23923992,0.2814,0.3646,0.3105,0.2242
+CRDO,Credo Technology Group Holding ,21341941760,technology,semiconductors,35.707546,0.0,11.441245,-0.28903365,-0.37163967,0.83,0.56740004,0.9157,0.8632
+GFS,GlobalFoundries Inc.,22922293248,technology,semiconductors,117.48571,0.0060256086,15.866585,-0.06139723,-0.24769835,0.1558,0.3037,0.0744,0.259
+ENTG,"Entegris, Inc.",26095183872,technology,semiconductor-equipment-materials,66.45136,0.0026029805,30.081095,0.15456325,0.21572277,0.592,0.29680002,0.9535,0.406
+MTSI,MACOM Technology Solutions Hold,19031797760,technology,semiconductors,57.505802,0.0,21.507347,-0.034492593,-0.1241373,0.75,0.1759,1.2067,1.1628
+LSCC,Lattice Semiconductor Corporati,20476233728,technology,semiconductors,464.41934,0.0,32.802986,0.2739806,0.21823163,1.3933,0.7465,1.6336,1.3249
+TSEM,Tower Semiconductor Ltd.,16473682944,technology,semiconductors,46.66238,0.0,20.719528,-0.19554044,-0.29548803,0.77599996,0.72220004,0.7721,1.1949
+SITM,SiTime Corporation,14274098176,technology,semiconductors,472.5,0.0,26.04273,-0.06993111,-0.14374585,2.9748,0.4264,2.1193,1.9197999
