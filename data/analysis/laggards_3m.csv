@@ -1,16 +1,16 @@
 ﻿Ticker,ret_3m,ret_12m,Short Name,Sector,Industry,Market Cap
-SNDK,-54.13033528781932,234.18900534107303,Sandisk Corporation,technology,computer-hardware,102254829568
-COIN,-44.763977057633,-60.78423852383238,"Coinbase Global, Inc.",financial-services,financial-data-stock-exchanges,27511568384
-LITE,-39.794046049795874,78.64927741506173,Lumentum Holdings Inc.,technology,communication-equipment,49943805952
-NOW,-38.72559163506183,-43.517044100164505,"ServiceNow, Inc.",technology,software-application,94118313984
-ALB,-38.70654993242732,-34.28779888437054,Albemarle Corporation,basic-materials,specialty-chemicals,9729911808
-FICO,-38.35566055724529,-60.651989141517525,Fair Isaac Corporation,technology,software-application,15120378880
-SMCI,-36.212442421399636,-27.566252329138052,"Super Micro Computer, Inc.",technology,computer-hardware,15676428288
-CTVA,-35.91497526335117,-18.037062404247916,"Corteva, Inc.",basic-materials,agricultural-inputs,5418662912
-AXON,-35.318414107205164,-31.267700132918065,"Axon Enterprise, Inc.",industrials,aerospace-defense,29841831936
-LRCX,-34.2298459580453,28.267965573668285,Lam Research Corporation,technology,semiconductor-equipment-materials,247435788288
-HOOD,-33.870814642614434,-45.93603805889631,"Robinhood Markets, Inc.",financial-services,capital-markets,62413045760
-INTC,-33.86213903465276,60.8258586099766,Intel Corporation,technology,semiconductors,314648002560
-FCX,-32.90270223997487,21.428767169335906,"Freeport-McMoRan, Inc.",basic-materials,copper,72765603840
-TER,-32.2981869795302,32.1383362986549,"Teradyne, Inc.",technology,semiconductor-equipment-materials,36939116544
-STX,-31.91025761749955,108.20919097295425,Seagate Technology Holdings PLC,technology,computer-hardware,129378344960
+SNDK,-52.89195444392062,321.6894598649427,Sandisk Corporation,technology,computer-hardware,116631740416
+COIN,-50.541594455863105,-67.02296863110067,"Coinbase Global, Inc.",financial-services,financial-data-stock-exchanges,24178196480
+HOOD,-43.444437627216445,-48.3238567240348,"Robinhood Markets, Inc.",financial-services,capital-markets,62187925504
+NOW,-40.209541010292604,-49.297635877005256,"ServiceNow, Inc.",technology,software-application,87662469120
+NVDA,-39.57829918899092,-22.398271257992153,NVIDIA Corporation,technology,semiconductors,3351845011456
+INTC,-38.92484712143271,33.706582645689664,Intel Corporation,technology,semiconductors,310980640768
+ORCL,-38.354531706988645,-52.426327312041224,Oracle Corporation,technology,software-infrastructure,304038871040
+SMCI,-38.03990757236193,-27.167457053508826,"Super Micro Computer, Inc.",technology,computer-hardware,16170848256
+CTVA,-37.638936972921755,-15.531876985591486,"Corteva, Inc.",basic-materials,agricultural-inputs,5452028928
+FIS,-36.273752097730814,-58.272548481009004,Fidelity National Information S,technology,information-technology-services,13603259392
+STX,-35.99809946575165,111.20398555497405,Seagate Technology Holdings PLC,technology,computer-hardware,124679225344
+LRCX,-35.95884123204978,23.56659637788905,Lam Research Corporation,technology,semiconductor-equipment-materials,245462089728
+LITE,-34.42647225657102,90.72875244672946,Lumentum Holdings Inc.,technology,communication-equipment,52404088832
+TER,-33.96922714273642,20.99033481974768,"Teradyne, Inc.",technology,semiconductor-equipment-materials,36782993408
+ALB,-32.653186670842985,-32.222432834572516,Albemarle Corporation,basic-materials,specialty-chemicals,10002514944

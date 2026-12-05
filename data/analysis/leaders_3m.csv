@@ -1,16 +1,16 @@
 ﻿Ticker,ret_3m,ret_12m,Short Name,Sector,Industry,Market Cap
-MRNA,73.72097008237833,874.8100792506781,"Moderna, Inc.",healthcare,biotechnology,98646589440
-EPAM,39.23448613182905,-11.17007126000632,"EPAM Systems, Inc.",technology,information-technology-services,8370888192
-APP,31.03249282045755,-30.26587354375718,Applovin Corporation,communication-services,advertising-agencies,135477600256
-BBY,29.542291498358118,33.64071103320823,"Best Buy Co., Inc.",consumer-cyclical,specialty-retail,21549520896
-IDXX,27.403040673256072,-6.18022519449728,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,55877976064
-SWKS,27.025817091505488,32.98383432495457,"Skyworks Solutions, Inc.",technology,semiconductors,19990827008
-ACN,26.613661949717525,-1.0639336199768423,Accenture plc,technology,information-technology-services,140802277376
-PTC,26.184665044901934,13.294129289774915,PTC Inc.,technology,software-application,21425729536
-WMT,23.99160424693978,20.187713306970025,Walmart Inc.,consumer-defensive,discount-stores,1031624982528
-ALLE,23.548419773395366,16.69502704196333,Allegion plc,industrials,security-protection-services,16116356096
-MAR,23.38271227487001,39.23574673988837,Marriott International,consumer-cyclical,lodging,108396478464
-VTRS,23.346394547069195,95.90742185022822,Viatris Inc.,healthcare,drug-manufacturers-specialty-generic,23204245504
-MCK,21.73952471834786,22.311472129311994,McKesson Corporation,healthcare,medical-distribution,124305260544
-REGN,21.4631863369106,24.181889559057645,"Regeneron Pharmaceuticals, Inc.",healthcare,biotechnology,100303036416
-LUV,21.27652357629122,35.025818918827035,Southwest Airlines Company,industrials,airlines,22771404800
+MRNA,74.05701891177736,906.115938314013,"Moderna, Inc.",healthcare,biotechnology,102506676224
+EPAM,41.42173870275654,-17.23999786376953,"EPAM Systems, Inc.",technology,information-technology-services,8445382656
+PANW,40.01379453830054,140.9802063652073,"Palo Alto Networks, Inc.",technology,software-infrastructure,383086788608
+PTC,39.341933092235394,10.78536697831749,PTC Inc.,technology,software-application,21423548416
+ACN,38.54366453568876,-3.2364365057766964,Accenture plc,technology,information-technology-services,151600955392
+BIIB,36.548478940653254,66.82711399442427,Biogen Inc.,healthcare,drug-manufacturers-general,44573712384
+IDXX,34.67443926843543,-0.6763700624123681,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,56806473728
+MTD,27.199948822044995,19.25527139010239,"Mettler-Toledo International, I",healthcare,diagnostics-research,34035863552
+CRL,25.99306420602252,96.8321838081334,Charles River Laboratories Inte,healthcare,diagnostics-research,17417519104
+MAR,25.926810479057693,39.01113475233493,Marriott International,consumer-cyclical,lodging,108932087808
+CRWD,25.43875640657891,103.98726083054717,"CrowdStrike Holdings, Inc.",technology,software-infrastructure,275488768000
+VLTO,25.108576364775015,18.42585659592604,Veralto Corp,industrials,pollution-treatment-controls,29257256960
+RCL,25.034401573529763,26.506644153667146,Royal Caribbean Cruises Ltd.,consumer-cyclical,travel-services,88163762176
+CBOE,24.72737622532033,47.656974565745315,"Cboe Global Markets, Inc.",financial-services,financial-data-stock-exchanges,38732599296
+TSN,24.56312655083137,15.745152489356151,"Tyson Foods, Inc.",consumer-defensive,farm-products,21884557312

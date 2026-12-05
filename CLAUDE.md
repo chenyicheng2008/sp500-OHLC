@@ -143,6 +143,13 @@ badges sit in rows above the plot (first row with room at that x; 9 rows on desk
 ticks on the plot's top edge — the bar tooltip still names every event). The split-day sentence lists dates only
 up to five, else a count plus the latest three. Events in the CSV only start in October 2026, so the first ~30 weeks
 of the window carry no badges — adding them would need sourced rows for 2026-02..10.
+**Filled in 2026-12-05** (user: 「補 2 月到 9 月的事件; 更新」): E42-E61 cover March-September (the big ^GSPC / ^SOX
+days and every FOMC decision: Iran-war oil shock 03-03 / 03-12 / 03-26, rally on war-end hopes 03-31, ceasefire 04-08,
+Fed holds 03-18 / 04-29 (8-4, Powell's last) / 06-17 (Warsh's first) / 07-29 (9-3, three for a hike), first hike since
+2023 on 09-16 to 3.75-4.00%, Broadcom-led chip selloff 06-04/05, Korea-led memory selloff 06-23, chip rebound 07-30,
+Palantir record day 08-04, AI-safety cyber rally 09-14 (cause labelled commentary), Meta MUSE 09-21), E62-E66 the week of
+12-01..12-04. Every listed ticker's move was checked against our closes before writing. February (window starts 03-02)
+needed none. fool.com / finance.yahoo.com rows were written from search results quoting them (WebFetch DNS fails).
 
 ## KD crosses (`kd_signals.py`)
 
@@ -240,6 +247,13 @@ every page label says 多空排列差 — don't reintroduce 淨值.
   (11-27) were not searched — data moves only. **Top-ten share went negative** (-8.4%: the
   ten largest lost cap over 12 months while the index rose 7.7%); 「只貢獻了 -8%」 read wrong,
   so all three places that word `top10_share_of_12m_gain` now branch on its sign.
+- As of 2026-12-04 (refresh 2026-12-05): AI hardware bull 9%, neither 27%, bear 64%, net -54.5 (1y 1st percentile),
+  weekly -50.0; market +20.4. ^SOX 9,362.48 (-6.40% on 12-04, -36.0% from the 06-22 high); its 50-day fell below the
+  200-day on 12-03. Week: 12-01 chips' best December start in ~30 years (E62), 12-02 SWKS -8.4% (E63), 12-03 cyber
+  rally on an NSA warning + Biogen lupus data (E64/E65), 12-04 Nvidia missed its 10-Q deadline (material weakness) and a
+  WSJ report on OpenAI revenue (E66; NVDA -7.8%, ORCL -9.4%). Top ten's 12-month cap change negative again (-23% of the
+  gain). Strategy 55/40: S&P 500 holding, tech / semis / AI hardware in cash. **AES and TECH came back with one bar** in
+  this fetch and were excluded (like EA / EQR / AVB) — no cause looked up; check the next fetch.
 - As of 2026-11-30 (refresh 2026-12-01): AI hardware bull 5%, neither 32%, bear 64%, net -59.1 (lowest of the
   daily year), weekly -54.5; market +17.9. **SNDK resumed daily bars** (priced through 11-30), so all 22 count
   again and the 11-27 net reads -59.1 on 22 names (it was -57.1 on 21 in the 11-27 report). 11-30: ^GSPC +0.65%,
