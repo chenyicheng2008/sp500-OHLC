@@ -643,6 +643,13 @@ studied alone — largest fall (3M -25.1%, worst of all sectors and simulated se
 48 points to the 10-02 high; 14 of the top 30 since 2025), ~13% of S&P 500 cap with NVDA 41% of the list, spans tech and
 industrials, 7 groups to compare. The user's own lines 「背離產生後，指數容易短線大跌」 (divdef) and the timeline's
 「確認背離，指數開始大跌」/「跌破50%時…蘊釀反彈」 are theirs; our statistics do not support them — say so, don't rewrite them.
+**Moved to data date 2026-12-04** (user, 2026-12-05: 「簡報也更新到 12-04 資料日」): same procedure as 11-30 — every chart
+re-captured from the 12-04 report (the zoom window is still 2026-07-03..12-04, so the ①②③ positions held), the study
+rerun, figures replaced in place with `upd1204.py`-style exact-string swaps so the user's in-page layouts and wording
+survive. Changed states worth knowing: AI hardware now the weakest of the four breadth pages (23% vs semis 28%), two
+bulls (TEL held, ANET new), the top ten's 12-month cap change negative (-23%), S&P to-high gain +14.3% (tech 10.2 /
+semis 6.4). The user's own cover now carries a presenter line and no KPIs; their pages aistruct / aiweek / timeline /
+close sit past the safe area by their own placement. PPT: `analysis/reports/briefing_2026-12-04.pptx`.
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
