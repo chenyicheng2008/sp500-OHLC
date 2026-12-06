@@ -653,7 +653,11 @@ close sit past the safe area by their own placement. PPT: `analysis/reports/brie
 **Official dashed lines removed from the deck** (user, 2026-12-06: 「所有虛線官方代表之^GSPC消除, 以突顯漲跌幅」): b40-sp
 (`bchart.py` "sp" entry has no official column), trend and zoom (captured from a scratch copy of the 12-04 report with
 `ma_long.off_cw` / `off_ew` set to None, so ^SPXEW's dashed line went too). b40-sox keeps ^SOX's dashed line. The
-report itself still draws the official lines; carry this into the capture scripts on the next deck refresh.
+report followed the same day (user: 「報告也移除官方虛線」): `drawMaPanel()` takes `hideOff`, set on the S&P 500 panel
+(`ma`) only, so ^GSPC / ^SPXEW are no longer drawn there; their period change stays in the caption as text, which now
+says the official lines are left off so the moves read clearly. ^SOX on the semis panel is still drawn (^SP500-45 has
+too few bars to draw). The strategy tables' ^GSPC columns are unchanged — they are not lines. With the report clean,
+the deck's trend / zoom captures no longer need the scratch variant.
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 

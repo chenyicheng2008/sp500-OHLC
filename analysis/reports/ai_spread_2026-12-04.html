@@ -3696,8 +3696,8 @@ window.MCC = (function () {
       dates: ML.dates, key: id + "-w", unit: "週",
       presets: { list: [{ label: "1 年", len: 52 }, { label: "3 年", len: 156 }, { label: "5 年", len: 260 }, { label: "全部", len: Infinity }], min: 13 },
       top: [{ k: "cw", name: cfg.pre + "市值加權（重建）", color: cI, values: ML.cw }, { k: "ew", name: cfg.pre + "等權重（重建）", color: cE, values: ML.ew }]
-        .concat(ML.off_cw ? [{ k: "off_cw", name: cfg.offCW, color: cI, values: ML.off_cw, dash: true }] : [])
-        .concat(ML.off_ew ? [{ k: "off_ew", name: cfg.offEW, color: cE, values: ML.off_ew, dash: true }] : []),
+        .concat(ML.off_cw && !cfg.hideOff ? [{ k: "off_cw", name: cfg.offCW, color: cI, values: ML.off_cw, dash: true }] : [])
+        .concat(ML.off_ew && !cfg.hideOff ? [{ k: "off_ew", name: cfg.offEW, color: cE, values: ML.off_ew, dash: true }] : []),
       bot: [{ name: "% > 40 週均線", color: s1, values: ML.p40 }, { name: "% > 10 週均線", color: s2, values: ML.p10 }, { name: "% > 4 週均線", color: s3, values: ML.p4, thin: true }]
         .concat(ML.p40s && ML.xo && ML.xo.cw && ML.xo.cw.smooth > 1 ? [{ name: "% > 40 週均線的 " + ML.xo.cw.smooth + " 週平均（廣度策略訊號）", color: css("--ink"), values: ML.p40s, dash: true }] : [])
     } : ML ? {
@@ -3742,7 +3742,7 @@ window.MCC = (function () {
         "同期重建" + (/^[A-Za-z]/.test(cfg.pre) ? " " : "") + cfg.pre + "指數：市值加權 " + chg(ML.cw) + "、等權重 " + chg(ML.ew) +
         (ML.off_cw ? "；" + cfg.offCW + " " + chg(ML.off_cw) + (ML.off_ew ? "、" + cfg.offEW + " " + chg(ML.off_ew) : "") : "") + "。" +
         "成分股與指數都用今天的成分名單回推，早年的強勢與漲幅都偏高（存活者偏差）" +
-        (ML.off_cw ? (cfg.offProxy ? "，重建線與官方虛線拉開的距離有一部分來自這個偏差。" : "，重建線與官方虛線拉開的距離就是這個偏差。") : cfg.offShort ? "；官方 " + cfg.offSyms + " 目前只抓到 " + cfg.offShort.bars +
+        (ML.off_cw && cfg.hideOff ? "，重建線比官方指數多出的漲幅大致就是這個偏差；為了讓漲跌幅看得清楚，官方指數不畫在圖上，只列出同期漲幅。" : ML.off_cw ? (cfg.offProxy ? "，重建線與官方虛線拉開的距離有一部分來自這個偏差。" : "，重建線與官方虛線拉開的距離就是這個偏差。") : cfg.offShort ? "；官方 " + cfg.offSyms + " 目前只抓到 " + cfg.offShort.bars +
           " 筆（資料來源沒有給出歷史），不足以畫出比較線，抓到完整歷史後會以虛線並列。" : cfg.offSyms ? "；官方 " + cfg.offSyms + " 由每日抓取程式加抓，資料進來後會以虛線並列，直接看出偏差有多大。" : "。") + (cfg.note || "") +
         (ML.partial ? "最後一週尚未收完（資料到 " + D.asof + "）。" : "");
     } else {
@@ -4059,7 +4059,7 @@ window.MCC = (function () {
     else document.getElementById("f-mcc").style.display = "none";
     var s1 = css("--s1"), s2 = css("--s2"), s3 = css("--s3");
 
-    drawMaPanel({ id: "ma", ML: D.ma_long, pre: "", offCW: "S&P 500 官方 ^GSPC", offEW: "S&P 500 等權重官方 ^SPXEW", offSyms: "^GSPC／^SPXEW" });
+    drawMaPanel({ id: "ma", ML: D.ma_long, pre: "", hideOff: true, offCW: "S&P 500 官方 ^GSPC", offEW: "S&P 500 等權重官方 ^SPXEW", offSyms: "^GSPC／^SPXEW" });
     if (D.ma_long_tech) drawMaPanel({ id: "mt", ML: D.ma_long_tech, pre: "科技類股", offCW: "S&P 500 資訊科技官方 ^SP500-45", offProxy: true,
       offShort: D.backtest && D.backtest.official && D.backtest.official.tech ? D.backtest.official.tech.short : null,
       offSyms: "^SP500-45",
