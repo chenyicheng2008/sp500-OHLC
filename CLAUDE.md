@@ -650,6 +650,10 @@ survive. Changed states worth knowing: AI hardware now the weakest of the four b
 bulls (TEL held, ANET new), the top ten's 12-month cap change negative (-23%), S&P to-high gain +14.3% (tech 10.2 /
 semis 6.4). The user's own cover now carries a presenter line and no KPIs; their pages aistruct / aiweek / timeline /
 close sit past the safe area by their own placement. PPT: `analysis/reports/briefing_2026-12-04.pptx`.
+**Official dashed lines removed from the deck** (user, 2026-12-06: 「所有虛線官方代表之^GSPC消除, 以突顯漲跌幅」): b40-sp
+(`bchart.py` "sp" entry has no official column), trend and zoom (captured from a scratch copy of the 12-04 report with
+`ma_long.off_cw` / `off_ew` set to None, so ^SPXEW's dashed line went too). b40-sox keeps ^SOX's dashed line. The
+report itself still draws the official lines; carry this into the capture scripts on the next deck refresh.
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
