@@ -770,6 +770,18 @@ net (2015-08 → 2026-11, 587 weeks): **no — it confirms, it doesn't warn.**
   The first draft put 「明顯較高」 after the *lower* group's figures — read the sentence
   order, not just the condition.
 
+## Breadth explainer (section 01 of every page, asked 2026-12-06: 「廣度是什麼概念? 如何運用」 then 「本段加到所有報告最前面」)
+
+`analysis/breadth_intro.js` (`BI.render(host, facts)`), inlined through `__BI_JS__` by `build_report.py` and
+`sox_review.py` — one implementation, never copied. Section `intro` (「廣度是什麼？如何運用」) sits first in the S&P
+report, the spread page (`SPREAD_SECTIONS` includes it) and the ^SOX page. The concept text and the six-method table are
+fixed; every example is built from the page's own payload (`renderIntro()` in each page): the index's highest week in the
+last 52 vs %>40-week MA there and its best in the 52 weeks before (`hiFacts`), cap vs equal weight distance from the
+high (`distFacts`, S&P only), current %>40-week per group with percentiles, the low-spread bucket vs all weeks (S&P:
+`backtest.by_index.tech.buckets[0]`; ^SOX: `spread.test.low/all`), rank correlations past vs forward (確認／預警 chosen
+from the gap ≥ 0.3), strategy drawdown / CAGR rows and `xo_grid.beats_bh`. Every state word (集中／分散, 明顯較高／略高,
+相差不大, 少賺 only when ≥ 1 point less for every row) is picked from those numbers.
+
 ## Two files from one template
 
 `build_report.py` writes `sp500_internals_<asof>.html` (view `full`) and, when the payload has

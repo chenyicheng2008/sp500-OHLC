@@ -423,7 +423,8 @@ def main() -> None:
     css = tpl[tpl.index("<style>") + len("<style>"): tpl.index("</style>")]
     mcc_js = (REPO / "analysis" / "mcclellan_view.js").read_text(encoding="utf-8")
     xo_js = (REPO / "analysis" / "ma_cross_view.js").read_text(encoding="utf-8")
-    page = (PAGE.replace("__CSS__", css).replace("__MCC_JS__", mcc_js).replace("__XO_JS__", xo_js)
+    bi_js = (REPO / "analysis" / "breadth_intro.js").read_text(encoding="utf-8")
+    page = (PAGE.replace("__CSS__", css).replace("__MCC_JS__", mcc_js).replace("__XO_JS__", xo_js).replace("__BI_JS__", bi_js)
             .replace("__DATA__", json.dumps(payload, ensure_ascii=False, separators=(",", ":"))))
     out = Path(args.out_dir) / f"sox_review_{payload['asof']}.html"
     out.write_text(page, encoding="utf-8")
@@ -456,6 +457,12 @@ td.l{text-align:left; white-space:normal; min-width:220px}
 </div></header>
 
 <div class="wrap">
+<section id="intro">
+  <div class="sec-head"><span class="sec-no"></span><h2>廣度是什麼？如何運用</h2></div>
+  <p class="sec-sub">指數告訴你漲跌多少，廣度告訴你多少股票跟著漲跌。下面的例子都是本頁資料日的讀數。</p>
+  <div class="bi" id="bi-body"></div>
+</section>
+
 <section id="long">
   <div class="sec-head"><span class="sec-no"></span><h2>長期走勢與回檔</h2></div>
   <p class="sec-sub" id="long-sub">—</p>
@@ -561,6 +568,7 @@ td.l{text-align:left; white-space:normal; min-width:220px}
 <div id="tip"></div>
 <script>__MCC_JS__</script>
 <script>__XO_JS__</script>
+<script>__BI_JS__</script>
 <script>
 (function () {
   "use strict";
@@ -610,7 +618,26 @@ td.l{text-align:left; white-space:normal; min-width:220px}
   var ordinal = function (k) { return k === 1 ? "最深" : "第 " + k + " 深"; };
 
   /* ---------------- static text ---------------- */
+  // 「廣度是什麼」: fixed concept text from breadth_intro.js, examples from this payload
+  function renderIntro() {
+    if (!window.BI || !D.breadth) return;
+    var B = D.breadth, W = B.w, X = D.xo, T = D.spread && D.spread.test, sc = "S&P 500 半導體成分股（" + B.n + " 檔）";
+    BI.render(document.getElementById("bi-body"), {
+      asof: B.asof, idx: D.symbol, scope: sc,
+      hi: W ? BI.hiFacts(W.dates, W.sox, W.p40) : null,
+      dist: null,
+      now: [{ name: sc, p: B.p40_now, pct: B.p40_pctile }],
+      vol: T ? { src: "本頁「成分股多空排列差」的檢驗", label: "多空排列差在 +" + T.thr + " 以下", h: T.h, big: T.big,
+        pLow: T.low.p_big, pAll: T.all.p_big, rLow: T.low.med_fwd, rAll: T.all.med_fwd } : null,
+      conf: T ? { src: D.symbol + " 成分股的多空排列差", h: T.h, past: T.corr_past, fwd: T.corr_fwd_mdd } : null,
+      strat: X ? { scope: sc, enter: X.enter, exit: X.exit, rows: [{ name: D.symbol, sm: X.strat_mdd, bm: X.bh_mdd, sc: X.strat_cagr, bc: X.bh_cagr }] } : null,
+      grid: null,
+      sample: "這裡的廣度只有 " + B.n + " 檔，一檔就占約 " + (100 / B.n).toFixed(0) + " 個百分點，跳動比全市場大得多；成分股用今天的名單回推，早年讀數偏高（存活者偏差）。比較時要和全市場一起看。"
+    });
+  }
+
   function renderStatic() {
+    renderIntro();
     var E = D.episodes, cur = E.length && E[E.length - 1].ongoing ? E[E.length - 1] : null;
     $("m-sym").textContent = D.symbol;
     $("m-asof").textContent = D.asof; $("m-gen").textContent = D.generated; $("m-start").textContent = D.start;

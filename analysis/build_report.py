@@ -18,6 +18,7 @@ PLACEHOLDER = "__REPORT_DATA__"
 VIEW = "__REPORT_VIEW__"
 MCC_JS = "__MCC_JS__"
 XO_JS = "__XO_JS__"
+BI_JS = "__BI_JS__"
 # One template, two files: the full report and a page with only the bull-bear spread sections.
 OUTPUTS = [("full", "sp500_internals_{asof}.html"), ("spread", "ai_spread_{asof}.html")]
 
@@ -42,6 +43,7 @@ def main() -> None:
     # the McClellan panel's code is shared with the ^SOX review page, so it lives in its own file
     mcc_js = (REPO / "analysis" / "mcclellan_view.js").read_text(encoding="utf-8")
     xo_js = (REPO / "analysis" / "ma_cross_view.js").read_text(encoding="utf-8")
+    bi_js = (REPO / "analysis" / "breadth_intro.js").read_text(encoding="utf-8")
     asof = payload["asof"]
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -51,7 +53,7 @@ def main() -> None:
         if view == "spread" and "trend" not in payload:
             continue                                  # no regime data, no spread page
         out = out_dir / name.format(asof=asof)
-        out.write_text(tpl.replace(VIEW, view).replace(MCC_JS, mcc_js).replace(XO_JS, xo_js).replace(PLACEHOLDER, raw), encoding="utf-8")
+        out.write_text(tpl.replace(VIEW, view).replace(MCC_JS, mcc_js).replace(XO_JS, xo_js).replace(BI_JS, bi_js).replace(PLACEHOLDER, raw), encoding="utf-8")
         print(f"wrote {out} ({out.stat().st_size:,} bytes)")
     print(f"  data as of {asof} · generated {payload.get('generated', 'n/a')}")
 

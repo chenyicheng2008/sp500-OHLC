@@ -325,6 +325,12 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
   <ol id="toc-list"></ol>
 </div>
 
+<section id="intro" data-toc="廣度概念" data-q="廣度是什麼、和指數有什麼不同，以及怎麼用它判斷漲勢品質、位置與風險。">
+  <div class="sec-head"><span class="sec-no">01</span><h2>廣度是什麼？如何運用</h2></div>
+  <p class="sec-sub">指數告訴你漲跌多少，廣度告訴你多少股票跟著漲跌。下面的例子都是本報告資料日的讀數。</p>
+  <div class="bi" id="bi-body"></div>
+</section>
+
 <section id="breadth" data-toc="廣度總覽" data-q="十個廣度訊號的當前讀數與狀態：多少股票站上均線、新高對新低、騰落線往哪走。">
   <div class="sec-head"><span class="sec-no">01</span><h2>廣度總覽</h2></div>
   <p class="sec-sub">十個獨立的廣度訊號。每一個都由成分股資料直接算出，右欄是當前讀數，不是評分或加權後的綜合指標。</p>
@@ -667,6 +673,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
 <script>window.__SPX__=__REPORT_DATA__;window.__VIEW__="__REPORT_VIEW__";</script>
 <script>__MCC_JS__</script>
 <script>__XO_JS__</script>
+<script>__BI_JS__</script>
 <script>
 (function () {
   "use strict";
@@ -2863,7 +2870,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
    * (build_report.py writes ai_spread_<asof>.html with view "spread"). Same data, same code,
    * so the two files can never disagree. */
   var VIEW = window.__VIEW__ === "spread" ? "spread" : "full";
-  var SPREAD_SECTIONS = ["ai", "bt", "members", "method"];
+  var SPREAD_SECTIONS = ["intro", "ai", "bt", "members", "method"];
   function applyView() {
     if (VIEW !== "spread" || !D.trend) return;
     var T = D.trend, U = T.universe.kind !== "sector" ? T.universe.label : secName(T.universe.label) + "類股";
@@ -2890,7 +2897,34 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
       "（與完整報告同一份資料與範本）。";
   }
 
+  // 「廣度是什麼」: fixed concept text from breadth_intro.js, examples from this payload
+  function renderIntro() {
+    if (!window.BI || !D.ma_long) return;
+    var ML = D.ma_long, lastOf = BI.lastOf, BT = D.backtest || {}, U = D.trend && D.trend.universe ? D.trend.universe.label : "AI 硬體股";
+    var now = [["S&P 500", ML], ["科技類股", D.ma_long_tech], ["半導體", D.ma_long_semi], [U, D.ma_long_aihw]]
+      .filter(function (g) { return g[1]; }).map(function (g) { return { name: g[0], p: lastOf(g[1].p40), pct: g[1].pctile ? g[1].pctile.p40 : null }; });
+    var T = BT.by_index && BT.by_index.tech, low = T ? T.buckets[0] : null;
+    var xr = function (nm, M) { return M && M.xo && M.xo.cw ? { name: nm, sm: M.xo.cw.strat_mdd, bm: M.xo.cw.bh_mdd, sc: M.xo.cw.strat_cagr, bc: M.xo.cw.bh_cagr } : null; };
+    var rows = [xr("S&P 500（重建）", ML), xr("半導體（重建）", D.ma_long_semi)].filter(Boolean);
+    var S = D.ma_long_semi, H = D.ma_long_aihw;
+    BI.render(document.getElementById("bi-body"), {
+      asof: D.asof, idx: "重建的 S&P 500 市值加權指數", scope: "S&P 500 成分股",
+      hi: BI.hiFacts(ML.dates, ML.cw, ML.p40),
+      dist: ML.daily ? BI.distFacts(ML.daily.cw, ML.daily.ew) : null,
+      now: now,
+      vol: low ? { src: "預警檢驗以" + (/^[A-Za-z]/.test(U) ? " " : "") + U + "的多空排列差對照重建科技類股指數", label: "多空排列差在 " + low.hi + " 以下", h: BT.horizon, big: BT.big_drop,
+        pLow: low.p_big, pAll: T.base_p_big, rLow: low.med_fwd_ret, rAll: T.base_med_fwd_ret } : null,
+      conf: T ? { src: "以重建科技類股指數為例，" + U + "的多空排列差", h: BT.horizon, past: T.corr_past, fwd: T.corr_fwd_mdd } : null,
+      strat: rows.length && ML.xo && ML.xo.cw ? { scope: "各指數成分股", enter: ML.xo.cw.enter, exit: ML.xo.cw.exit, rows: rows } : null,
+      grid: D.xo_grid ? { n: D.xo_grid.n_pairs, beats: D.xo_grid.beats_bh } : null,
+      sample: (S ? "半導體只有 " + S.n + " 檔，一檔就占約 " + (100 / S.n).toFixed(0) + " 個百分點；" : "") +
+        (H ? U + " " + H.n + " 檔是自選名單，用今天的名單回推，早年讀數偏高（存活者偏差）。" : "") +
+        "小族群的廣度跳動很大，比較時要和全市場一起看。"
+    });
+  }
+
   function renderStatic() {
+    renderIntro();
     renderEventsStatic();
     renderKDStatic();
     renderTrendStatic();
