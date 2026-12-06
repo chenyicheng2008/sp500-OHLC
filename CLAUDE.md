@@ -658,6 +658,9 @@ report followed the same day (user: 「報告也移除官方虛線」): `drawMaP
 says the official lines are left off so the moves read clearly. ^SOX on the semis panel is still drawn (^SP500-45 has
 too few bars to draw). The strategy tables' ^GSPC columns are unchanged — they are not lines. With the report clean,
 the deck's trend / zoom captures no longer need the scratch variant.
+**Slide 2 `concept`** (user, 2026-12-06: 「簡報也加一頁廣度概念」): 「廣度看的不是指數漲多少，而是多少股票跟著漲」 —
+three cards (是什麼 / 怎麼用 / 要注意) and a one-line takeaway, figures typed from the 12-04 report's section 01
+(`#intro`), footer links there. Deck is now 28 slides.
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
