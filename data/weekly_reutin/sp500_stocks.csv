@@ -60,7 +60,7 @@ BG,Bunge Limited,17486874624,consumer-defensive,farm-products,15.637457,0.030875
 BIIB,Biogen Inc.,44573712384,healthcare,drug-manufacturers-general,130.5368,0.0,18.567541,0.22614126,0.4337498,-0.17969999,0.2992,0.387,0.0015
 BKNG,Booking Holdings Inc. Common St,111927033856,consumer-cyclical,travel-services,16.32321,0.011195241,12.287751,-0.0395636,-0.12898764,0.1415,0.1762,0.087299995,0.1742
 BKR,Baker Hughes Company,48571465728,energy,oil-gas-equipment-services,16.80756,0.018619712,17.544237,-0.064224325,-0.17325549,-0.0306,0.121800005,-0.1289,-0.061300002
-BLDR,"Builders FirstSource, Inc.",6361685504,industrials,building-products-equipment,164.22221,0.0,24.991018,0.01382172,-0.19091503,-0.4708,-0.35119998,-0.4614,-0.5568
+BLDR,"Builders FirstSource, Inc.",6361685504,industrials,building-products-equipment,159.78378,0.0,24.991018,0.01382172,-0.19091503,-0.4708,-0.35119998,-0.4614,-0.5568
 BLK,"BlackRock, Inc.",176768483328,financial-services,asset-management,26.063297,0.019337684,17.624374,0.0068689133,0.06733728,0.1993,0.1262,0.17899999,0.19549999
 BMY,Bristol-Myers Squibb Company,132620288000,healthcare,drug-manufacturers-general,14.385808,0.03991763,9.700159,0.05764556,0.07239753,0.049000002,0.0368,0.1907,-0.0373
 BNY,The Bank of New York Mellon Cor,98337382400,financial-services,banks-diversified,16.183832,0.015001013,13.99917,-0.004376513,0.023621978,0.2566,0.1043,0.1284,0.0836
@@ -103,7 +103,7 @@ CNP,"CenterPoint Energy, Inc (Holdin",27761399808,utilities,utilities-regulated-
 COF,Capital One Financial Corporati,106525507584,financial-services,credit-services,11.061212,0.017831272,7.416972,-0.09307865,-0.103924155,0.109,0.0979,0.2612,0.2934
 COHR,Coherent Corp.,48117002240,technology,scientific-technical-instruments,50.579712,0.0,15.509742,-0.0035281964,-0.17732517,0.84900004,0.5185,0.8628,0.9541
 COIN,"Coinbase Global, Inc.",24178196480,financial-services,financial-data-stock-exchanges,0.0,0.0,36.07148,-0.3851416,-0.46238664,-1.0579,10.6328,0.96830004,1.1949
-COO,"The Cooper Companies, Inc.",11610883072,healthcare,medical-instruments-supplies,19.824677,0.0,12.371844,0.027911535,-0.08146537,-0.0150999995,0.1038,-0.070700005,-0.0674
+COO,"The Cooper Companies, Inc.",11610883072,healthcare,medical-instruments-supplies,19.824677,0.0,12.380625,0.027911535,-0.08146537,-0.0150999995,0.1038,-0.070700005,-0.0674
 COP,ConocoPhillips,162370076672,energy,oil-gas-e-p,14.471023,0.024434587,11.948597,-0.007262051,0.09552175,0.943,-0.0446,2.5344,0.6486
 COR,"Cencora, Inc.",68310167552,healthcare,medical-distribution,19.989414,0.00681431,16.5062,0.06898258,0.13507523,0.0921,0.1076,0.1168,0.1028
 COST,Costco Wholesale Corporation,489675653120,consumer-defensive,discount-stores,53.22929,0.0050581596,44.099995,0.082187094,0.1238112,0.0999,0.1018,0.09770001,0.1221
