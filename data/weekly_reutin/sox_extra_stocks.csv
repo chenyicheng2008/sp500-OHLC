@@ -1,13 +1,13 @@
 ﻿Ticker,Short Name,Market Cap,Sector,Industry,PE Ratio,Dividend Yield,Forward P/E Ratio,50日均差%,200日均差%,CurrentY成長,NextY成長,CurrentQ成長,NextQ成長
-TSM,Taiwan Semiconductor Manufactur,1767549960192,technology,semiconductors,22.086843,0.07812282,14.554591,-0.1669706,-0.15547934,0.6436,0.3377,0.6446,0.4946
-ASML,ASML Holding N.V. - New York Re,513981513728,technology,semiconductor-equipment-materials,32.81422,0.005667435,20.832386,-0.14769228,-0.16507982,0.6743,0.3773,1.0965,0.8095
-MRVL,"Marvell Technology, Inc.",132035772416,technology,semiconductors,91.693756,0.0015798828,16.954147,-0.27604097,-0.23413403,0.5261,0.99660003,0.44869998,1.1268001
-ALAB,"Astera Labs, Inc.",32616083456,technology,semiconductors,73.758896,0.0,25.784264,-0.3006828,-0.28670138,1.381,0.65199995,1.837,1.7358
-ARM,Arm Holdings plc,164619501568,technology,semiconductors,176.83908,0.0,49.720615,-0.29797196,-0.34961823,0.2787,0.36720002,0.3105,0.2242
-CRDO,Credo Technology Group Holding ,17961844736,technology,semiconductors,29.871067,0.0,9.571147,-0.39199165,-0.4737238,0.83,0.56740004,0.9157,0.8632
-GFS,GlobalFoundries Inc.,20285560832,technology,semiconductors,103.97143,0.006219228,14.041465,-0.16411315,-0.3334863,0.1558,0.3037,0.0744,0.259
-ENTG,"Entegris, Inc.",23337144320,technology,semiconductor-equipment-materials,62.08536,0.0025101977,26.901777,0.02828544,0.084699616,0.592,0.29680002,0.9535,0.406
-MTSI,MACOM Technology Solutions Hold,16892495872,technology,semiconductors,52.503582,0.0,19.089777,-0.13720204,-0.22238241,0.75,0.1759,1.2067,1.1628
-LSCC,Lattice Semiconductor Corporati,19901640704,technology,semiconductors,466.4333,0.0,31.882486,0.22863725,0.17927292,1.3933,0.7465,1.6336,1.3249
-TSEM,Tower Semiconductor Ltd.,14028513280,technology,semiconductors,39.736336,0.0,17.644154,-0.30182445,-0.4004081,0.77599996,0.72220004,0.7721,1.1949
-SITM,SiTime Corporation,11789950976,technology,semiconductors,394.2121,0.0,21.506708,-0.21220808,-0.2995669,2.9742002,0.4269,2.119,1.921
+TSM,N/A,0,,,0,0,0,0,0,0,0,0,0
+ASML,N/A,0,,,0,0,0,0,0,0,0,0,0
+MRVL,N/A,0,,,0,0,0,0,0,0,0,0,0
+ALAB,N/A,0,,,0,0,0,0,0,0,0,0,0
+ARM,N/A,0,,,0,0,0,0,0,0,0,0,0
+CRDO,N/A,0,,,0,0,0,0,0,0,0,0,0
+GFS,N/A,0,,,0,0,0,0,0,0,0,0,0
+ENTG,N/A,0,,,0,0,0,0,0,0,0,0,0
+MTSI,N/A,0,,,0,0,0,0,0,0,0,0,0
+LSCC,N/A,0,,,0,0,0,0,0,0,0,0,0
+TSEM,N/A,0,,,0,0,0,0,0,0,0,0,0
+SITM,N/A,0,,,0,0,0,0,0,0,0,0,0
