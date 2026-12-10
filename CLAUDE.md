@@ -247,6 +247,19 @@ every page label says 多空排列差 — don't reintroduce 淨值.
   (11-27) were not searched — data moves only. **Top-ten share went negative** (-8.4%: the
   ten largest lost cap over 12 months while the index rose 7.7%); 「只貢獻了 -8%」 read wrong,
   so all three places that word `top10_share_of_12m_gain` now branch on its sign.
+- As of 2026-12-09 (refresh 2026-12-10; Wednesday, so the last weekly bar is labelled 12-11 and unfinished): AI hardware
+  bull 5%, neither 27%, bear 68%, net -63.6 (lowest of the daily year); market +14.9. ^SOX 9,228.14 (+3.29% on 12-09,
+  -36.9% from the 06-22 high). Rebuilt S&P -7.6% / equal weight -2.0% from the high; %>40-week: S&P 59%, tech 55%, semis
+  22%, AI hardware 18%. Events E67-E74: 12-07 Tesla-SpaceX merger talks ended (TSLA -10.4%) and chip selloff (NVDA -5.7%,
+  SNDK -11.4%, MU -6.7%); 12-08 Charter on Cox synergies / AT&T's weak broadband outlook (+11.5%), AutoZone fell on a beat
+  (-6.7%), AppLovin +11.4% despite Culper's short report; 12-09 Micron +11.1% as its CHIPS Act buyback restriction
+  expired, and the Fed's 25 bp hike to 4.00-4.25% (12-0, dots imply two 2027 hikes); E74 previews Micron's 12-17
+  earnings. KVUE and WBD are among the 9 one-bar exclusions this fetch. **Two fixes:** the verdict title said
+  「中短線廣度走平」 while the headline said 「內部持續退潮」 — %>50-day fell 73→59 over four chart points with McClellan
+  -8.5, so `deteriorating` was true but the verdict had no branch for it; it now says 「正在轉弱」. And the tech strategy
+  showed a buy dated 2026-12-11, the unfinished week's Friday label: `ma_cross_view.js` now takes `o.asof` (both pages
+  pass it) and marks a signal on an unfinished final week 「暫定」 in the table, with a sentence that it is only confirmed
+  at Friday's close.
 - As of 2026-12-04 (refresh 2026-12-05): AI hardware bull 9%, neither 27%, bear 64%, net -54.5 (1y 1st percentile),
   weekly -50.0; market +20.4. ^SOX 9,362.48 (-6.40% on 12-04, -36.0% from the 06-22 high); its 50-day fell below the
   200-day on 12-03. Week: 12-01 chips' best December start in ~30 years (E62), 12-02 SWKS -8.4% (E63), 12-03 cyber

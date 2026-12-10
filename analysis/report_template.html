@@ -2963,7 +2963,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     var divergent = byName["Breadth vs index divergence"].status === "warning";
     document.getElementById("v-title").textContent =
       longTerm + "，中短線廣度" +
-      (D.latest.pct_above_50dma < 40 && !improving ? "已明顯轉弱" : improving ? "正在回升" : "走平") +
+      (D.latest.pct_above_50dma < 40 && !improving ? "已明顯轉弱" : improving ? "正在回升" : deteriorating ? "正在轉弱" : "走平") +
       (divergent ? "，指數與內部走向相反" : "") + (narrow ? "，而且這波漲勢從頭到尾就很窄" : "");
     document.getElementById("st-n").textContent = D.sector.reduce(function (a, s) { return a + s.n; }, 0);
 
@@ -3274,7 +3274,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     if (!host || !window.XO) return;
     var pre = cfg.pre || "S&P 500", nm = (/^[A-Za-z]/.test(pre) ? " " : "") + pre + (/[A-Za-z0-9]$/.test(pre) ? " " : "");
     var brd = (cfg.pre || "S&P 500") + (/[A-Za-z0-9]$/.test(cfg.pre || "S&P 500") ? " " : "") + "成分股";
-    XO.render(host, XO0.cw, XO0.off_cw, { key: id, breadth: brd, name: "重建" + nm + "市值加權", colA: "重建",
+    XO.render(host, XO0.cw, XO0.off_cw, { key: id, asof: D.asof, breadth: brd, name: "重建" + nm + "市值加權", colA: "重建",
       colO: XO0.off_cw && cfg.offSyms ? cfg.offSyms.split("／")[0] : "官方", rebuilt: true });
   }
 

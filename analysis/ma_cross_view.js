@@ -11,9 +11,13 @@
     if (!a.length) return null; var h = a.length >> 1; return a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2;
   };
   var sg = function (v) { return v === null || v === undefined ? "—" : (v > 0 ? "+" : "") + v.toFixed(1) + "%"; };
+  // the final weekly bar is labelled with its Friday; while the data end before that Friday the bar is unfinished,
+  // and a signal on it is provisional (set per render from o.asof, the data date)
+  var PART = null;
+  var provisional = function (x) { var L = x.last_cross; return !!(PART && L && x.dates && L.d === x.dates[x.dates.length - 1]); };
   var stateTxt = function (x) {
     var L = x.last_cross;
-    return (x.holding ? "持有" : "空手") + (L ? "（" + L.d + (L.k === "buy" ? " 買進" : " 賣出") + "）" : "");
+    return (x.holding ? "持有" : "空手") + (L ? "（" + L.d + (L.k === "buy" ? " 買進" : " 賣出") + (provisional(x) ? "，暫定" : "") + "）" : "");
   };
 
   // hold / mark arrays aligned to a chart's own dates (null where the rule has no reading)
@@ -177,6 +181,7 @@
   function render(host, A, O, o) {
     if (!A) { host.style.display = "none"; return; }
     host.style.display = "";
+    PART = o.asof && A.dates[A.dates.length - 1] > o.asof ? o.asof : null;
     var cols = [[A, o.colA]].concat(O ? [[O, o.colO]] : []);
     var th = "<th>項目</th>" + cols.map(function (c) { return "<th>廣度策略（" + c[1] + "）</th><th>買進持有（" + c[1] + "）</th>"; }).join("");
     var row = function (lab, fS, fB) {
@@ -216,8 +221,9 @@
     if (L) {
       var lastT = A.trades.length ? A.trades[A.trades.length - 1] : null;
       t += "目前" + (A.holding ? "持有" : "空手") + "：最近一次" + (L.k === "buy" ? "買進" : "賣出") + "訊號在 " + L.d + (L.d === lastWeek ? "，就是最新這一週" : "") +
-        (L.dd > -0.5 ? "，當時指數就在高點" : "，當時指數距高點 " + sg(L.dd)) + (A.holding && A.open ? (A.open.weeks === 0 ? "，本週收盤才進場" : "，這筆持有到現在 " + sg(A.open.ret)) : "") +
-        (!A.holding && lastT ? "，賣出的這一筆從 " + lastT.entry + " 起 " + sg(lastT.ret) : "") + "。";
+        (L.dd > -0.5 ? "，當時指數就在高點" : "，當時指數距高點 " + sg(L.dd)) + (A.holding && A.open ? (A.open.weeks === 0 ? (provisional(A) ? "" : "，本週收盤才進場") : "，這筆持有到現在 " + sg(A.open.ret)) : "") +
+        (!A.holding && lastT ? "，賣出的這一筆從 " + lastT.entry + " 起 " + sg(lastT.ret) : "") +
+        (provisional(A) ? "。這週還沒收完（資料到 " + PART + "），訊號要等週五收盤才確定，比例若回到門檻另一側就不成立" : "") + "。";
     }
     if (O && O.holding !== A.holding) t += o.colO + " 的訊號目前和" + o.colA + "不同（" + stateTxt(O) + "）。";
     var cap = "以週收盤判斷，訊號出現當週收盤成交，空手期間報酬以 0 計；不含交易成本、稅與現金利息。訊號是" + o.breadth + "站上 40 週均線比例" + (A.smooth > 1 ? "的 " + A.smooth + " 週平均（上方圖下半的黑色虛線" : "（上方圖下半的 40 週線") + "，橫向虛線標出 " + A.enter + "% 與 " + A.exit + "%），報酬算在" + o.name + "上。" +

@@ -1,16 +1,16 @@
 ﻿Ticker,ret_3m,ret_12m,Short Name,Sector,Industry,Market Cap
-MRNA,74.05701891177736,906.115938314013,"Moderna, Inc.",healthcare,biotechnology,102506676224
-EPAM,41.42173870275654,-17.23999786376953,"EPAM Systems, Inc.",technology,information-technology-services,8445382656
-PANW,40.01379453830054,140.9802063652073,"Palo Alto Networks, Inc.",technology,software-infrastructure,383086788608
-PTC,39.341933092235394,10.78536697831749,PTC Inc.,technology,software-application,21423548416
-ACN,38.54366453568876,-3.2364365057766964,Accenture plc,technology,information-technology-services,151600955392
-BIIB,36.548478940653254,66.82711399442427,Biogen Inc.,healthcare,drug-manufacturers-general,44573712384
-IDXX,34.67443926843543,-0.6763700624123681,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,56806473728
-MTD,27.199948822044995,19.25527139010239,"Mettler-Toledo International, I",healthcare,diagnostics-research,34035863552
-CRL,25.99306420602252,96.8321838081334,Charles River Laboratories Inte,healthcare,diagnostics-research,17417519104
-MAR,25.926810479057693,39.01113475233493,Marriott International,consumer-cyclical,lodging,108932087808
-CRWD,25.43875640657891,103.98726083054717,"CrowdStrike Holdings, Inc.",technology,software-infrastructure,275488768000
-VLTO,25.108576364775015,18.42585659592604,Veralto Corp,industrials,pollution-treatment-controls,29257256960
-RCL,25.034401573529763,26.506644153667146,Royal Caribbean Cruises Ltd.,consumer-cyclical,travel-services,88163762176
-CBOE,24.72737622532033,47.656974565745315,"Cboe Global Markets, Inc.",financial-services,financial-data-stock-exchanges,38732599296
-TSN,24.56312655083137,15.745152489356151,"Tyson Foods, Inc.",consumer-defensive,farm-products,21884557312
+MRNA,83.25282503165232,795.1019190437207,"Moderna, Inc.",healthcare,biotechnology,101300903936
+PTC,52.92884107885991,12.866235863901498,PTC Inc.,technology,software-application,21461706752
+IDXX,42.03896559670683,1.814186067522261,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,56684351488
+BIIB,40.254376906197706,67.45177887846718,Biogen Inc.,healthcare,drug-manufacturers-general,44663881728
+EPAM,39.49528875546997,-21.552739894517735,"EPAM Systems, Inc.",technology,information-technology-services,8150978048
+APP,38.955138023414946,-36.64463091322312,Applovin Corporation,communication-services,advertising-agencies,144787750912
+ACN,38.078236526863286,-5.9223018799372635,Accenture plc,technology,information-technology-services,143962718208
+PANW,34.67754092271296,133.3606249674867,"Palo Alto Networks, Inc.",technology,software-infrastructure,374269280256
+HAS,34.11177049181724,52.430635677923036,"Hasbro, Inc.",consumer-cyclical,leisure,16811483136
+CBOE,33.83506796242961,53.06637477354064,"Cboe Global Markets, Inc.",financial-services,financial-data-stock-exchanges,40044032000
+MTD,33.744085488304634,23.9856053936208,"Mettler-Toledo International, I",healthcare,diagnostics-research,34066294784
+CCL,33.296994095485275,17.005571172492463,Carnival Corporation Ltd.,consumer-cyclical,travel-services,40069382144
+REGN,32.7537071743371,50.32229739829992,"Regeneron Pharmaceuticals, Inc.",healthcare,biotechnology,108828180480
+CLX,31.360277679152503,19.66807463078275,Clorox Company (The),consumer-defensive,household-personal-products,13924681728
+NCLH,30.88538156660745,-0.20931927917194892,Norwegian Cruise Line Holdings ,consumer-cyclical,travel-services,8758382592
