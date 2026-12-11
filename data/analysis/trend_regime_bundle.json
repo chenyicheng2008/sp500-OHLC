@@ -8,7 +8,7 @@
   "missing": {},
   "n_priced": 22
  },
- "asof": "2026-12-09",
+ "asof": "2026-12-10",
  "ma_daily": [
   50,
   200
@@ -20,7 +20,7 @@
  "n_members": 22,
  "daily_start": "2025-09-26",
  "weekly_start": "2015-09-11",
- "then_date": "2026-11-09",
+ "then_date": "2026-11-10",
  "transitions": {
   "bull": {
    "bull": 0,
@@ -28,8 +28,8 @@
    "bear": 0
   },
   "neither": {
-   "bull": 1,
-   "neither": 5,
+   "bull": 0,
+   "neither": 6,
    "bear": 5
   },
   "bear": {
@@ -46,19 +46,15 @@
    "SNDK",
    "STX"
   ],
-  "neither->bull": [
-   "ANET"
-  ],
   "bull->neither": [
    "TEL"
   ]
  },
  "names_now": {
-  "bull": [
-   "ANET"
-  ],
+  "bull": [],
   "neither": [
    "AMD",
+   "ANET",
    "APH",
    "DELL",
    "HPE",
@@ -109,22 +105,22 @@
  },
  "lookback": {
   "1M": {
-   "date": "2026-11-09",
+   "date": "2026-11-10",
    "sec_bull": 4.5,
    "sec_bear": 45.5,
    "sec_net": -40.9,
-   "mkt_bull": 38.3,
-   "mkt_bear": 13.0,
-   "mkt_net": 25.3
+   "mkt_bull": 38.7,
+   "mkt_bear": 13.6,
+   "mkt_net": 25.1
   },
   "3M": {
-   "date": "2026-09-10",
-   "sec_bull": 54.5,
-   "sec_bear": 4.5,
-   "sec_net": 50.0,
-   "mkt_bull": 24.8,
-   "mkt_bear": 21.4,
-   "mkt_net": 3.5
+   "date": "2026-09-11",
+   "sec_bull": 59.1,
+   "sec_bear": 0.0,
+   "sec_net": 59.1,
+   "mkt_bull": 29.1,
+   "mkt_bear": 20.2,
+   "mkt_net": 9.0
   }
  },
  "pctile_daily": 0.0,

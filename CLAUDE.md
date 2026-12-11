@@ -247,6 +247,15 @@ every page label says 多空排列差 — don't reintroduce 淨值.
   (11-27) were not searched — data moves only. **Top-ten share went negative** (-8.4%: the
   ten largest lost cap over 12 months while the index rose 7.7%); 「只貢獻了 -8%」 read wrong,
   so all three places that word `top10_share_of_12m_gain` now branch on its sign.
+- As of 2026-12-10 (refresh 2026-12-11; the scheduled fetch had not run since 12-10 10:25 UTC, so the user had it
+  triggered by hand — `gh workflow run daily-fetch.yml --ref main`, run 48756441906, committed 09:45 UTC): broad selloff,
+  ^GSPC -2.91% (largest since 11-20), ^SOX -4.69%, only 27 of 492 up. AI hardware bull 0%, neither 32%, bear 68%, net
+  -68.2 (lowest of the daily year); market -0.6 (first time below 0 in this run of refreshes). %>40-week: S&P 52%, tech
+  45%, semis 11%, AI hardware 5%; rebuilt S&P -10.4% from the high; ^SOX 8,794.95, -39.9% from 06-22. The provisional
+  tech buy shown on 12-09 (week labelled 12-11) did not hold — tech is back in cash since 11-20, which is what the 「暫定」
+  wording was for. Events: E75 November CPI 3.7% the day after the hike (BNN Bloomberg), E76 Nscale paused its West
+  Virginia data-center build over financing (CAT -7.8%; Motley Fool), E77 Ciena's inventory charge and target cuts
+  (CIEN -11.6%; AlphaStreet). URI -10.2% had no company cause in coverage — data move only.
 - As of 2026-12-09 (refresh 2026-12-10; Wednesday, so the last weekly bar is labelled 12-11 and unfinished): AI hardware
   bull 5%, neither 27%, bear 68%, net -63.6 (lowest of the daily year); market +14.9. ^SOX 9,228.14 (+3.29% on 12-09,
   -36.9% from the 06-22 high). Rebuilt S&P -7.6% / equal weight -2.0% from the high; %>40-week: S&P 59%, tech 55%, semis
