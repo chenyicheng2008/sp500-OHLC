@@ -2,20 +2,22 @@ name: Daily sp500/memory/software CSV refresh
 
 on:
   schedule:
-    # These are only a FALLBACK. In practice GitHub delayed every scheduled run by
-    # 10-19 hours (crons at 20:07-22:07 UTC produced runs at 08:30-15:59 UTC), so
-    # the real trigger is a cloud scheduled task that calls workflow_dispatch at
-    # 05:20 Taipei (21:20 UTC) -- dispatch starts within seconds. These two crons
-    # exist only so the data keeps flowing if that task ever stops firing; whenever
-    # they land, a run that finds no new data makes no commit.
+    # Goal: fresh US close data committed before 23:00 UTC (07:00 Taipei).
+    # US close is 20:00 UTC (EDT) or 21:00 UTC (EST), so attempts start at 20:07.
+    # GitHub delays scheduled runs under load — worst on round minutes — so these
+    # use odd minutes and retry several times. A run that finds no new data makes
+    # no commit, so the extra attempts are harmless (and free on a public repo).
+    - cron: "7 20 * * *"
+    - cron: "37 20 * * *"
     - cron: "7 21 * * *"
-    - cron: "7 1 * * *"
+    - cron: "37 21 * * *"
+    - cron: "7 22 * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
-# Only one fetch at a time: a fallback cron and a dispatch would otherwise overlap and
+# Only one fetch at a time: the retry attempts above would otherwise overlap and
 # race each other's pushes. A queued attempt runs after, finds no new data, and exits.
 concurrency:
   group: daily-fetch
