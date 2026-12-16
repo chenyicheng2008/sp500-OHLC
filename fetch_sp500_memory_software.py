@@ -144,7 +144,7 @@ def flatten_and_save_ohlc(ohlc_dict, output_filename):
     all_frames = []
     for ticker, df_ticker in ohlc_dict.items():
         if df_ticker is not None and not df_ticker.empty:
-            cols = [c for c in ["Close", "High", "Low", "Open", "Interval"] if c in df_ticker.columns]
+            cols = [c for c in ["Close", "High", "Low", "Open", "Volume", "Interval"] if c in df_ticker.columns]
             temp_df = df_ticker[cols].copy().reset_index()
             temp_df.insert(0, "Ticker", ticker)
             all_frames.append(temp_df)
@@ -152,7 +152,7 @@ def flatten_and_save_ohlc(ohlc_dict, output_filename):
         print("無有效資料可供轉換。")
         return None
     combined_df = pd.concat(all_frames, ignore_index=True)
-    final_order = ["Ticker", "Date", "Close", "High", "Low", "Open", "Interval"]
+    final_order = ["Ticker", "Date", "Close", "High", "Low", "Open", "Volume", "Interval"]
     combined_df = combined_df[[c for c in final_order if c in combined_df.columns]]
 
     # Yahoo hands back a placeholder row for a session it has not settled yet:
