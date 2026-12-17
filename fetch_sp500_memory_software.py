@@ -140,6 +140,50 @@ def get_adjusted_ohlc_from_csv(csv_filepath, column_name="Ticker", total_years=1
     return ohlc_data
 
 
+def _restore_dropped_sessions(new_df, output_filename, lookback_days=10):
+    """Keep sessions an earlier run captured that this run came back without.
+
+    Every run rewrites the whole CSV, so a fetch that lands before Yahoo has
+    settled a session (it returns the day as all-NaN, which the check above
+    drops) would delete a bar an earlier, better-timed run already had. That is
+    exactly what happened on 2026-12-17: the 05:20 run captured the 12-16
+    session and later runs erased it.
+
+    Only recent daily bars are restored. The 1d/1wk boundary moves forward every
+    day, so re-adding older daily rows would leave stale daily bars sitting
+    inside the weekly range and break the Interval split downstream code relies on.
+    """
+    if not os.path.exists(output_filename):
+        return new_df
+    try:
+        prev = pd.read_csv(output_filename, encoding="utf-8-sig")
+    except Exception as e:
+        print(f"  [warn] 無法讀取前次 {output_filename} 以合併: {e}")
+        return new_df
+    if prev.empty or "Interval" not in prev.columns or "Date" not in prev.columns:
+        return new_df
+
+    prev["Date"] = pd.to_datetime(prev["Date"], errors="coerce")
+    new_df = new_df.copy()
+    new_df["Date"] = pd.to_datetime(new_df["Date"], errors="coerce")
+
+    cutoff = pd.Timestamp.today().normalize() - pd.Timedelta(days=lookback_days)
+    candidates = prev[(prev["Interval"] == "1d") & (prev["Date"] >= cutoff)]
+    if candidates.empty:
+        return new_df
+
+    have = set(zip(new_df["Ticker"], new_df["Date"]))
+    keep_mask = [pair not in have for pair in zip(candidates["Ticker"], candidates["Date"])]
+    missing = candidates[keep_mask]
+    if missing.empty:
+        return new_df
+
+    days = sorted(missing["Date"].dt.strftime("%Y-%m-%d").unique())
+    print(f"保留前次已取得、本次抓不到的 {len(missing)} 列: {', '.join(days)}")
+    merged = pd.concat([new_df, missing[new_df.columns]], ignore_index=True)
+    return merged.sort_values(["Ticker", "Date"]).reset_index(drop=True)
+
+
 def flatten_and_save_ohlc(ohlc_dict, output_filename):
     all_frames = []
     for ticker, df_ticker in ohlc_dict.items():
@@ -164,6 +208,8 @@ def flatten_and_save_ohlc(ohlc_dict, output_filename):
     dropped = before - len(combined_df)
     if dropped:
         print(f"已略過 {dropped} 列無價格資料（尚未結算的交易日）")
+
+    combined_df = _restore_dropped_sessions(combined_df, output_filename)
 
     combined_df.to_csv(output_filename, index=False, encoding="utf-8-sig")
     print(f"已儲存至: {output_filename}")
