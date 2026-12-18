@@ -1,7 +1,7 @@
 ﻿stock,Short Name,Market Cap,Sector,Industry,PE Ratio,Dividend Yield,Forward P/E Ratio,50日均差%,200日均差%,CurrentY成長,NextY成長,CurrentQ成長,NextQ成長,name,ethnic_group,Main_business_direction,Featured_Growth_Focus
 GOOG,Alphabet Inc.,3425231175680,communication-services,internet-content-information,14.548824,0.0031239784,18.083115,-0.05800796,-0.16033013,0.19049999,0.1973,0.152,0.222,,CSP,,
 MSFT,Microsoft Corporation,3357753737216,technology,software-infrastructure,23.598642,0.008447177,18.662437,-0.10152393,0.0065994677,0.16229999,0.20809999,0.1722,0.1571,,CSP,,
-AMZN,"Amazon.com, Inc.",2858777575424,consumer-cyclical,internet-retail,21.032618,0.0,24.185486,0.031178765,0.059724003,0.7846,-0.16450001,0.22780001,-0.1725,,CSP,,
+AMZN,"Amazon.com, Inc.",2858777575424,consumer-cyclical,internet-retail,21.372677,0.0,24.185486,0.031178765,0.059724003,0.7846,-0.16450001,0.22780001,-0.1725,,CSP,,
 PLTR,Palantir Technologies Inc.,492163956736,technology,software-infrastructure,137.08725,0.0,80.26248,0.13196293,0.29608098,1.2759,0.5034,1.0916001,0.5798,PALANTIR,Cloud data platform,AI data analysis platform,AIP Enterprise AI Transformation Engine
 PANW,"Palo Alto Networks, Inc.",400196468736,technology,software-infrastructure,855.1755,0.0,98.90996,0.28209043,0.5956416,0.115200005,0.2919,-0.0019,2.3212,PALOALTO_NETWORKS,Information Security and AI Protection,Firewalls and Cloud Security,CORTEXAI Threat Detection
 ORCL,Oracle Corporation,378177781760,technology,software-infrastructure,20.556313,0.016665278,11.098714,0.015087248,-0.19103679,0.0748,0.32349998,0.15609999,0.016900001,ORACLE,Enterprise Cloud and AI Platform,Cloud database and infrastructure,GENERATIVE_AI database integration
