@@ -361,7 +361,7 @@ PG,Procter & Gamble Company (The),403943227392,consumer-defensive,household-pers
 PGR,Progressive Corporation (The),130515976192,financial-services,insurance-property-casualty,11.3894205,0.0017714008,14.186614,-0.007763038,0.060127344,0.0092,-0.1345,-0.1425,-0.1357
 PH,Parker-Hannifin Corporation,118491897856,industrials,specialty-industrial-machinery,32.28066,0.008183571,22.725595,0.0073896092,-0.0025058703,0.1488,0.1141,0.16049999,0.138
 PHM,"PulteGroup, Inc.",20978526208,consumer-cyclical,residential-construction,12.676308,0.009032482,12.111602,-0.076328516,-0.073507264,-0.16309999,0.011,-0.0165,-0.0128
-PKG,Packaging Corporation of Americ,20367931392,consumer-cyclical,packaging-containers,28.188658,0.023821898,16.072504,-0.06330333,-0.01440541,0.0774,0.3416,0.20969999,0.3034
+PKG,Packaging Corporation of Americ,20367931392,consumer-cyclical,packaging-containers,28.188658,0.023821898,16.072878,-0.06330333,-0.01440541,0.0774,0.3416,0.20969999,0.3034
 PLD,"Prologis, Inc.",125286842368,real-estate,reit-industrial,28.38326,0.03269797,35.794445,0.009979096,-0.055869687,0.1232,-0.0769,-0.4816,-0.2382
 PLTR,Palantir Technologies Inc.,492163956736,technology,software-infrastructure,134.38158,0.0,79.59784,0.13196293,0.29608098,1.2759,0.5034,1.0916001,0.5798
 PM,Philip Morris International Inc,282023165952,consumer-defensive,tobacco,26.414598,0.033590432,20.094465,-0.06809587,-0.013663385,0.106800005,0.079,0.0618,0.0325
