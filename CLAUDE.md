@@ -695,6 +695,20 @@ the deck's trend / zoom captures no longer need the scratch variant.
 **Slide 2 `concept`** (user, 2026-12-06: 「簡報也加一頁廣度概念」): 「廣度看的不是指數漲多少，而是多少股票跟著漲」 —
 three cards (是什麼 / 怎麼用 / 要注意) and a one-line takeaway, figures typed from the 12-04 report's section 01
 (`#intro`), footer links there. Deck is now 28 slides.
+**Moved to data date 2026-12-18** (user, 2026-12-20: 「簡報更新到 12-18」). The old scratch tooling was lost with the container
+on 12-18, so it was rebuilt and **saved in `analysis/deck_tools/`** (copy the folder to a scratch dir, pull the artifact's
+files into `deckart/project/` there, and run from that dir — the scripts use `__dirname` for `img/`, `render/`, `bchart/`):
+`cap.js <date>` (report panels at 760 px, 2x: union box of legend + chart per image), `capzoom.js` (range control 「1 年」
+then + ×7 = 07-03..12-18, ①②③ drawn into the SVG at the 40-week line's points 6/14/20; uses a 6000 px tall viewport —
+a full-page screenshot re-renders the chart and wipes the markers), `bchart.py` + `bshot.js` (the four breadth pages as
+SVG, no matplotlib in these containers), `study{A,B,C}.py` (every slide figure), `upd1218.py` / `tables.py` (exact-string
+swaps, each must match once), `swapimg.py` (blob ids + fit each img box to the new aspect), `render.js` (needs a reset
+of p/h/ul margins — the Slides page has one — and loads from a file, not setContent, or local images are blocked),
+`make_pptx.py out.pptx out.pdf`. The S&P 「一年前到 10-06 高點」 figures start one year before the **data date** (that is
+why they drift each refresh): 2025-12-18 → +16.3%, tech 11.7 (weight 32%), semis 7.4, the other 408 names 4.6. Changed
+states: top ten's 12-month share turned positive (11%), so the concentration title became 「過去一年只貢獻一成漲幅」 and the
+ewcw note was rewritten; AI hardware 4 bull / 9 neither / 9 bear; the aistruct transition sentence was shortened to fit
+beside the user's stat overlay. PPT/PDF: `analysis/reports/briefing_2026-12-18.{pptx,pdf}`.
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
