@@ -1,16 +1,16 @@
 ﻿Ticker,ret_3m,ret_12m,Short Name,Sector,Industry,Market Cap
-MRNA,65.79842670301841,745.2549535512651,"Moderna, Inc.",healthcare,biotechnology,96583024640
-PTC,50.007642228879966,13.287517901563572,PTC Inc.,technology,software-application,21388658688
-IDXX,40.20012081260078,1.2202141914378517,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,55748374528
-BIIB,38.802676552591485,71.41151611657561,Biogen Inc.,healthcare,drug-manufacturers-general,44554493952
-APP,35.31609046791016,-39.503464150710734,Applovin Corporation,communication-services,advertising-agencies,145241653248
-EPAM,33.75456010145781,-24.16694437266399,"EPAM Systems, Inc.",technology,information-technology-services,8046890496
-CBOE,33.254069013623486,49.1004318156268,"Cboe Global Markets, Inc.",financial-services,financial-data-stock-exchanges,38975688704
-PANW,32.80508187599167,125.18974108573717,"Palo Alto Networks, Inc.",technology,software-infrastructure,360517500928
-REGN,32.651134631136514,50.259356434017064,"Regeneron Pharmaceuticals, Inc.",healthcare,biotechnology,107130593280
-ACN,31.580058005265244,-8.373101434284202,Accenture plc,technology,information-technology-services,141806534656
-CLX,29.901090014551567,16.42712455797044,Clorox Company (The),consumer-defensive,household-personal-products,13613332480
-HAS,28.936089404491263,51.157263362276176,"Hasbro, Inc.",consumer-cyclical,leisure,16410078208
-MTD,28.74481574887444,21.431794232017264,"Mettler-Toledo International, I",healthcare,diagnostics-research,33124284416
-CCL,28.607995491396032,16.536612459639464,Carnival Corporation Ltd.,consumer-cyclical,travel-services,39141601280
-NCLH,26.450743299697766,0.10684005607524139,Norwegian Cruise Line Holdings ,consumer-cyclical,travel-services,8606822400
+CHTR,49.09607291214826,-12.281789349531358,"Charter Communications, Inc.",communication-services,telecom-services,32929372160
+APP,48.926302043689574,-25.173103069191626,Applovin Corporation,communication-services,advertising-agencies,162914369536
+PTC,44.810759657151,11.744907092939116,PTC Inc.,technology,software-application,21358131200
+CCL,40.785392415651,13.856425685159056,Carnival Corporation Ltd.,consumer-cyclical,travel-services,41718751232
+MRNA,39.215907891760196,689.1182979373566,"Moderna, Inc.",healthcare,biotechnology,97416536064
+IDXX,37.92547977980914,2.175101410845759,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,55995760640
+NCLH,37.00843077576721,-9.424329620999028,Norwegian Cruise Line Holdings ,consumer-cyclical,travel-services,8960463872
+CBOE,36.90461229743862,48.39274795661381,"Cboe Global Markets, Inc.",financial-services,financial-data-stock-exchanges,38674173952
+BIIB,36.36736214293654,73.58511309679285,Biogen Inc.,healthcare,drug-manufacturers-general,44159811584
+EPAM,35.7906822653496,-24.817699926316028,"EPAM Systems, Inc.",technology,information-technology-services,7838204416
+DLTR,34.54998390987684,17.756129491534622,"Dollar Tree, Inc.",consumer-defensive,discount-stores,28099876864
+CASY,32.64848925682493,40.30099693865306,"Caseys General Stores, Inc.",consumer-cyclical,specialty-retail,28614834176
+PANW,31.11953932708973,165.72721637568165,"Palo Alto Networks, Inc.",technology,software-infrastructure,400196468736
+CLX,30.48391776843069,13.000168681366597,Clorox Company (The),consumer-defensive,household-personal-products,13225660416
+RCL,29.962042352179076,16.44862378333951,Royal Caribbean Cruises Ltd.,consumer-cyclical,travel-services,86989570048

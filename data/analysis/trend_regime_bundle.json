@@ -8,7 +8,7 @@
   "missing": {},
   "n_priced": 22
  },
- "asof": "2026-12-10",
+ "asof": "2026-12-18",
  "ma_daily": [
   50,
   200
@@ -18,65 +18,71 @@
   40
  ],
  "n_members": 22,
- "daily_start": "2025-09-26",
- "weekly_start": "2015-09-11",
- "then_date": "2026-11-10",
+ "daily_start": "2025-10-03",
+ "weekly_start": "2015-09-25",
+ "then_date": "2026-11-18",
  "transitions": {
   "bull": {
-   "bull": 0,
-   "neither": 1,
+   "bull": 1,
+   "neither": 0,
    "bear": 0
   },
   "neither": {
-   "bull": 0,
+   "bull": 3,
    "neither": 6,
-   "bear": 5
+   "bear": 3
   },
   "bear": {
    "bull": 0,
-   "neither": 0,
-   "bear": 10
+   "neither": 3,
+   "bear": 6
   }
  },
  "moved": {
   "neither->bear": [
-   "LITE",
    "NVDA",
    "SMCI",
-   "SNDK",
-   "STX"
+   "SNDK"
   ],
-  "bull->neither": [
+  "neither->bull": [
+   "AMD",
+   "APH",
    "TEL"
+  ],
+  "bear->neither": [
+   "COHR",
+   "KLAC",
+   "WDC"
   ]
  },
  "names_now": {
-  "bull": [],
-  "neither": [
+  "bull": [
    "AMD",
    "ANET",
    "APH",
+   "TEL"
+  ],
+  "neither": [
+   "AVGO",
+   "COHR",
    "DELL",
    "HPE",
+   "KLAC",
+   "LITE",
    "MU",
-   "TEL"
+   "STX",
+   "WDC"
   ],
   "bear": [
    "AMAT",
-   "AVGO",
    "CIEN",
-   "COHR",
    "GLW",
-   "KLAC",
-   "LITE",
    "LRCX",
    "NVDA",
    "SMCI",
    "SNDK",
-   "STX",
    "TER",
-   "VRT",
-   "WDC"
+   "VRT"
   ]
  },
  "group_of": {
@@ -105,26 +111,26 @@
  },
  "lookback": {
   "1M": {
-   "date": "2026-11-10",
+   "date": "2026-11-18",
    "sec_bull": 4.5,
-   "sec_bear": 45.5,
-   "sec_net": -40.9,
-   "mkt_bull": 38.7,
-   "mkt_bear": 13.6,
-   "mkt_net": 25.1
+   "sec_bear": 40.9,
+   "sec_net": -36.4,
+   "mkt_bull": 32.2,
+   "mkt_bear": 21.0,
+   "mkt_net": 11.2
   },
   "3M": {
-   "date": "2026-09-11",
-   "sec_bull": 59.1,
-   "sec_bear": 0.0,
+   "date": "2026-09-21",
+   "sec_bull": 63.6,
+   "sec_bear": 4.5,
    "sec_net": 59.1,
-   "mkt_bull": 29.1,
-   "mkt_bear": 20.2,
-   "mkt_net": 9.0
+   "mkt_bull": 24.0,
+   "mkt_bear": 25.9,
+   "mkt_net": -1.8
   }
  },
- "pctile_daily": 0.0,
- "pctile_weekly": 3.9,
+ "pctile_daily": 12.1,
+ "pctile_weekly": 13.5,
  "weekly_extremes": {
   "max": {
    "date": "2016-12-23",

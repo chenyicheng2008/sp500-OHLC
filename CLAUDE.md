@@ -247,6 +247,18 @@ every page label says 多空排列差 — don't reintroduce 淨值.
   (11-27) were not searched — data moves only. **Top-ten share went negative** (-8.4%: the
   ten largest lost cap over 12 months while the index rose 7.7%); 「只貢獻了 -8%」 read wrong,
   so all three places that word `top10_share_of_12m_gain` now branch on its sign.
+- As of 2026-12-18 (refresh 2026-12-20; the session moved to a new container mid-refresh, so the uncommitted event rows
+  and every scratchpad script — including the deck tooling (render.js, make_pptx.py, cap*.js, bchart.py, deck_study.py)
+  — were lost; the events were rewritten from the conversation, the deck tooling was not recreated): rebound week, ^GSPC
+  +3.19% on 12-17 and +1.46% on 12-18, ^SOX +8.65% on 12-17. AI hardware bull 18%, neither 41%, bear 41%, net -22.7 (from
+  -68.2 on 12-10); market +0.8. %>40-week: S&P 52%, tech 57%, semis 33%, AI hardware 27%; rebuilt S&P -7.1% from the high;
+  ^SOX 10,194.41, -30.3% from 06-22. **Tech strategy bought on the 12-18 week** (complete week, not provisional); S&P 500
+  still holding, semis / AI hardware in cash. Events E78-E86: 12-10 Broadcom Q4 (released 12-09 after the close; AVGO
+  +2.0% on a -2.9% day — its +8.7% on 12-11 had no dated source), 12-11 Dell -8.8% on Nvidia keeping ownership of AI
+  systems for regional clouds, 12-14 BMY milvexian miss and TTWO on an AI video model (reported attribution), 12-15
+  Oracle +9.9% on results and $42B Google/Meta contracts, 12-16 Jabil +21%, 12-17 Nvidia-led chip rally (Anthropic
+  purchase report, export policy), 12-18 Nike's miss and quadruple witching. E74 (Micron) moved to its reaction session
+  12-18 and rewritten with the outcome: beat and guided above consensus, HBM sold out for next year, MU -6.2%.
 - As of 2026-12-10 (refresh 2026-12-11; the scheduled fetch had not run since 12-10 10:25 UTC, so the user had it
   triggered by hand — `gh workflow run daily-fetch.yml --ref main`, run 48756441906, committed 09:45 UTC): broad selloff,
   ^GSPC -2.91% (largest since 11-20), ^SOX -4.69%, only 27 of 492 up. AI hardware bull 0%, neither 32%, bear 68%, net

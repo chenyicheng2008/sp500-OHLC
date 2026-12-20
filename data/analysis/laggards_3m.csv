@@ -1,16 +1,16 @@
 ﻿Ticker,ret_3m,ret_12m,Short Name,Sector,Industry,Market Cap
-SNDK,-58.15716088670872,211.41892897710423,Sandisk Corporation,technology,computer-hardware,97246240768
-INTC,-48.24169660417096,31.555552541473773,Intel Corporation,technology,semiconductors,283183185920
-TER,-44.28149271164411,5.927926153876251,"Teradyne, Inc.",technology,semiconductor-equipment-materials,33011017728
-SMCI,-44.214459624805,-36.12221431517961,"Super Micro Computer, Inc.",technology,computer-hardware,14746916864
-COIN,-42.60527245767592,-63.73305391893873,"Coinbase Global, Inc.",financial-services,financial-data-stock-exchanges,26632552448
-NVDA,-42.38366522497861,-31.84570730151137,NVIDIA Corporation,technology,semiconductors,3032138645504
-DELL,-41.749879493045505,141.26017139937483,Dell Technologies Inc.,technology,computer-hardware,240057384960
-LITE,-40.39028314918036,53.35941947066105,Lumentum Holdings Inc.,technology,communication-equipment,50112479232
-LRCX,-40.19747898426774,7.763422947534049,Lam Research Corporation,technology,semiconductor-equipment-materials,222190026752
-NOW,-39.67403781434914,-53.2406923186485,"ServiceNow, Inc.",technology,software-application,82981462016
-STX,-39.17216083956785,79.43300310534266,Seagate Technology Holdings PLC,technology,computer-hardware,115829645312
-GLW,-39.13623320922994,11.747549631769738,Corning Incorporated,technology,electronic-components,87035969536
-FIS,-38.85684303090605,-63.075103399046206,Fidelity National Information S,technology,information-technology-services,12020765696
-HOOD,-38.527141213607116,-49.00892084240744,"Robinhood Markets, Inc.",financial-services,capital-markets,62313992192
-CTVA,-37.573105611605115,-19.91610306240007,"Corteva, Inc.",basic-materials,agricultural-inputs,5211792896
+SNDK,-58.19408643330386,257.085524836901,Sandisk Corporation,technology,computer-hardware,105089228800
+COIN,-53.40960122003522,-61.64052695342366,"Coinbase Global, Inc.",financial-services,financial-data-stock-exchanges,24800389120
+INTC,-51.71620970072074,63.10679745205729,Intel Corporation,technology,semiconductors,312521981952
+NOW,-42.2646701827198,-49.200526926432154,"ServiceNow, Inc.",technology,software-application,82504015872
+HOOD,-40.68126717000455,-36.83938042993151,"Robinhood Markets, Inc.",financial-services,capital-markets,65861931008
+DELL,-38.33920474585779,179.9168428746901,Dell Technologies Inc.,technology,computer-hardware,220886269952
+NVDA,-37.79324990117825,-17.060552377975423,NVIDIA Corporation,technology,semiconductors,3389279961088
+SMCI,-36.747575283095436,-12.667562558030632,"Super Micro Computer, Inc.",technology,computer-hardware,17179465728
+TER,-35.61987458987515,32.782187725813515,"Teradyne, Inc.",technology,semiconductor-equipment-materials,38325501952
+LRCX,-34.59560067647639,27.810525645309035,Lam Research Corporation,technology,semiconductor-equipment-materials,246311518208
+CTVA,-34.471417368667844,-21.440410380827547,"Corteva, Inc.",basic-materials,agricultural-inputs,5158406656
+CRM,-33.12589713727695,-38.233228906239056,"Salesforce, Inc.",technology,software-application,125497360384
+FICO,-31.5147363206309,-63.92292018904476,Fair Isaac Corporation,technology,software-application,13537548288
+STX,-30.007884332305533,122.28944128962725,Seagate Technology Holdings PLC,technology,computer-hardware,140851806208
+FIS,-29.912815209292898,-61.61311734420543,Fidelity National Information S,technology,information-technology-services,12469225472
