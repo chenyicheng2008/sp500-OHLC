@@ -26,6 +26,7 @@ import pandas as pd
 
 from breadth_sector import pivot, drop_empty_sessions
 from ma_cross import backtest as xo_backtest, signal_line
+from market_week import week_done
 from mcclellan import study as mcclellan_study
 from regime_backtest import BIG_DROP, H, declustered, fwd_max_dd, rank_corr
 from trend_regime import DAILY_MA, WEEKLY_MA, classify, shares as state_shares
@@ -395,6 +396,8 @@ def main() -> None:
         # breadth threshold strategy traded on ^SOX: the S&P 500 semiconductor names' %>40-week MA
         # (the line this page's breadth chart draws); ^SOX's own weekly closes, cut at the members' date
         xo = xo_backtest(c[c.index <= sd.index[-1]].resample("W-FRI").last(), p40)
+        if xo:
+            xo["partial"] = not week_done(sd.index[-1], p40.index[-1])
 
     # 多空排列差 of ^SOX's own members (asked 2026-11-24: 「費半分析加入多空排列差分析」)
     sq_all = members_file()
@@ -745,7 +748,7 @@ td.l{text-align:left; white-space:normal; min-width:220px}
         row("站上 20 日均線", BR.now.p20, BR.mkt.p20, p0), row("站上 50 日均線", BR.now.p50, BR.mkt.p50, p0), row("站上 200 日均線", BR.now.p200, BR.mkt.p200, p0),
         row("當日上漲／下跌家數", BR.adv + "／" + BR.dec, null, i0), row("近 20 日 52 週新高／新低（家次）", BR.nh20 + "／" + BR.nl20, null, i0),
         row("騰落線近 20 日變化", (BR.ad_chg20 > 0 ? "+" : "") + BR.ad_chg20, null, i0)]);
-      $("br-cap").textContent = "資料到 " + BR.asof + "（成分股資料比 ^SOX 少最後一個交易日）。「家次」把同一檔在不同日的新高或新低分開計算。";
+      $("br-cap").textContent = "資料到 " + BR.asof + (BR.asof < D.asof ? "（成分股資料比 ^SOX 少最後一個交易日）" : "") + "。「家次」把同一檔在不同日的新高或新低分開計算。";
       $("br-def").textContent = "上：^SOX 週收盤（對數刻度）。下：" + BR.n + " 檔中站上 10 週與 40 週均線（約當 50 與 200 日）的比例。名單是今天的成分股往回推，早年偏強（存活者偏差）；一檔約占 " +
         (100 / BR.n).toFixed(0) + " 個百分點，比例跳動大。";
       $("br-fig").textContent = "站上 10 週均線目前 " + BR.p10_now.toFixed(0) + "%（第 " + BR.p10_pctile.toFixed(0) + " 百分位，中位 " + BR.p10_median.toFixed(0) + "%）。按鈕只改變畫面範圍，文字是全期數字。";
@@ -1171,7 +1174,7 @@ td.l{text-align:left; white-space:normal; min-width:220px}
       "<span><i class='swatch' style='background:" + neg + ";opacity:.5'></i>距歷史高點</span>" +
       (D.xo ? "<span><i class='swatch' style='background:" + css("--pos") + ";opacity:.25'></i>策略持有（半導體 %>40 週均線" + (D.xo.smooth > 1 ? " " + D.xo.smooth + " 週平均" : "") + "上穿 " + D.xo.enter + "% 進場、跌破 " + D.xo.exit + "% 出場）</span>" +
         "<span style='color:" + css("--pos") + "'>▲</span><span>買進</span><span style='color:" + css("--neg") + "'>▼</span><span>賣出</span>" : "");
-    if (window.XO) XO.render($("xo-sox"), D.xo, null, { key: "sox", asof: D.breadth ? D.breadth.asof : D.asof, breadth: "S&P 500 半導體 " + (D.breadth ? D.breadth.n + " 檔" : "成分股"), name: "^SOX", colA: "^SOX", rebuilt: false });
+    if (window.XO) XO.render($("xo-sox"), D.xo, null, { key: "sox", asof: D.xo.partial ? D.breadth.asof : null, breadth: "S&P 500 半導體 " + (D.breadth ? D.breadth.n + " 檔" : "成分股"), name: "^SOX", colA: "^SOX", rebuilt: false });
     $("long-cap").textContent = "圖右的百分比是目前畫面範圍內的漲跌；按鈕只改變畫面範圍，表格與文字是全期數字。";
   }
   function drawK() {

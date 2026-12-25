@@ -1,16 +1,16 @@
 ﻿Ticker,ret_3m,ret_12m,Short Name,Sector,Industry,Market Cap
-CHTR,49.09607291214826,-12.281789349531358,"Charter Communications, Inc.",communication-services,telecom-services,32929372160
-APP,48.926302043689574,-25.173103069191626,Applovin Corporation,communication-services,advertising-agencies,162914369536
-PTC,44.810759657151,11.744907092939116,PTC Inc.,technology,software-application,21358131200
-CCL,40.785392415651,13.856425685159056,Carnival Corporation Ltd.,consumer-cyclical,travel-services,41718751232
-MRNA,39.215907891760196,689.1182979373566,"Moderna, Inc.",healthcare,biotechnology,97416536064
-IDXX,37.92547977980914,2.175101410845759,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,55995760640
-NCLH,37.00843077576721,-9.424329620999028,Norwegian Cruise Line Holdings ,consumer-cyclical,travel-services,8960463872
-CBOE,36.90461229743862,48.39274795661381,"Cboe Global Markets, Inc.",financial-services,financial-data-stock-exchanges,38674173952
-BIIB,36.36736214293654,73.58511309679285,Biogen Inc.,healthcare,drug-manufacturers-general,44159811584
-EPAM,35.7906822653496,-24.817699926316028,"EPAM Systems, Inc.",technology,information-technology-services,7838204416
-DLTR,34.54998390987684,17.756129491534622,"Dollar Tree, Inc.",consumer-defensive,discount-stores,28099876864
-CASY,32.64848925682493,40.30099693865306,"Caseys General Stores, Inc.",consumer-cyclical,specialty-retail,28614834176
-PANW,31.11953932708973,165.72721637568165,"Palo Alto Networks, Inc.",technology,software-infrastructure,400196468736
-CLX,30.48391776843069,13.000168681366597,Clorox Company (The),consumer-defensive,household-personal-products,13225660416
-RCL,29.962042352179076,16.44862378333951,Royal Caribbean Cruises Ltd.,consumer-cyclical,travel-services,86989570048
+CHTR,63.37790739316753,-10.137372214702346,"Charter Communications, Inc.",communication-services,telecom-services,33029640192
+APP,62.719225710855795,-30.585491739579428,Applovin Corporation,communication-services,advertising-agencies,167533002752
+GEN,52.43064644821245,21.87887951621108,Gen Digital Inc.,technology,software-infrastructure,19471321088
+CBOE,45.05550946135229,47.998863388517535,"Cboe Global Markets, Inc.",financial-services,financial-data-stock-exchanges,38953779200
+EPAM,44.72881320447038,-24.69230798574594,"EPAM Systems, Inc.",technology,information-technology-services,7992295424
+PTC,42.58616377325606,11.885011737963191,PTC Inc.,technology,software-application,21471518720
+IDXX,40.996803312255594,7.303134538280687,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,57682575360
+CDW,39.43900597085002,38.86793456270969,CDW Corporation,technology,information-technology-services,23471640576
+CCL,37.82225353479105,-1.5848528048177157,Carnival Corporation Ltd.,consumer-cyclical,travel-services,40730853376
+CCI,37.15346964785504,10.607392624089783,Crown Castle Inc.,real-estate,reit-specialty,39097466880
+BIIB,33.756583704713215,74.13910303252054,Biogen Inc.,healthcare,drug-manufacturers-general,45000908800
+PANW,33.679357757820384,166.2928052358121,"Palo Alto Networks, Inc.",technology,software-infrastructure,411279949824
+REGN,33.31551159112314,34.320512173558335,"Regeneron Pharmaceuticals, Inc.",healthcare,biotechnology,108569559040
+CASY,31.08350394277528,38.69070751029382,"Caseys General Stores, Inc.",consumer-cyclical,specialty-retail,28911052800
+DPZ,30.30711990966315,-9.111620332583858,Domino's Pizza Inc,consumer-cyclical,restaurants,12454774784

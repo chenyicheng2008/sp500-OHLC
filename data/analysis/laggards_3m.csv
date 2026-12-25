@@ -1,16 +1,16 @@
 ﻿Ticker,ret_3m,ret_12m,Short Name,Sector,Industry,Market Cap
-SNDK,-58.19408643330386,257.085524836901,Sandisk Corporation,technology,computer-hardware,105089228800
-COIN,-53.40960122003522,-61.64052695342366,"Coinbase Global, Inc.",financial-services,financial-data-stock-exchanges,24800389120
-INTC,-51.71620970072074,63.10679745205729,Intel Corporation,technology,semiconductors,312521981952
-NOW,-42.2646701827198,-49.200526926432154,"ServiceNow, Inc.",technology,software-application,82504015872
-HOOD,-40.68126717000455,-36.83938042993151,"Robinhood Markets, Inc.",financial-services,capital-markets,65861931008
-DELL,-38.33920474585779,179.9168428746901,Dell Technologies Inc.,technology,computer-hardware,220886269952
-NVDA,-37.79324990117825,-17.060552377975423,NVIDIA Corporation,technology,semiconductors,3389279961088
-SMCI,-36.747575283095436,-12.667562558030632,"Super Micro Computer, Inc.",technology,computer-hardware,17179465728
-TER,-35.61987458987515,32.782187725813515,"Teradyne, Inc.",technology,semiconductor-equipment-materials,38325501952
-LRCX,-34.59560067647639,27.810525645309035,Lam Research Corporation,technology,semiconductor-equipment-materials,246311518208
-CTVA,-34.471417368667844,-21.440410380827547,"Corteva, Inc.",basic-materials,agricultural-inputs,5158406656
-CRM,-33.12589713727695,-38.233228906239056,"Salesforce, Inc.",technology,software-application,125497360384
-FICO,-31.5147363206309,-63.92292018904476,Fair Isaac Corporation,technology,software-application,13537548288
-STX,-30.007884332305533,122.28944128962725,Seagate Technology Holdings PLC,technology,computer-hardware,140851806208
-FIS,-29.912815209292898,-61.61311734420543,Fidelity National Information S,technology,information-technology-services,12469225472
+SNDK,-60.64349344927792,185.70028996061376,Sandisk Corporation,technology,computer-hardware,99557015552
+INTC,-53.60162626437055,57.001381266781806,Intel Corporation,technology,semiconductors,303327051776
+COIN,-47.86530628747978,-58.01898475462476,"Coinbase Global, Inc.",financial-services,financial-data-stock-exchanges,26931736576
+TER,-44.65335242398165,11.209198025245293,"Teradyne, Inc.",technology,semiconductor-equipment-materials,34402091008
+LRCX,-43.10595765502826,2.687789580632338,Lam Research Corporation,technology,semiconductor-equipment-materials,223664062464
+NOW,-40.819934356376564,-48.00466324250057,"ServiceNow, Inc.",technology,software-application,83303219200
+AMAT,-38.56324554996162,14.909952108354485,"Applied Materials, Inc.",technology,semiconductor-equipment-materials,234186178560
+NVDA,-36.88333484646306,-24.745473743901293,NVIDIA Corporation,technology,semiconductors,3403919917056
+SMCI,-36.01479107918107,-10.01300357863495,"Super Micro Computer, Inc.",technology,computer-hardware,18247413760
+HOOD,-35.81239664135399,-36.26081108510944,"Robinhood Markets, Inc.",financial-services,capital-markets,69013651456
+STX,-34.36006590872566,114.0572571354042,Seagate Technology Holdings PLC,technology,computer-hardware,137973121024
+DELL,-34.22834004351748,192.7508759063014,Dell Technologies Inc.,technology,computer-hardware,230526074880
+CTVA,-33.97903291716994,-22.28275105988189,"Corteva, Inc.",basic-materials,agricultural-inputs,5158406656
+CRM,-32.864305475003086,-39.95057916918589,"Salesforce, Inc.",technology,software-application,124709314560
+LITE,-32.84872291238899,63.2198474774927,Lumentum Holdings Inc.,technology,communication-equipment,57342791680

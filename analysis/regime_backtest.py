@@ -30,6 +30,7 @@ import numpy as np
 import pandas as pd
 
 from breadth_sector import ENC, load, pivot, drop_empty_sessions
+from market_week import week_done
 from trend_regime import classify, DAILY_MA
 
 REPO = Path(__file__).resolve().parent.parent
@@ -463,7 +464,7 @@ def main() -> None:
     # The weekly bars are labelled with their Friday, so mid-week the last one is partial and
     # dated after the data. asof is the last *trading day*; the week label is kept separately.
     res = {"asof": daily.index[-1].date().isoformat(), "last_week": df.index[-1].date().isoformat(),
-           "week_partial": bool(df.index[-1] > daily.index[-1]), "start": df.index[0].date().isoformat(),
+           "week_partial": not week_done(daily.index[-1], df.index[-1]), "start": df.index[0].date().isoformat(),
            "weeks": len(df), "horizon": H, "big_drop": round(100 * BIG_DROP), "episode_dd": round(100 * EPISODE_DD),
            "universe_label": reg["universe"]["label"], "n_members": reg["n_members"],
            "indices": info, "independent_windows": len(df) // H, "by_index": {}}

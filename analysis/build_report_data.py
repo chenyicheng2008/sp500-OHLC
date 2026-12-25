@@ -18,6 +18,7 @@ import pandas as pd
 
 from ewcw import study as ewcw_study
 from ma_cross import backtest as xo_backtest, param_study, signal_line
+from market_week import week_done
 from mcclellan import study as mcclellan_study
 
 REPO = Path(__file__).resolve().parent.parent
@@ -184,7 +185,7 @@ def main() -> None:
               **{k: [r1(v) for v in lw[c]] for k, c in (("cw", "cap_weighted"), ("ew", "equal_weighted"), *trio,
                  ("off_cw", "official_cw"), ("off_ew", "official_ew")) if c in lw},
               "n_min": int(lw["n_valid"].min()), "n_max": int(lw["n_valid"].max()),
-              "partial": bool(lw.index[-1] > pd.Timestamp(payload["asof"])),
+              "partial": not week_done(payload["asof"], lw.index[-1]),
               "pctile": {k: round(float(100 * (lw[c] < lw[c].iloc[-1]).mean()), 0) for k, c in trio},
               "median": {k: round(float(lw[c].median()), 1) for k, c in trio}}
         # breadth threshold strategy on %>40-week MA (in through 20%, out through 50%), traded on

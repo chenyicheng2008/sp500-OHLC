@@ -12,7 +12,8 @@
   };
   var sg = function (v) { return v === null || v === undefined ? "—" : (v > 0 ? "+" : "") + v.toFixed(1) + "%"; };
   // the final weekly bar is labelled with its Friday; while the data end before that Friday the bar is unfinished,
-  // and a signal on it is provisional (set per render from o.asof, the data date)
+  // and a signal on it is provisional (set per render from o.asof, the data date; the pages pass null when
+  // the week is over, including a week whose Friday is a holiday — market_week.py)
   var PART = null;
   var provisional = function (x) { var L = x.last_cross; return !!(PART && L && x.dates && L.d === x.dates[x.dates.length - 1]); };
   var stateTxt = function (x) {

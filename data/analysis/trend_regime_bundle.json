@@ -8,7 +8,7 @@
   "missing": {},
   "n_priced": 22
  },
- "asof": "2026-12-18",
+ "asof": "2026-12-24",
  "ma_daily": [
   50,
   200
@@ -18,58 +18,58 @@
   40
  ],
  "n_members": 22,
- "daily_start": "2025-10-03",
+ "daily_start": "2025-10-10",
  "weekly_start": "2015-09-25",
- "then_date": "2026-11-18",
+ "then_date": "2026-11-24",
  "transitions": {
   "bull": {
-   "bull": 1,
+   "bull": 0,
    "neither": 0,
    "bear": 0
   },
   "neither": {
-   "bull": 3,
-   "neither": 6,
+   "bull": 4,
+   "neither": 3,
    "bear": 3
   },
   "bear": {
    "bull": 0,
-   "neither": 3,
-   "bear": 6
+   "neither": 4,
+   "bear": 8
   }
  },
  "moved": {
   "neither->bear": [
+   "MU",
    "NVDA",
-   "SMCI",
    "SNDK"
   ],
-  "neither->bull": [
-   "AMD",
-   "APH",
-   "TEL"
-  ],
   "bear->neither": [
+   "AVGO",
    "COHR",
-   "KLAC",
+   "STX",
    "WDC"
+  ],
+  "neither->bull": [
+   "ANET",
+   "APH",
+   "HPE",
+   "TEL"
   ]
  },
  "names_now": {
   "bull": [
-   "AMD",
    "ANET",
    "APH",
+   "HPE",
    "TEL"
   ],
   "neither": [
+   "AMD",
    "AVGO",
    "COHR",
    "DELL",
-   "HPE",
-   "KLAC",
-   "LITE",
-   "MU",
+   "SMCI",
    "STX",
    "WDC"
   ],
@@ -77,9 +77,11 @@
    "AMAT",
    "CIEN",
    "GLW",
+   "KLAC",
+   "LITE",
    "LRCX",
+   "MU",
    "NVDA",
-   "SMCI",
    "SNDK",
    "TER",
    "VRT"
@@ -111,26 +113,26 @@
  },
  "lookback": {
   "1M": {
-   "date": "2026-11-18",
-   "sec_bull": 4.5,
-   "sec_bear": 40.9,
-   "sec_net": -36.4,
+   "date": "2026-11-24",
+   "sec_bull": 0.0,
+   "sec_bear": 54.5,
+   "sec_net": -54.5,
    "mkt_bull": 32.2,
-   "mkt_bear": 21.0,
-   "mkt_net": 11.2
+   "mkt_bear": 22.2,
+   "mkt_net": 10.0
   },
   "3M": {
-   "date": "2026-09-21",
+   "date": "2026-09-25",
    "sec_bull": 63.6,
    "sec_bear": 4.5,
    "sec_net": 59.1,
-   "mkt_bull": 24.0,
-   "mkt_bear": 25.9,
-   "mkt_net": -1.8
+   "mkt_bull": 21.4,
+   "mkt_bear": 28.7,
+   "mkt_net": -7.3
   }
  },
- "pctile_daily": 12.1,
- "pctile_weekly": 13.5,
+ "pctile_daily": 8.9,
+ "pctile_weekly": 13.1,
  "weekly_extremes": {
   "max": {
    "date": "2016-12-23",

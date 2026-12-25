@@ -20,6 +20,7 @@ analysis/kd_signals.py           weekly/monthly KD(9,3,3) crosses + their factor
 analysis/trend_regime.py         bull/bear share over time (default: AI hardware list) -> trend_regime_*.csv/json
 analysis/regime_backtest.py      does that net warn of falls in rebuilt tech / semi indices? -> regime_backtest*.csv/json
 data/events/market_events.csv    hand-curated, sourced market events (the only non-computed input)
+analysis/market_week.py          is the last weekly bar final? (NYSE holidays included)
 analysis/build_report_data.py    condenses those CSVs -> data/analysis/report_data.json
 analysis/build_report.py         bakes the JSON into the template -> analysis/reports/*.html (two files, see below)
 analysis/report_template.html    report page; `__REPORT_DATA__` is the data placeholder
@@ -247,6 +248,21 @@ every page label says 多空排列差 — don't reintroduce 淨值.
   (11-27) were not searched — data moves only. **Top-ten share went negative** (-8.4%: the
   ten largest lost cap over 12 months while the index rose 7.7%); 「只貢獻了 -8%」 read wrong,
   so all three places that word `top10_share_of_12m_gain` now branch on its sign.
+- As of 2026-12-24 (refresh 2026-12-25; early close, 12-25 a holiday): AI hardware bull 18%, neither 32%, bear 50%, net
+  -31.8 (1y 9th percentile; -45.5 on 12-22); market +11.4. ^GSPC 7,430.93 (+0.71%), ^SOX 9,743.25 (-0.90%, -33.4% from
+  06-22). %>40-week: S&P 60%, tech 55%, semis 33%, AI hardware 27%; rebuilt S&P -5.2% / equal weight -1.9% from the high;
+  McClellan +89. Strategy: S&P 500 and tech (bought 12-18) holding, semis / AI hardware in cash. Events E87-E99: chip
+  export bill through Congress (12-21) and the 12-22 selloff (CDNS -13.9%, COHR -12.6%), Trump's reservations (12-23) then
+  「will sign」 (12-24; no report of a signature yet), core PCE 3.4%, the six-month US-China truce extension.
+  **These rows, and a batch of code fixes, were recovered from the live artifacts**: a scheduled run had published 12-24
+  pages but its commit never reached this branch. Before a refresh, compare the live page's data date with the branch; if
+  the page is ahead, read_file it, diff against a local rebuild and port both events (`events_all`) and code. Recovered:
+  the `rebounding` state in `breadthDirection()` (fell over four weeks, McClellan now > 0), exact-half wording in the
+  spread read-out, no-bulls-a-month-ago wording, ^SOX caption when the dates match. `analysis/market_week.py` (rewritten
+  here; the original was not on the page) decides whether a weekly bar is final, holidays included, for kd_signals,
+  regime_backtest, build_report_data and sox_review: the week labelled 12-25 is complete, so nothing is 「暫定」. Its
+  calendar matches all 3,017 ^GSPC sessions except the two days of mourning (2018-12-05, 2025-01-09).
+  Event `tickers` are separated by `|`: 17 older rows used commas, so their moves never showed; fixed.
 - As of 2026-12-18 (refresh 2026-12-20; the session moved to a new container mid-refresh, so the uncommitted event rows
   and every scratchpad script — including the deck tooling (render.js, make_pptx.py, cap*.js, bchart.py, deck_study.py)
   — were lost; the events were rewritten from the conversation, the deck tooling was not recreated): rebound week, ^GSPC
@@ -935,8 +951,8 @@ them as the true index range. Validated against reported S&P 500 closes: 10-16 -
   slice only; the weekly bars are for long-run context.
 - CSVs are `UTF-8-SIG`. The original Colab notebook wrote `Memory_data.csv` as `big5`,
   which silently broke the combine step — do not reintroduce a per-file encoding.
-- There is **no volume column**, so volume-confirmed indicators (OBV, volume thrust)
-  are not possible. Say so rather than approximating.
+- A **Volume** column exists since the December 2026 fetches (older files had none); no report
+  uses it yet. Check it is populated for the span needed before building on it.
 - Known bad rows, handled in `breadth_sector.py` and worth re-checking after a refresh
   (the script prints what it excluded every run — read that line):
   `SATS` has no OHLC at all; `EA`, `EQR`, `AVB` return only a handful of daily bars;

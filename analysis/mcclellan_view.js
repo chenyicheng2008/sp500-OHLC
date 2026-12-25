@@ -123,7 +123,7 @@ window.MCC = (function () {
     var zoneTxt = Z.zone === "oversold" ? "落在超賣區（≤ " + sg(M.lo, 0) + "）" : Z.zone === "overbought" ? "落在超買區（≥ " + sg(M.hi, 0) + "）" : "在超買與超賣門檻之間";
     var pTxt = Z.pctile <= 0 ? "為期間最低" : Z.pctile >= 99.5 ? "為期間最高" : "在期間第 " + Z.pctile.toFixed(0) + " 百分位";
     out.push("現在：擺盪指標 " + sg(Z.osc) + "，" + pTxt + "，" + zoneTxt + "；" +
-      (Z.cross_date ? Z.since_cross + " 個交易日前（" + Z.cross_date + "）" + (Z.above_zero ? "由負轉正" : "由正轉負") + "。" : "期間沒有穿越零軸。") +
+      (Z.cross_date ? (Z.since_cross === 0 ? "最新一個交易日（" : Z.since_cross + " 個交易日前（") + Z.cross_date + "）" + (Z.above_zero ? "由負轉正" : "由正轉負") + "。" : "期間沒有穿越零軸。") +
       "期間最低 " + sg(Z.min) + "（" + Z.min_date + "）、最高 " + sg(Z.max) + "（" + Z.max_date + "）。");
     out.push("總和指標 " + fmt(Z.sum) + "，近 10 個交易日" + (Z.sum_chg10 < 0 ? "下降 " + fmt(-Z.sum_chg10) : Z.sum_chg10 > 0 ? "上升 " + fmt(Z.sum_chg10) : "持平") +
       "——" + (Z.sum_chg10 < 0 ? "這 10 天的擺盪指標加總為負，下跌家數占上風。" : Z.sum_chg10 > 0 ? "這 10 天的擺盪指標加總為正，上漲家數占上風。" : "上漲與下跌家數大致相抵。"));

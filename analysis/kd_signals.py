@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 
 from breadth_sector import ENC, load, pivot, drop_empty_sessions
+from market_week import next_session as session_after
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -101,7 +102,7 @@ def main() -> None:
     # so both are scanned: the finished month as the confirmed list, the current one as
     # provisional. The same applies to the current weekly bar.
     last_session = close.index[-1]
-    next_session = last_session + pd.offsets.BDay(1)
+    next_session = session_after(last_session)   # skips market holidays
     cur = Km.index[-1].to_period("M")
     cur_complete = next_session.to_period("M") != cur
     week_complete = next_session > Kw.index[-1]

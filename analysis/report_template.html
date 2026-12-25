@@ -762,7 +762,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     },
     "Participation in the 12M advance": function (s) {
       var p = s.participation.filter(function (r) { return r.horizon === "12M"; })[0];
-      return "僅 " + p.pct_beat_index.toFixed(0) + "% 個股跑贏指數；平均 " + p.mean_ret.toFixed(1) + "% vs 中位數 " + p.median_ret.toFixed(1) + "%";
+      return (p.pct_beat_index < 45 ? "僅 " : p.pct_beat_index > 55 ? "有 " : "約 ") + p.pct_beat_index.toFixed(0) + "% 個股跑贏指數；平均 " + p.mean_ret.toFixed(1) + "% vs 中位數 " + p.median_ret.toFixed(1) + "%";
     },
     "Mega-cap concentration": function (s) {
       var c = s.concentration;
@@ -786,6 +786,9 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
       p50Then: then,
       improving: d50 > 3 && D.latest.mcclellan_osc > 0,
       deteriorating: d50 < -3 && D.latest.mcclellan_osc <= 0,
+      // well below four weeks ago, yet advances now lead: fell, then bounced -- not flat
+      rebounding: d50 < -3 && D.latest.mcclellan_osc > 0,
+      d50: d50,
       nearHigh: Math.abs(D.cap_off_high) < 5
     };
   }
@@ -1383,7 +1386,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
       return x.Ticker + "：" + own.map(evLabel).join("、") + (mv ? "，另有 " + mv : "");
     }).join("；") + " 有直接對應的事件紀錄");
     if (bigNoEv.length) ev.push(bigNoEv.map(function (x) { return x.Ticker + " " + moveClause(x, []); }).join("、") + " 有大幅單日變動");
-    if (quiet) ev.push("其餘 " + quiet + " 檔近兩週沒有單日 ±" + D.kd.params.big_move_pct.toFixed(0) +
+    if (quiet) ev.push((ev.length ? "其餘 " : "") + quiet + " 檔近兩週沒有單日 ±" + D.kd.params.big_move_pct.toFixed(0) +
       "% 的變動、也沒有事件紀錄，交叉較可能反映整體資金輪動，而非個別消息");
     out.push("觸發因素：" + ev.join("；") + "。");
 
@@ -1858,9 +1861,9 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     take.push("目前" + sU + "多頭 " + L.sec_bull.toFixed(0) + "%、整理 " + L.sec_neither.toFixed(0) + "%、空頭 " + L.sec_bear.toFixed(0) +
       "%，多空排列差 " + pct(L.sec_net).replace("%", "") + "，日線" + pctTxt(T.pctile_daily, "近一年") + "、週線" +
       pctTxt(T.pctile_weekly, " " + T.weekly_start.slice(0, 4) + " 年以來") + "。" +
-      (L.sec_bull >= 50 ? "過半數多頭排列，屬全面多頭。"
-        : L.sec_bear >= 50 ? "過半數空頭排列，屬全面空頭。"
-        : L.sec_neither >= 50 ? "過半數處於整理，多數個股在均線之間拉鋸" +
+      (L.sec_bull === 50 ? "多頭排列剛好占半數，偏多但未過半。" : L.sec_bull > 50 ? "過半數多頭排列，屬全面多頭。"
+        : L.sec_bear === 50 ? "空頭排列剛好占半數，偏空但未過半。" : L.sec_bear > 50 ? "過半數空頭排列，屬全面空頭。"
+        : L.sec_neither >= 50 ? (L.sec_neither > 50 ? "過半數" : "剛好一半") + "處於整理，多數個股在均線之間拉鋸" +
             (L.sec_bull === 0 ? "，而且沒有一檔維持多頭排列，空頭 " + L.sec_bear.toFixed(0) + "% 是唯一成形的方向，屬偏弱整理。"
               : L.sec_bear > L.sec_bull ? "，空頭排列多於多頭排列，屬偏弱整理。" : "，屬中期修正而非全面轉空。")
         : "多空與整理三分，沒有單一主導狀態。"));
@@ -1871,13 +1874,13 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
         ? "。全體多空排列差上升（" + pct(M1.mkt_net).replace("%", "") + " → " + pct(L.mkt_net).replace("%", "") + "）、" + U + "多空排列差下降（" +
           pct(M1.sec_net).replace("%", "") + " → " + pct(L.sec_net).replace("%", "") + "），走勢從" + sU + "移往其他股票。"
         : L.mkt_net < M1.mkt_net && L.sec_net > M1.sec_net
-          ? "。" + U + "多空排列差上升、全體下降，強勢往" + sU + "集中。"
+          ? "。" + U + "多空排列差上升、全體下降，" + (gapNow >= 0 ? "強勢往" + sU + "集中。" : sU.trim() + "相對全體的落後縮小，但仍較弱。")
           : "。"));
     var bull0 = states.reduce(function (a, c) { return a + tr.bull[c]; }, 0);
     var newBull = tr.neither.bull + tr.bear.bull;
-    take.push("流向：一個月前的 " + bull0 + " 檔多頭" + (tr.bull.bull === 0 ? (bull0 === 1 ? "已不再維持，" : "沒有一檔維持，")
+    take.push("流向：" + (bull0 === 0 ? "一個月前沒有一檔是多頭排列；" : "一個月前的 " + bull0 + " 檔多頭" + (tr.bull.bull === 0 ? (bull0 === 1 ? "已不再維持，" : "沒有一檔維持，")
         : (tr.bull.bull * 2 < bull0 ? "只剩 " : "有 ") + tr.bull.bull + " 檔維持，") + tr.bull.neither + " 檔退回整理、" + tr.bull.bear +
-      " 檔直接轉空頭；" + (newBull ? "同期新進多頭 " + newBull + " 檔（" + tr.neither.bull + " 檔來自整理、" + tr.bear.bull + " 檔來自空頭）。"
+      " 檔直接轉空頭；") + (newBull ? "同期新進多頭 " + newBull + " 檔（" + tr.neither.bull + " 檔來自整理、" + tr.bear.bull + " 檔來自空頭）。"
         : "同期沒有新進多頭。") +
       (bull0 - tr.bull.bull > newBull ? "退出多於進入，多頭比例因此下降。" : newBull > bull0 - tr.bull.bull ? "進入多於退出，多頭比例因此上升。" : ""));
     var out = (T.moved["bull->neither"] || []).concat(T.moved["bull->bear"] || []);
@@ -2942,14 +2945,14 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     // Direction, not just level: the four-week change in %>50DMA (weekly series)
     // plus the sign of the McClellan oscillator. Every state word below keys off these.
     var bd = breadthDirection();
-    var p50Then = bd.p50Then, improving = bd.improving, deteriorating = bd.deteriorating, nearHigh = bd.nearHigh;
+    var p50Then = bd.p50Then, improving = bd.improving, deteriorating = bd.deteriorating, rebounding = bd.rebounding, nearHigh = bd.nearHigh;
     var narrow = byName["Participation in the 12M advance"].status === "narrow";
 
     document.getElementById("h-title").textContent = nearHigh
       ? (improving ? "指數在高點附近，參與家數正在回補"
-                   : deteriorating ? "指數在高點附近，內部卻在退潮" : "指數在高點附近，內部沒有跟上")
+                   : deteriorating ? "指數在高點附近，內部卻在退潮" : rebounding ? "指數在高點附近，內部退潮後開始回補" : "指數在高點附近，內部沒有跟上")
       : (improving ? "指數回檔，內部反而在改善"
-                   : deteriorating ? "指數離開高點，內部持續退潮" : "指數離開高點，內部原地踏步");
+                   : deteriorating ? "指數離開高點，內部持續退潮" : rebounding ? "指數離開高點，內部退潮後開始回補" : "指數離開高點，內部原地踏步");
 
     document.getElementById("sub-ma").textContent =
       "%>50日均線（中期）目前在 %>200日均線（長期）之" +
@@ -2958,12 +2961,12 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
       D.pctile.pct_above_20dma.toFixed(0) + " 百分位。";
     var p200 = D.latest.pct_above_200dma;
     var longTerm = p200 >= 60 ? "長線多頭未破"
-      : p200 >= 45 ? (improving ? "長線結構正在修復" : "長線結構正在鬆動")
+      : p200 >= 45 ? (improving ? "長線結構正在修復" : rebounding ? "長線結構尚未修復" : "長線結構正在鬆動")
       : (improving ? "長線趨勢偏空但正在回升" : "長線趨勢已經轉空");
     var divergent = byName["Breadth vs index divergence"].status === "warning";
     document.getElementById("v-title").textContent =
       longTerm + "，中短線廣度" +
-      (D.latest.pct_above_50dma < 40 && !improving ? "已明顯轉弱" : improving ? "正在回升" : deteriorating ? "正在轉弱" : "走平") +
+      (D.latest.pct_above_50dma < 40 && !improving ? "已明顯轉弱" : improving ? "正在回升" : deteriorating ? "正在轉弱" : rebounding ? "先跌後彈" : "走平") +
       (divergent ? "，指數與內部走向相反" : "") + (narrow ? "，而且這波漲勢從頭到尾就很窄" : "");
     document.getElementById("st-n").textContent = D.sector.reduce(function (a, s) { return a + s.n; }, 0);
 
@@ -2982,7 +2985,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
       "。眼下 <b>" + D.latest.pct_above_200dma.toFixed(0) +
       "%</b> 的成分股" + (p200 >= 50 && !improving ? "仍站在" : improving ? "回到" : "站在") + " 200 日均線之上（" +
       (p200 >= 60 ? "長線結構完好"
-        : p200 >= 45 ? (improving ? "長線結構正在修復" : "長線結構已在鬆動")
+        : p200 >= 45 ? (improving ? "長線結構正在修復" : rebounding ? "長線結構尚未修復" : "長線結構已在鬆動")
         : (improving ? "長線結構仍弱但正在回升" : "長線結構已經破壞")) +
       "），" + (D.latest.pct_above_50dma < D.latest.pct_above_200dma ? "但站上 50 日均線的只剩" : "站上 50 日均線的有") + " <b>" +
       D.latest.pct_above_50dma.toFixed(0) + "%</b>（近一年第 " + D.pctile.pct_above_50dma.toFixed(0) +
@@ -2995,6 +2998,9 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
       (100 * (1 - D.adline_peak.now / D.adline_peak.val)).toFixed(1) + "%" +
       (improving
         ? "，但近四週淨上漲家數轉正（麥克連 " + D.latest.mcclellan_osc.toFixed(0) + "），參與面正在修復。"
+        : rebounding
+          ? "，指數" + (nearHigh ? "仍在高點附近" : "也已離開高點") + "；站上 50 日均線的比例比四週前少 " + Math.abs(bd.d50).toFixed(0) +
+            " 個百分點，但最近上漲家數已明顯多於下跌（麥克連 +" + D.latest.mcclellan_osc.toFixed(0) + "），參與面退潮後正在回補。"
         : nearHigh
           ? "，指數卻還在高點附近——這是典型的廣度背離，而非崩盤訊號。"
           : deteriorating
@@ -3274,7 +3280,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     if (!host || !window.XO) return;
     var pre = cfg.pre || "S&P 500", nm = (/^[A-Za-z]/.test(pre) ? " " : "") + pre + (/[A-Za-z0-9]$/.test(pre) ? " " : "");
     var brd = (cfg.pre || "S&P 500") + (/[A-Za-z0-9]$/.test(cfg.pre || "S&P 500") ? " " : "") + "成分股";
-    XO.render(host, XO0.cw, XO0.off_cw, { key: id, asof: D.asof, breadth: brd, name: "重建" + nm + "市值加權", colA: "重建",
+    XO.render(host, XO0.cw, XO0.off_cw, { key: id, asof: ML.partial ? D.asof : null, breadth: brd, name: "重建" + nm + "市值加權", colA: "重建",
       colO: XO0.off_cw && cfg.offSyms ? cfg.offSyms.split("／")[0] : "官方", rebuilt: true });
   }
 
@@ -3733,6 +3739,7 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
           (bdc.improving ? "近四週參與家數已在回升，背離正在收斂。" : "指數創高、參與家數退潮，是最典型的負背離。")
         : "同期市值加權指數的高點落在 " + D.cap_peak.date + "，現在距高點 " + offHigh.toFixed(1) + "%。" +
           (bdc.improving ? "近四週參與家數回升，騰落線開始修復。"
+            : bdc.rebounding ? "參與家數仍低於四週前，但最近已開始回升。"
             : bdc.nearHigh ? "價格撐住、參與家數卻退潮。" : "價格與參與家數同步走弱。"));
 
     colChart(document.getElementById("c-hl"), { dates: D.dates, values: D.nethl, height: 190 });
