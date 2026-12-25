@@ -8,3 +8,4 @@ __pycache__/
 !data/tableau/*.csv
 !data/analysis/*.csv
 !data/events/*.csv
+!data/strength/*.csv
