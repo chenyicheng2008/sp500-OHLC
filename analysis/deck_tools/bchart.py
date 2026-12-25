@@ -59,7 +59,7 @@ for key, (suf, iname, off, bname) in CH.items():
     s.append(f'<path d="{series(s13, Y2)}" fill="none" stroke="{ORG}" stroke-width="3"/>')
     a, b = p[-1], s13[-1]; ya, yb = Y2(a), Y2(b)
     if abs(ya - yb) < 24: ya, yb = (ya - 12, yb + 12) if ya < yb else (ya + 12, yb - 12)
-    s.append(f'<text x="{R+12}" y="{ya+8:.1f}" font-size="26" font-weight="700" fill="{BLUE}" font-family="monospace">{a:.0f}%</text>')
+    s.append(f'<text x="{R+12}" y="{ya+8:.1f}" font-size="26" font-weight="700" fill="{BLUE}" font-family="monospace">{int(round(a,1)+.5)}%</text>')
     s.append(f'<text x="{R+12}" y="{yb+8:.1f}" font-size="26" font-weight="700" fill="{ORG}" font-family="monospace">{b:.0f}%</text>')
     for yr in range(int(d[0][:4]) + 1, int(d[-1][:4]) + 1):
         i = next(k for k, v in enumerate(d) if v[:4] == str(yr)); x = X(i)

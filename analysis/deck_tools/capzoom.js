@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const M = JSON.parse(process.argv[2]);   // [{i, text, color}]
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 760, height: 6000 }, deviceScaleFactor: 2, colorScheme: 'light' });
-  await p.goto('file:///home/user/sp500-OHLC/analysis/reports/sp500_internals_2026-12-18.html'); await p.waitForTimeout(1500);
+  await p.goto('file:///home/user/sp500-OHLC/analysis/reports/sp500_internals_2026-12-24.html'); await p.waitForTimeout(1500);
   for (const x of await p.$$('#rb-ma button')) if ((await x.innerText()).trim() === '1 年') { await x.click(); break; }
   for (let i = 0; i < 7; i++) { await p.focus('#rb-ma [tabindex]').catch(()=>{}); await p.keyboard.press('+'); }
   await p.waitForTimeout(800); await p.evaluate(() => document.activeElement && document.activeElement.blur()); await p.waitForTimeout(400);

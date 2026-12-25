@@ -10,7 +10,7 @@ const deck = JSON.parse(fs.readFileSync(P + 'deck.json', 'utf8')); const css = f
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
   const notes = {};
   for (const [k, id] of deck.order.entries()) {
-    let h = fs.readFileSync(P + 'slides/' + id + '.html', 'utf8').replace(/\/_blob\/([0-9a-f]{32})/g, (m, x) => blobs[x] ? 'file://' + IMG + 'd1218_' + blobs[x] + '.png' : m);
+    let h = fs.readFileSync(P + 'slides/' + id + '.html', 'utf8').replace(/\/_blob\/([0-9a-f]{32})/g, (m, x) => blobs[x] ? 'file://' + IMG + blobs[x] + '.png' : m);
     fs.writeFileSync(__dirname + '/render/_s.html', '<!doctype html><meta charset="utf-8"><style>' + css + 'html,body{margin:0}h1,h2,h3,h4,p,ul,ol,figure{margin:0}table{border-collapse:collapse}td,th{padding:8px 14px;text-align:left}tr{border-bottom:1px solid #D9D6CC}section{width:1920px;height:1080px;position:relative;box-sizing:border-box;overflow:hidden}aside{display:none}body{font-family:"Noto Sans TC","WenQuanYi Zen Hei",sans-serif}</style>' + h); await p.goto('file://' + __dirname + '/render/_s.html', { waitUntil: 'load' });
     await p.waitForTimeout(150);
     const r = await p.evaluate(() => {

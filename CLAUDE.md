@@ -725,6 +725,16 @@ why they drift each refresh): 2025-12-18 → +16.3%, tech 11.7 (weight 32%), sem
 states: top ten's 12-month share turned positive (11%), so the concentration title became 「過去一年只貢獻一成漲幅」 and the
 ewcw note was rewritten; AI hardware 4 bull / 9 neither / 9 bear; the aistruct transition sentence was shortened to fit
 beside the user's stat overlay. PPT/PDF: `analysis/reports/briefing_2026-12-18.{pptx,pdf}`.
+**Moved to data date 2026-12-24** (user, 2026-12-25: 「簡報更新到 12-24」): same tools; `upd1224.py` replaces `upd1218.py` /
+`tables.py` as the template (it also fills both tables; needs the spread report's innerText as `txt_ai_spread.txt`). The
+zoom window is now 07-10..12-24, so ①②③ sit at points 5/13/19. The footers' section numbers had been one too low since
+the 「廣度是什麼」 section was added on 12-06 (e.g. 趨勢與背離 is 04, not 03) — fixed; check them against the pages
+whenever a section is added. The divdef footnote (「窄幅高點 14 週…20%」) could not be reproduced, so it now states its
+own rule: ^GSPC weekly close within 1% of its running high, breadth < 60%, worst close in the next 26 weeks ≤ -10%:
+0 of 8 weeks vs 18% of 219. Changed states: strongest sector utilities, weakest technology; semis (-26.6%) fell slightly
+more than AI hardware (-26.4%), so 3becca67 says 「跌得最深的一群」; top ten's 12-month share 1%. On the user's timeline
+page the two orange lines overlap (96px text in a 560px box) — already so in the 12-18 edition, left as theirs.
+PPT/PDF: `analysis/reports/briefing_2026-12-24.{pptx,pdf}`.
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 
