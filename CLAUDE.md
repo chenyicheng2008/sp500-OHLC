@@ -733,7 +733,8 @@ whenever a section is added. The divdef footnote (「窄幅高點 14 週…20%�
 own rule: ^GSPC weekly close within 1% of its running high, breadth < 60%, worst close in the next 26 weeks ≤ -10%:
 0 of 8 weeks vs 18% of 219. Changed states: strongest sector utilities, weakest technology; semis (-26.6%) fell slightly
 more than AI hardware (-26.4%), so 3becca67 says 「跌得最深的一群」; top ten's 12-month share 1%. On the user's timeline
-page the two orange lines overlap (96px text in a 560px box) — already so in the 12-18 edition, left as theirs.
+page the two orange lines overlapped (96px text in a 560px box); separated at the user's request (「排開第 26 頁文字」):
+both 54px, at top 290 / 570px, wording untouched.
 PPT/PDF: `analysis/reports/briefing_2026-12-24.{pptx,pdf}`.
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
