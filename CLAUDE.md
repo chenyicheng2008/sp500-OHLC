@@ -821,6 +821,19 @@ net (2015-08 → 2026-11, 587 weeks): **no — it confirms, it doesn't warn.**
   The first draft put 「明顯較高」 after the *lower* group's figures — read the sentence
   order, not just the condition.
 
+## Strongest / weakest five, weekly doc (`analysis/strength_rank.py`, asked 2026-12-25)
+
+Relayed from another of the user's chats: every Saturday, fundamentals + technicals of the five strongest and five
+weakest of ^SOX's 30 members united with the 22 AI-hardware names (43). Ranking and every technical come from
+`strength_rank.py` on our own OHLC (daily alignment, then distance from the 52-week **closing** high, then 1-month
+return); it writes `data/strength/strength_<asof>.csv` and prints who entered / left against the previous file. Keep
+those dated files, they are the comparison base. Fundamentals, guidance, ratings and events are looked up and cited;
+missing = 「未查到」. Output is a new Claude Doc per data date, laid out like the first one
+(https://claude.ai/artifact/UT5wR3S4KLxHSxhpBr4Ne7, 12-24). It is written in the session, not by the pipeline. The
+channel keeps its own Saturday 12:47 schedule on purpose. 2026-12-24 matched that doc's ranking exactly and filled the
+TXN / APH / LRCX gaps. The OHLC files now carry a **Volume** column (daily and weekly), so volume ratios are possible;
+the 「no volume column」 line under Data facts describes the older files.
+
 ## Breadth explainer (section 01 of every page, asked 2026-12-06: 「廣度是什麼概念? 如何運用」 then 「本段加到所有報告最前面」)
 
 `analysis/breadth_intro.js` (`BI.render(host, facts)`), inlined through `__BI_JS__` by `build_report.py` and
