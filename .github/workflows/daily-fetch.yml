@@ -2,16 +2,15 @@ name: Daily sp500/memory/software CSV refresh
 
 on:
   schedule:
-    # Goal: fresh US close data committed before 23:00 UTC (07:00 Taipei).
-    # US close is 20:00 UTC (EDT) or 21:00 UTC (EST), so attempts start at 20:07.
-    # GitHub delays scheduled runs under load — worst on round minutes — so these
-    # use odd minutes and retry several times. A run that finds no new data makes
-    # no commit, so the extra attempts are harmless (and free on a public repo).
-    - cron: "7 20 * * *"
-    - cron: "37 20 * * *"
+    # These are only a FALLBACK. GitHub delayed every scheduled run here by 10-19
+    # hours (crons at 20:07-22:07 UTC produced runs at 08:30-15:59 UTC), so the
+    # real trigger is a cloud scheduled task that calls workflow_dispatch at 05:20
+    # Taipei (21:20 UTC), with a second task checking at 06:00 Taipei that it
+    # worked -- dispatch starts within seconds. These two crons exist only so the
+    # data keeps flowing if those tasks ever stop firing; whenever they land, a
+    # run that finds no new data makes no commit.
     - cron: "7 21 * * *"
-    - cron: "37 21 * * *"
-    - cron: "7 22 * * *"
+    - cron: "7 1 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -50,9 +49,16 @@ jobs:
           # Re-point HEAD at the current remote tip, keeping the freshly generated
           # files in the working tree, so our commit always applies on top. These
           # CSVs are whole-file regenerations, so there is nothing to merge.
+          #
+          # This reset MUST NOT be --soft. A soft reset keeps the index from the
+          # checkout this run started with, so the commit below would carry that
+          # older tree and silently revert anything pushed meanwhile -- which is
+          # exactly how run #372 reverted the cron change pushed six minutes
+          # earlier. A mixed reset points the index at FETCH_HEAD too, leaving the
+          # generated CSVs in the working tree as the only thing left to stage.
           for attempt in 1 2 3; do
             git fetch --quiet origin main
-            git reset --soft FETCH_HEAD
+            git reset --mixed --quiet FETCH_HEAD
             git add data/weekly_reutin/*.csv
             if git diff --cached --quiet; then
               echo "No changes to commit"
