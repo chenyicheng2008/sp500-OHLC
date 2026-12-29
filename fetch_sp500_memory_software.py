@@ -223,7 +223,8 @@ def flatten_and_save_ohlc(ohlc_dict, output_filename):
 #   ^GSPC      S&P 500
 #   ^SPXEW     S&P 500 Equal Weight
 #   ^SOX       PHLX Semiconductor (not an S&P index: its members include non-S&P 500 names)
-INDEX_SYMBOLS = ["^SP500-45", "^GSPC", "^SPXEW", "^SOX"]
+#   ^NDX       Nasdaq 100 (not an S&P index either; unlike ^SOX it does carry real volume)
+INDEX_SYMBOLS = ["^SP500-45", "^GSPC", "^SPXEW", "^SOX", "^NDX"]
 
 
 def fetch_indices(years=12):
