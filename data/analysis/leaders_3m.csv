@@ -1,16 +1,16 @@
 ﻿Ticker,ret_3m,ret_12m,Short Name,Sector,Industry,Market Cap
-APP,70.48515206250833,-29.146273795976708,Applovin Corporation,communication-services,advertising-agencies,164050812928
-CHTR,61.58701035403074,-14.274778653023489,"Charter Communications, Inc.",communication-services,telecom-services,32086038528
-GEN,58.9642554215962,28.844355098637408,Gen Digital Inc.,technology,software-infrastructure,20681605120
-CDW,48.56326633332549,39.53774143295712,CDW Corporation,technology,information-technology-services,23665094656
-EPAM,47.33295773092965,-24.565302231666397,"EPAM Systems, Inc.",technology,information-technology-services,8145875456
-PTC,40.51318253850778,12.272910473947963,PTC Inc.,technology,software-application,21493323776
-CBOE,39.234557167064054,50.76346344731104,"Cboe Global Markets, Inc.",financial-services,financial-data-stock-exchanges,39891705856
-IDXX,39.08730239898939,5.583737563651292,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,57222463488
-REGN,37.06305967166787,33.67448679245757,"Regeneron Pharmaceuticals, Inc.",healthcare,biotechnology,107404738560
-CCI,35.43956747684589,5.808436880410817,Crown Castle Inc.,real-estate,reit-specialty,37931646976
-MRNA,34.953520796864225,734.2857401777208,"Moderna, Inc.",healthcare,biotechnology,105152897024
-BIIB,34.752965425481605,72.13142664196796,Biogen Inc.,healthcare,drug-manufacturers-general,44993519616
-PANW,31.615108133048686,179.86083266192492,"Palo Alto Networks, Inc.",technology,software-infrastructure,429317292032
-DLTR,31.01211127942649,20.535789974151907,"Dollar Tree, Inc.",consumer-defensive,discount-stores,27772659712
-ROP,30.793893070952016,2.089860909448471,"Roper Technologies, Inc.",technology,software-application,45146746880
+APP,75.3368150848029,-28.89824644139034,Applovin Corporation,communication-services,advertising-agencies,163421306880
+CHTR,59.52231236481833,-15.238550339369716,"Charter Communications, Inc.",communication-services,telecom-services,31810299904
+GEN,56.102539612420685,28.40511651473403,Gen Digital Inc.,technology,software-infrastructure,20521420800
+REGN,39.869663522623625,33.31174598314015,"Regeneron Pharmaceuticals, Inc.",healthcare,biotechnology,106213015552
+EPAM,39.588978790683235,-22.630993647385356,"EPAM Systems, Inc.",technology,information-technology-services,8144344576
+CBOE,39.52786286733443,53.06208694347754,"Cboe Global Markets, Inc.",financial-services,financial-data-stock-exchanges,40251645952
+IDXX,39.41477688541164,5.789072513775895,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,56869502976
+CDW,38.215177394936276,37.80629216536291,CDW Corporation,technology,information-technology-services,23334350848
+CCI,36.065788291475,4.931623119157114,Crown Castle Inc.,real-estate,reit-specialty,37804003328
+BIIB,35.84507337394125,71.59297784274969,Biogen Inc.,healthcare,drug-manufacturers-general,44743704576
+MRNA,34.96876850412831,738.5728240262958,"Moderna, Inc.",healthcare,biotechnology,103182385152
+PTC,34.5941132973673,12.388116569108188,PTC Inc.,technology,software-application,21493323776
+DIS,32.39334281296049,17.76472303364416,Walt Disney Company (The),communication-services,entertainment,227372908544
+PANW,29.75898622338329,175.1779320923887,"Palo Alto Networks, Inc.",technology,software-infrastructure,422133563392
+DPZ,28.873386522344035,-8.315186166693845,Domino's Pizza Inc,consumer-cyclical,restaurants,12438327296

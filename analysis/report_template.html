@@ -784,11 +784,14 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
     var d50 = m50[m50.length - 1] - then;
     // a bounce that has already lost more than half its McClellan peak of the last five sessions
     var B = D.latest.bounce, fading = d50 < -3 && D.latest.mcclellan_osc > 0 && !!B && D.latest.mcclellan_osc < 0.5 * B.mcc;
+    var deteriorating = d50 < -3 && D.latest.mcclellan_osc <= 0;
     return {
       fading: fading,
+      // deteriorating again right after a real bounce (McClellan above +30 within five sessions): not "持續"
+      relapsing: deteriorating && !!B && B.mcc >= 30,
       p50Then: then,
       improving: d50 > 3 && D.latest.mcclellan_osc > 0,
-      deteriorating: d50 < -3 && D.latest.mcclellan_osc <= 0,
+      deteriorating: deteriorating,
       // well below four weeks ago, yet advances now lead: fell, then bounced -- not flat
       rebounding: d50 < -3 && D.latest.mcclellan_osc > 0 && !fading,
       d50: d50,
@@ -2953,9 +2956,9 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
 
     document.getElementById("h-title").textContent = nearHigh
       ? (improving ? "指數在高點附近，參與家數正在回補"
-                   : deteriorating ? "指數在高點附近，內部卻在退潮" : rebounding ? "指數在高點附近，內部退潮後開始回補" : fading ? "指數在高點附近，內部反彈後又轉弱" : "指數在高點附近，內部沒有跟上")
+                   : bd.relapsing ? "指數在高點附近，內部反彈後再度退潮" : deteriorating ? "指數在高點附近，內部卻在退潮" : rebounding ? "指數在高點附近，內部退潮後開始回補" : fading ? "指數在高點附近，內部反彈後又轉弱" : "指數在高點附近，內部沒有跟上")
       : (improving ? "指數回檔，內部反而在改善"
-                   : deteriorating ? "指數離開高點，內部持續退潮" : rebounding ? "指數離開高點，內部退潮後開始回補" : fading ? "指數離開高點，內部反彈後又轉弱" : "指數離開高點，內部原地踏步");
+                   : bd.relapsing ? "指數離開高點，內部反彈後再度退潮" : deteriorating ? "指數離開高點，內部持續退潮" : rebounding ? "指數離開高點，內部退潮後開始回補" : fading ? "指數離開高點，內部反彈後又轉弱" : "指數離開高點，內部原地踏步");
 
     document.getElementById("sub-ma").textContent =
       "%>50日均線（中期）目前在 %>200日均線（長期）之" +
@@ -2997,6 +3000,9 @@ footer code{font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:
         : fading
           ? "20 日為 <b>" + D.latest.pct_above_20dma.toFixed(0) + "%</b>" + (D.latest.bounce.ma20 - D.latest.pct_above_20dma > 3
               ? "（近幾日最高曾到 " + D.latest.bounce.ma20.toFixed(0) + "%，短線反彈正在消退）。" : "。")
+        // above the 50-day reading, but well under its own best of the last five sessions: falling, not a rebound
+        : D.latest.bounce && D.latest.bounce.ma20 - D.latest.pct_above_20dma > 3
+          ? "20 日為 <b>" + D.latest.pct_above_20dma.toFixed(0) + "%</b>（近五個交易日最高 " + D.latest.bounce.ma20.toFixed(0) + "%，短線也已轉弱）。"
         : "20 日則反彈到 <b>" + D.latest.pct_above_20dma.toFixed(0) + "%</b>（" +
           (improving && D.latest.pct_above_50dma >= D.latest.pct_above_200dma
             ? "短中期同步轉強" : "短線止跌，但中長線結構未修復") + "）。") +

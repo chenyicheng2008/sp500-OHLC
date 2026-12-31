@@ -1,16 +1,16 @@
 ﻿Ticker,ret_3m,ret_12m,Short Name,Sector,Industry,Market Cap
-SNDK,-60.66417884739958,180.2047182862078,Sandisk Corporation,technology,computer-hardware,97382842368
-INTC,-52.948516913135514,54.2257339808196,Intel Corporation,technology,semiconductors,300669534208
-COIN,-49.94903641497947,-60.08897576824448,"Coinbase Global, Inc.",financial-services,financial-data-stock-exchanges,24702429184
-LRCX,-46.38806520643423,0.4396777102941618,Lam Research Corporation,technology,semiconductor-equipment-materials,219654209536
-TER,-45.79383043792905,10.242438578627677,"Teradyne, Inc.",technology,semiconductor-equipment-materials,33907173376
-AMAT,-42.98395780797052,11.236552877062511,"Applied Materials, Inc.",technology,semiconductor-equipment-materials,229156454400
-NVDA,-40.06110995562672,-27.101924666659226,NVIDIA Corporation,technology,semiconductors,3280079945728
-NOW,-39.54182526368694,-47.5870127549774,"ServiceNow, Inc.",technology,software-application,84092035072
-HOOD,-37.528889973958336,-40.151580859529936,"Robinhood Markets, Inc.",financial-services,capital-markets,63286525952
-SMCI,-36.52300976737127,-13.33111781599956,"Super Micro Computer, Inc.",technology,computer-hardware,17186058240
-LITE,-36.123183606185684,66.50385055010433,Lumentum Holdings Inc.,technology,communication-equipment,56261824512
-CTVA,-35.91666468304939,-25.950855048604172,"Corteva, Inc.",basic-materials,agricultural-inputs,4951536640
-MU,-34.42295581422624,137.41161635552444,"Micron Technology, Inc.",technology,semiconductors,789446000640
-STX,-34.14968661124966,116.61754112171026,Seagate Technology Holdings PLC,technology,computer-hardware,139247173632
-CRM,-33.18792340640356,-41.99294869027512,"Salesforce, Inc.",technology,software-application,121748201472
+SNDK,-62.51251642567483,178.97759126594082,Sandisk Corporation,technology,computer-hardware,95356633088
+INTC,-53.7333329518636,48.847189258385,Intel Corporation,technology,semiconductors,295088783360
+COIN,-50.09773234991567,-59.21416381904025,"Coinbase Global, Inc.",financial-services,financial-data-stock-exchanges,25009553408
+LRCX,-49.2605406680164,-0.4045141521296092,Lam Research Corporation,technology,semiconductor-equipment-materials,215219650560
+TER,-48.19819128394721,9.646089489667675,"Teradyne, Inc.",technology,semiconductor-equipment-materials,33605853184
+AMAT,-45.83955084908716,10.66389402613952,"Applied Materials, Inc.",technology,semiconductor-equipment-materials,225307377664
+LITE,-42.10637175310463,63.11224052699591,Lumentum Holdings Inc.,technology,communication-equipment,54904274944
+NVDA,-41.49461341824016,-27.8118820381134,NVIDIA Corporation,technology,semiconductors,3236400201728
+NOW,-40.744773150112664,-47.07255429247071,"ServiceNow, Inc.",technology,software-application,84725161984
+CTVA,-39.964451912788036,-24.84140787034409,"Corteva, Inc.",basic-materials,agricultural-inputs,5004922368
+SMCI,-38.81202113808294,-13.490725300043959,"Super Micro Computer, Inc.",technology,computer-hardware,16909181952
+MU,-38.01007296282667,132.601503131524,"Micron Technology, Inc.",technology,semiconductors,768879427584
+HOOD,-37.05803137736893,-39.40233786594497,"Robinhood Markets, Inc.",financial-services,capital-markets,62998368256
+STX,-36.471633980034035,115.17596185820209,Seagate Technology Holdings PLC,technology,computer-hardware,137720594432
+GLW,-35.99264576540874,16.164655481408772,Corning Incorporated,technology,electronic-components,88241930240

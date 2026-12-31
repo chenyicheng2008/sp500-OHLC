@@ -248,6 +248,20 @@ every page label says 多空排列差 — don't reintroduce 淨值.
   (11-27) were not searched — data moves only. **Top-ten share went negative** (-8.4%: the
   ten largest lost cap over 12 months while the index rose 7.7%); 「只貢獻了 -8%」 read wrong,
   so all three places that word `top10_share_of_12m_gain` now branch on its sign.
+- As of 2026-12-31 (refresh the same day, 22:43 UTC; last session of 2026, 01-01 is a holiday, so the week labelled
+  2027-01-01 and December are both complete): fourth straight down day, ^GSPC 7,265.61 (-0.90%), 62 of 491 up. AI hardware
+  bull 9%, neither 32%, bear 59%, net -50.0 (1y 4th percentile), weekly -50.0; market -6.3 (from +0.2). ^SOX 9,339.92
+  (-1.60%, -36.2% from 06-22). %>40-week: S&P 51%, tech 52%, semis 28%, AI hardware 18%; rebuilt S&P -7.5% / equal weight
+  -3.8% from the high; McClellan -30 (from +89 on 12-24). Strategy unchanged: S&P 500 (2025-05-16) and tech (12-18)
+  holding, semis / AI hardware in cash since 10-23; nothing provisional. December KD confirmed: KO, VTRS cross down from
+  the high zone, no low-zone cross up. Events E121-E129: NYT report (anonymous officials) that the US weighs new Iran strikes, oil
+  and yields up, airlines / cruise lines down, XOM / CVX up; 15% refined-copper tariff (FCX +12.5%); NVDA (Singapore
+  Megaspeed case), MU (ninth straight fall), BG, CHRW, CARR. ARE, LYV, IBKR found no source for a cause. WebFetch DNS
+  fails, so rows rest on search results. Wording fixed in the template: %>20-day read 「反彈到 39%（短線止跌）」 because it sat
+  above the 50-day reading, though it had fallen from 66% within five sessions -- now branches on `latest.bounce.ma20`; and
+  `relapsing` in `breadthDirection()` (deteriorating with a McClellan peak ≥ +30 in the last five sessions) says
+  「內部反彈後再度退潮」 instead of 「持續退潮」. ^SOX 「今年以來」 (+31.9%) and 「近 1 年」 (+30.3%) differ at year-end because
+  the latter counts 252 sessions (from 2025-12-30); both are right.
 - As of 2026-12-30 (refresh 2026-12-31; Wednesday, so the last weekly bar is labelled 2027-01-01 and unfinished): three
   down days after the Christmas rally (^GSPC -0.16 / -0.34 / -0.84% to 7,331.44; 65 of 492 up on 12-30). AI hardware bull
   18%, neither 23%, bear 59%, net -40.9 (1y 6th percentile), weekly -31.8; market +0.2. ^SOX 9,491.35 (-1.49%, -35.1% from
