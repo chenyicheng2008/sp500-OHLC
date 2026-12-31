@@ -257,7 +257,8 @@ every page label says 多空排列差 — don't reintroduce 淨值.
   it becomes law 01-01 (E99 updated), CXMT off the Pentagon list (MU -1.8 / -4.5 / -2.0%), Gemini code theft and the cyber
   rally, Moderna's appeal win, Fed minutes (12-30). LEN, FICO, FIS (12-30) and the refiners (12-29) found no dated source.
   **Again recovered from the live artifacts**: a run on 12-30 22:50 UTC published 12-30 pages without its commit reaching
-  this branch (cause unknown). Events and code were ported and the rows re-checked by search (WebFetch DNS fails for every
+  this branch (cause: the scheduled task had no
+  repository attached; attached 2026-12-31, and the test run's push, 0dd480a, reached the branch). Events and code were ported and the rows re-checked by search (WebFetch DNS fails for every
   source): E119 lost an inventory figure no search confirmed and E114 now cites Pomegra. Code: `latest.bounce` (McClellan
   peak and best %>20-day of the last five sessions) and `latest.down_streak` in build_report_data.py feed the `fading` state
   in `breadthDirection()` (four-week fall, McClellan still > 0 but under half its five-session peak: 「反彈後又轉弱」);
@@ -752,6 +753,15 @@ more than AI hardware (-26.4%), so 3becca67 says 「跌得最深的一群」; to
 page the two orange lines overlapped (96px text in a 560px box); separated at the user's request (「排開第 26 頁文字」):
 both 54px, at top 290 / 570px, wording untouched.
 PPT/PDF: `analysis/reports/briefing_2026-12-24.{pptx,pdf}`.
+**Moved to data date 2026-12-30** (user, 2026-12-31: 「簡報更新到 12-30」): same tools; `upd1230.py` is now the template
+(it collects every failed swap before writing, so dry-run it on a copy). Zoom window 07-17..the week of 01-01, ①②③ at
+points 4/12/18. The weekly series now starts 2015-10-02 (the download window rolls), so rebuilt levels re-based (595.5 /
+598.2) and 「2015-09」 became 2015-10. The last week is unfinished: say 「本週（至 12-30）」, never the 01-01 label. The divdef
+footnote must take ^GSPC's running high from `index_ohlc.csv` (from 2014-11), not from `official_cw`, which starts 2015-10
+and misses the May 2015 high (17 false weeks instead of 8). Changed states: top ten's 12-month share -12%, S&P breadth back
+under its 13-week average, strongest sector consumer staples, and 「跌得越深省得越多」 no longer held for tech, so it names
+semis and AI hardware. The cover's 「大幅修正後反彈」 is the user's wording, left as is. PPT/PDF:
+`analysis/reports/briefing_2026-12-30.{pptx,pdf}`.
 
 ## Simulated semiconductor sector (section 類股, asked 2026-11-13: 「11 個類股的報酬.. 加入半導體類股模擬」)
 

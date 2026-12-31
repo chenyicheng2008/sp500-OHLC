@@ -17,6 +17,7 @@ async function shoot(p, name, sels) {
     sels.forEach(s => { const e = document.querySelector(s); if (!e) { miss.push(s); return; }
       const r = e.getBoundingClientRect(); if (!r.width) { miss.push(s); return; }
       x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top + scrollY); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom + scrollY); });
+    if (sels[0].includes('.xo-eq')) y0 += 1;   // the button row above leaves a hairline
     return { x: x0, y: y0, width: x1 - x0, height: y1 - y0, miss };
   }, sels);
   if (box.miss.length) console.log(name, 'MISSING', box.miss);
