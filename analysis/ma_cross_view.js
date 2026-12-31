@@ -250,7 +250,7 @@
     equityChart(host.querySelector(".xo-eq-c"), pick);
     host.querySelector(".xo-ep").innerHTML = never(pick) ? "" : epiTable(pick, pickName);
     var gap = pick.strat - pick.bh;
-    host.querySelector(".xo-eq-cap").textContent = "上：以" + spc(pickName) + "計算，兩種做法的累積報酬（" + pick.start + " = 100，對數刻度），圖右是到 " + pick.end +
+    host.querySelector(".xo-eq-cap").textContent = "上：以" + spc(pickName) + "計算，兩種做法的累積報酬（" + pick.start + " = 100，對數刻度），圖右是到 " + (PART || pick.end) +
       " 的期間報酬；下（放大）：各自距前高的跌幅，橫向點線與右側數字是兩者的最深跌幅，數字是各段跌逾 " + Math.abs(pick.pullback) + "% 回檔谷底的「持有/策略」跌幅（太擠時省略）。灰底是空手的週，期間報酬為 0，所以策略線在灰底裡是平的。" +
       (never(pick) ? "這段期間策略全程空手，策略線始終是平的；買進持有期末 " + sg(pick.bh) + "、最深跌幅 " + sg(pick.bh_mdd) + "。"
         : "期末累積報酬 " + sg(pick.strat) + " 對 " + sg(pick.bh) + "，策略" +

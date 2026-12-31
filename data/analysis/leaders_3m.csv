@@ -1,16 +1,16 @@
 ﻿Ticker,ret_3m,ret_12m,Short Name,Sector,Industry,Market Cap
-CHTR,63.37790739316753,-10.137372214702346,"Charter Communications, Inc.",communication-services,telecom-services,33029640192
-APP,62.719225710855795,-30.585491739579428,Applovin Corporation,communication-services,advertising-agencies,167533002752
-GEN,52.43064644821245,21.87887951621108,Gen Digital Inc.,technology,software-infrastructure,19471321088
-CBOE,45.05550946135229,47.998863388517535,"Cboe Global Markets, Inc.",financial-services,financial-data-stock-exchanges,38953779200
-EPAM,44.72881320447038,-24.69230798574594,"EPAM Systems, Inc.",technology,information-technology-services,7992295424
-PTC,42.58616377325606,11.885011737963191,PTC Inc.,technology,software-application,21471518720
-IDXX,40.996803312255594,7.303134538280687,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,57682575360
-CDW,39.43900597085002,38.86793456270969,CDW Corporation,technology,information-technology-services,23471640576
-CCL,37.82225353479105,-1.5848528048177157,Carnival Corporation Ltd.,consumer-cyclical,travel-services,40730853376
-CCI,37.15346964785504,10.607392624089783,Crown Castle Inc.,real-estate,reit-specialty,39097466880
-BIIB,33.756583704713215,74.13910303252054,Biogen Inc.,healthcare,drug-manufacturers-general,45000908800
-PANW,33.679357757820384,166.2928052358121,"Palo Alto Networks, Inc.",technology,software-infrastructure,411279949824
-REGN,33.31551159112314,34.320512173558335,"Regeneron Pharmaceuticals, Inc.",healthcare,biotechnology,108569559040
-CASY,31.08350394277528,38.69070751029382,"Caseys General Stores, Inc.",consumer-cyclical,specialty-retail,28911052800
-DPZ,30.30711990966315,-9.111620332583858,Domino's Pizza Inc,consumer-cyclical,restaurants,12454774784
+APP,70.48515206250833,-29.146273795976708,Applovin Corporation,communication-services,advertising-agencies,164050812928
+CHTR,61.58701035403074,-14.274778653023489,"Charter Communications, Inc.",communication-services,telecom-services,32086038528
+GEN,58.9642554215962,28.844355098637408,Gen Digital Inc.,technology,software-infrastructure,20681605120
+CDW,48.56326633332549,39.53774143295712,CDW Corporation,technology,information-technology-services,23665094656
+EPAM,47.33295773092965,-24.565302231666397,"EPAM Systems, Inc.",technology,information-technology-services,8145875456
+PTC,40.51318253850778,12.272910473947963,PTC Inc.,technology,software-application,21493323776
+CBOE,39.234557167064054,50.76346344731104,"Cboe Global Markets, Inc.",financial-services,financial-data-stock-exchanges,39891705856
+IDXX,39.08730239898939,5.583737563651292,"IDEXX Laboratories, Inc.",healthcare,diagnostics-research,57222463488
+REGN,37.06305967166787,33.67448679245757,"Regeneron Pharmaceuticals, Inc.",healthcare,biotechnology,107404738560
+CCI,35.43956747684589,5.808436880410817,Crown Castle Inc.,real-estate,reit-specialty,37931646976
+MRNA,34.953520796864225,734.2857401777208,"Moderna, Inc.",healthcare,biotechnology,105152897024
+BIIB,34.752965425481605,72.13142664196796,Biogen Inc.,healthcare,drug-manufacturers-general,44993519616
+PANW,31.615108133048686,179.86083266192492,"Palo Alto Networks, Inc.",technology,software-infrastructure,429317292032
+DLTR,31.01211127942649,20.535789974151907,"Dollar Tree, Inc.",consumer-defensive,discount-stores,27772659712
+ROP,30.793893070952016,2.089860909448471,"Roper Technologies, Inc.",technology,software-application,45146746880

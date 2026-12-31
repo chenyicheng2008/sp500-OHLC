@@ -248,6 +248,22 @@ every page label says 多空排列差 — don't reintroduce 淨值.
   (11-27) were not searched — data moves only. **Top-ten share went negative** (-8.4%: the
   ten largest lost cap over 12 months while the index rose 7.7%); 「只貢獻了 -8%」 read wrong,
   so all three places that word `top10_share_of_12m_gain` now branch on its sign.
+- As of 2026-12-30 (refresh 2026-12-31; Wednesday, so the last weekly bar is labelled 2027-01-01 and unfinished): three
+  down days after the Christmas rally (^GSPC -0.16 / -0.34 / -0.84% to 7,331.44; 65 of 492 up on 12-30). AI hardware bull
+  18%, neither 23%, bear 59%, net -40.9 (1y 6th percentile), weekly -31.8; market +0.2. ^SOX 9,491.35 (-1.49%, -35.1% from
+  06-22). %>40-week: S&P 54%, tech 53%, semis 28%, AI hardware 23%; rebuilt S&P -6.7% / equal weight -3.0% from the high;
+  McClellan +10 (from +89 on 12-24). Strategy: S&P 500 (2025-05-16) and tech (12-18) holding, semis / AI hardware in cash
+  since 10-23; no provisional signal. Events E100-E120: Cuba strikes (12-28), Trump leaves the chip export bill unsigned so
+  it becomes law 01-01 (E99 updated), CXMT off the Pentagon list (MU -1.8 / -4.5 / -2.0%), Gemini code theft and the cyber
+  rally, Moderna's appeal win, Fed minutes (12-30). LEN, FICO, FIS (12-30) and the refiners (12-29) found no dated source.
+  **Again recovered from the live artifacts**: a run on 12-30 22:50 UTC published 12-30 pages without its commit reaching
+  this branch (cause unknown). Events and code were ported and the rows re-checked by search (WebFetch DNS fails for every
+  source): E119 lost an inventory figure no search confirmed and E114 now cites Pomegra. Code: `latest.bounce` (McClellan
+  peak and best %>20-day of the last five sessions) and `latest.down_streak` in build_report_data.py feed the `fading` state
+  in `breadthDirection()` (four-week fall, McClellan still > 0 but under half its five-session peak: 「反彈後又轉弱」);
+  majority-bear wording that names the remaining bulls; all-bulls-held wording; mismatch sectors split by 3-month breadth;
+  strategy caption dated by the data date on an unfinished week. `index_ohlc.csv` now also has ^NDX (unused); ^SP500-45
+  still has only 7 bars. Method text no longer says there is no volume data, nor guesses why names were excluded.
 - As of 2026-12-24 (refresh 2026-12-25; early close, 12-25 a holiday): AI hardware bull 18%, neither 32%, bear 50%, net
   -31.8 (1y 9th percentile; -45.5 on 12-22); market +11.4. ^GSPC 7,430.93 (+0.71%), ^SOX 9,743.25 (-0.90%, -33.4% from
   06-22). %>40-week: S&P 60%, tech 55%, semis 33%, AI hardware 27%; rebuilt S&P -5.2% / equal weight -1.9% from the high;

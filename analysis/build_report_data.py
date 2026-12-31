@@ -120,6 +120,17 @@ def main() -> None:
         "laggards": read("laggards_3m.csv").round(1).to_dict("records"),
     }
 
+    # is the latest bounce holding? McClellan peak and best %>20-day of the last five sessions, and
+    # how many sessions in a row, ending on the last one, had more decliners than advancers
+    last5 = b.tail(5)
+    payload["latest"]["bounce"] = {
+        "date": str(last5["mcclellan_osc"].idxmax().date()),
+        "mcc": round(float(last5["mcclellan_osc"].max()), 2),
+        "ma20": round(float(last5["pct_above_20dma"].max()), 2),
+    }
+    down = (b["declines"] > b["advances"]).iloc[::-1]
+    payload["latest"]["down_streak"] = int(down.cumprod().sum())
+
     # --- daily candles for the last CANDLE_WEEKS weeks, rebased so the close before the window = 100 ---
     c = pd.read_csv(d / "index_ohlc_daily.csv", index_col=0, parse_dates=True)
     start = c.index[-1] - pd.Timedelta(weeks=CANDLE_WEEKS)
